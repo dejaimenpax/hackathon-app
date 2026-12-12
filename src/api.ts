@@ -28,7 +28,11 @@ export interface Stats {
   proposedPro: number;
   proposedPersonal: number;
   meetings: number;
+  /** Encuentros simulados entre otros invitados (estado inicial de la demo, para el mapa de la sala). */
+  meetingsSimulated: number;
   peopleMet: number;
+  /** Solo los encuentros confirmados en directo (sin los simulados). */
+  live: { meetings: number; peopleMet: number };
   chatShared: number;
   seeking: { label: string; n: number }[];
   offering: { label: string; n: number }[];
@@ -44,6 +48,20 @@ export interface Stats {
     followupsChat: number;
     reminders: number;
     ratings: { n: number; possible: number; si: number; algo: number; no: number };
+  };
+}
+/** La sala, antes y ahora (GET /api/events/:code/map). Los nodos van numerados: sin ids reales. */
+export type GroupKey = "inversion" | "contratar" | "clientes" | "trabajo" | "sector" | "mentoria" | "privado" | "pendiente";
+export interface SalaMap {
+  groups: { key: GroupKey; label: string; n: number; radius: number; onboarded: boolean }[];
+  nodes: { i: number; g: GroupKey; x: number; y: number; name?: string; onboarded: boolean; meetings: number; island: boolean; bridge: boolean }[];
+  before: [number, number][];
+  now: { a: number; b: number; simulated?: boolean; cross?: boolean; opened?: boolean }[];
+  summary: {
+    registered: number; onboarded: number; guests: number; before: number; alone: number;
+    meetings: number; live: number; simulated: number; peopleMet: number;
+    islands: number; bridges: number; named: number; cross: number; opened: number;
+    openedPairs: { pair: string; n: number }[];
   };
 }
 export interface Commitment { id: string; texto: string; owner: "me" | "other"; done: boolean; doneAt?: string }
@@ -106,6 +124,7 @@ export const api = {
   meet: (code: string, meId: string, otherId: string, pin: string) =>
     post(`/api/events/${code}/meet`, { meId, otherId, code: pin }).then((r) => j<{ ok: boolean; points: number }>(r)),
   stats: (code: string) => fetch(`/api/events/${code}/stats`).then((r) => j<Stats>(r)),
+  map: (code: string) => fetch(`/api/events/${code}/map`).then((r) => j<SalaMap>(r)),
   ask: (code: string, meId: string, history: { role: "user" | "assistant"; content: string }[]) =>
     post(`/api/events/${code}/ask`, { meId, history }).then((r) => j<{ reply: string; people: { id: string; reason: string }[]; via: string }>(r)),
   reset: () => post("/api/reset-demo", {}).then((r) => j<{ ok: boolean }>(r)),

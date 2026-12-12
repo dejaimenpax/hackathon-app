@@ -10,7 +10,7 @@ import { ProfileScreen } from "./screens/Profile";
 import { ChatScreen, InboxScreen } from "./screens/Messages";
 import { AfterScreen } from "./screens/After";
 
-// Router mínimo por hash: #/  ·  #/demo  ·  #/e/:code[/:persona | /perfil | /despues | /mensajes | /chat/:persona | /encuentro/:persona/:código]  ·  #/luma  ·  #/luma/organizador
+// Router mínimo por hash: #/  ·  #/demo  ·  #/e/:code[/:persona | /perfil | /despues | /mensajes | /chat/:persona | /encuentro/:persona/:código]  ·  #/luma  ·  #/luma/organizador[/sala]
 function useHash() {
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
@@ -25,6 +25,7 @@ function App() {
   const route = useHash();
   if (route === "/luma") return <LumaEvent />;
   if (route === "/luma/organizador") return <LumaHost />;
+  if (route === "/luma/organizador/sala") return <LumaHost focus="sala" />;
   if (route === "/demo") return <DemoHub />;
   const profile = route.match(/^\/e\/([\w-]+)\/perfil$/);
   if (profile) return <div className="app"><ProfileScreen key={route} code={profile[1]} /></div>;

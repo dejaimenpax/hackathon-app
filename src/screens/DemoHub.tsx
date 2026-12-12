@@ -22,7 +22,7 @@ export function DemoHub() {
   };
   const fresh = () => run("fresh", async () => { local.clearMe(CODE); go("/luma"); });
   const demo = (to: string) => run(to, async () => { local.setMe(CODE, await api.demoMe(CODE)); go(to); });
-  const reset = () => run("reset", async () => { await api.reset(); local.clearMe(CODE); setMsg("Demo reiniciada: sin perfiles nuevos, encuentros, mensajes ni notas."); });
+  const reset = () => run("reset", async () => { await api.reset(); local.clearMe(CODE); setMsg("Demo reiniciada: sin perfiles nuevos, mensajes ni notas, y solo con los encuentros simulados del mapa de la sala."); });
   const nextDay = (preload: boolean) => run(preload ? "after" : "next", async () => {
     const r = await api.nextDay(CODE, preload);
     if (preload) local.setMe(CODE, r.demoMe);
@@ -41,6 +41,7 @@ export function DemoHub() {
     { k: "after", t: "Al día siguiente (precargado)", s: "Natalia ayer conoció a Carla V. (con su nota), Camille D. y Pilar C.: compromisos, seguimiento redactado y volvéis a coincidir.", f: () => nextDay(true) },
     { k: "next", t: "Pasar al día siguiente", s: "Para el recorrido en directo: lo confirmado hoy pasa a ayer y se abre Al día siguiente.", f: () => nextDay(false) },
     { k: "org", t: "Organizador en Luma", s: "Métricas de la sala y después del evento, calculadas, y ajustes del plug-in.", f: () => go("/luma/organizador") },
+    { k: "sala", t: "La sala, antes y ahora", s: "Mapa de relaciones del organizador: quién se conocía y qué encuentros ha habido (simulados entre otros invitados, marcados). Cierre de la demo: pasa de Antes a Ahora.", f: () => go("/luma/organizador/sala") },
   ];
 
   return (
@@ -71,7 +72,7 @@ export function DemoHub() {
           </div>
         )}
         <button className="row demo-row" onClick={reset} disabled={!!busy}>
-          <div className="row-main"><div className="row-title">Reiniciar la demo</div><div className="row-sub">Borra perfiles creados, encuentros, mensajes, notas y seguimientos. Conserva los textos y respuestas ya generados con Claude.</div></div>
+          <div className="row-main"><div className="row-title">Reiniciar la demo</div><div className="row-sub">Borra perfiles creados, encuentros en directo, mensajes, notas y seguimientos. Deja los encuentros simulados del mapa de la sala y conserva los textos y respuestas ya generados con Claude.</div></div>
           {busy === "reset" ? <span className="spinner" /> : null}
         </button>
       </div>

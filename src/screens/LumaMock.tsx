@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import "../luma.css";
-import { api, local, type Stats } from "../api";
+import { api, local, type SalaMap, type Stats } from "../api";
 import { matchFacts } from "../lib/match";
 import { isRecommended, RECO, type Attendee, type MatchView } from "../lib/types";
 import { CLOSE_MSG, getPlugin, setPlugin, type PluginState } from "../lib/plugin";
 import { Avatar, CatIcon, Glyph, Logo, Switch } from "../components/ui";
+import { SalaCanvas, type SalaView } from "../components/SalaMap";
 
 // Maqueta de demo: recrea una página de evento de Luma para enseñar dónde iría Coincide.
 const CODE = "nova-claude";
@@ -185,11 +186,15 @@ function CoincidePanel({ person, onClose }: { person: string; onClose: () => voi
 
 const SYNC = ["Leyendo la lista de invitados", "Escuchando nuevas inscripciones", "Publicando el bloque en tu evento"];
 
-export function LumaHost() {
+export function LumaHost({ focus }: { focus?: "sala" }) {
   const { attendees, error } = useRoom();
   const [stats, setStats] = useState<Stats | null>(null);
+  const [map, setMap] = useState<SalaMap | null>(null);
   useEffect(() => {
-    const f = () => api.stats(CODE).then(setStats).catch(() => {});
+    const f = () => {
+      api.stats(CODE).then(setStats).catch(() => {});
+      api.map(CODE).then(setMap).catch(() => {});
+    };
     f();
     const t = setInterval(f, 10000); // los encuentros se confirman en directo
     return () => clearInterval(t);
@@ -274,6 +279,8 @@ export function LumaHost() {
               )}
             </section>
 
+            {map && !error && <Sala data={map} focus={focus === "sala"} />}
+
             {stats && !error && <AfterEvent s={stats} />}
 
             <section className="lu-section">
@@ -315,7 +322,7 @@ function Funnel({ s }: { s: Stats }) {
     { label: "Han hecho el onboarding de Coincide", value: `${s.onboarded} de ${s.registered}`, w: pct(s.onboarded, s.registered) },
     { label: "Recomendaciones propuestas", value: `${s.proposed} parejas`, sub: `${s.proposedBoth} con un motivo para hablar y algo en común`, w: -1 },
     { label: "Conversaciones iniciadas en Coincide", value: `${s.conversations}`, sub: `${s.peopleWriting} de ${s.onboarded} invitados han escrito a alguien. No ves los mensajes`, w: pct(s.peopleWriting, s.onboarded) },
-    { label: "Encuentros confirmados con código", value: `${s.meetings}`, sub: `${s.peopleMet} de ${s.onboarded} invitados ya han saludado a alguien`, w: pct(s.peopleMet, s.onboarded) },
+    { label: "Encuentros confirmados con código", value: `${s.meetings}`, sub: `${s.meetingsSimulated ? `${s.live.meetings} en directo y ${s.meetingsSimulated} simulados para la demo (entre otros invitados). ` : ""}${s.peopleMet} de ${s.onboarded} invitados ya han saludado a alguien`, w: pct(s.peopleMet, s.onboarded) },
   ];
   return (
     <div className="lu-card lu-funnel">
@@ -333,11 +340,13 @@ function Funnel({ s }: { s: Stats }) {
 /** Después del evento: lo que pasa con los encuentros. Solo recuentos, nunca el contenido de notas ni mensajes. */
 function AfterEvent({ s }: { s: Stats }) {
   const a = s.after;
+  // Solo los encuentros confirmados en directo: los simulados del mapa no tienen notas, seguimientos ni valoraciones.
+  const live = s.live;
   const rows = [
-    { label: "Encuentros confirmados", value: `${s.meetings}`, sub: `${s.peopleMet} de ${s.onboarded} invitados`, w: pct(s.peopleMet, s.onboarded) },
-    { label: "Notas tomadas tras el encuentro", value: `${a.notes}`, sub: `${a.notePeople} de ${s.peopleMet} invitados con encuentro han apuntado de qué hablaron. No ves las notas`, w: pct(a.notePeople, s.peopleMet) },
+    { label: "Encuentros confirmados en directo", value: `${live.meetings}`, sub: `${live.peopleMet} de ${s.onboarded} invitados${s.meetingsSimulated ? `. No cuenta los ${s.meetingsSimulated} simulados del mapa, que no tienen notas ni seguimiento` : ""}`, w: pct(live.peopleMet, s.onboarded) },
+    { label: "Notas tomadas tras el encuentro", value: `${a.notes}`, sub: `${a.notePeople} de ${live.peopleMet} invitados con encuentro han apuntado de qué hablaron. No ves las notas`, w: pct(a.notePeople, live.peopleMet) },
     { label: "Compromisos registrados", value: `${a.commitmentsDone} de ${a.commitments} cumplidos`, sub: "Presentaciones, contactos o documentos que quedaron en pasarse", w: pct(a.commitmentsDone, a.commitments) },
-    { label: "Seguimientos enviados", value: `${a.followups} de ${s.meetings}`, sub: `${a.followupsChat} por el chat de Coincide; el resto por LinkedIn o email${a.reminders ? `. ${a.reminders} ${a.reminders === 1 ? "recordatorio" : "recordatorios"} a 60 días` : ""}`, w: pct(a.followups, s.meetings) },
+    { label: "Seguimientos enviados", value: `${a.followups} de ${live.meetings}`, sub: `${a.followupsChat} por el chat de Coincide; el resto por LinkedIn o email${a.reminders ? `. ${a.reminders} ${a.reminders === 1 ? "recordatorio" : "recordatorios"} a 60 días` : ""}`, w: pct(a.followups, live.meetings) },
   ];
   const r = a.ratings;
   return (
@@ -377,4 +386,92 @@ function Bars({ title, sub, rows, total }: { title: string; sub: string; rows: {
 
 function Setting({ title, sub, on, onChange }: { title: string; sub: string; on: boolean; onChange: (v: boolean) => void }) {
   return <div><div><b>{title}</b><span>{sub}</span></div><Switch on={on} onChange={onChange} label={title} /></div>;
+}
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}` : xs[0] ?? "");
+
+/** La sala, antes y ahora: quién se conocía antes del evento y qué encuentros se han confirmado. */
+function Sala({ data, focus }: { data: SalaMap; focus: boolean }) {
+  const [view, setView] = useState<SalaView>("antes");
+  const [sent, setSent] = useState<number | null>(null);
+  const ref = useCallback((el: HTMLElement | null) => { if (el && focus) requestAnimationFrame(() => el.scrollIntoView({ block: "start" })); }, [focus]);
+  const s = data.summary;
+  const named = data.nodes.filter((n) => n.bridge && n.name).map((n) => n.name!);
+  const rows = data.groups.map((g) => {
+    const ns = data.nodes.filter((n) => n.g === g.key);
+    return { ...g, met: ns.filter((n) => n.meetings > 0).length, islands: ns.filter((n) => n.island).length, bridges: ns.filter((n) => n.bridge).length };
+  });
+  const sim = s.simulated ? ` (${s.live} en directo y ${s.simulated} simulados para la demo)` : "";
+  const headline = view === "antes"
+    ? `${plural(s.before, "relación ya existía", "relaciones ya existían")} entre los invitados. ${s.alone} de ${s.onboarded} no conocían a nadie de la sala.`
+    : `${plural(s.meetings, "encuentro confirmado", "encuentros confirmados")}${sim}. ${s.peopleMet} de ${s.onboarded} invitados han saludado a alguien.`;
+  const label = `Mapa de la sala, vista ${view === "antes" ? "antes del evento" : "ahora"}. ${s.registered} inscritos agrupados por lo que buscan y ofrecen: ${data.groups.map((g) => `${g.label}, ${g.n}`).join("; ")}. ${headline}${view === "ahora" ? ` ${s.islands} invitados sin ningún encuentro y ${s.bridges} personas que hacen de puente entre grupos.` : ""} La tabla de debajo del mapa tiene los mismos datos por grupo.`;
+
+  return (
+    <section className="lu-section lu-sala" id="sala" ref={ref} aria-labelledby="sala-h">
+      <div className="lu-between sala-head">
+        <div>
+          <h2 id="sala-h">La sala, antes y ahora</h2>
+          <p>Cada punto es un invitado, agrupado por lo que busca y ofrece. En gris, quién se conocía antes del evento; en terracota, los encuentros confirmados hoy.</p>
+        </div>
+        <div className="sala-seg" role="radiogroup" aria-label="Vista del mapa">
+          {(["antes", "ahora"] as const).map((v) => (
+            <button key={v} role="radio" aria-checked={view === v} className={view === v ? "on" : ""} onClick={() => setView(v)}>{v === "antes" ? "Antes" : "Ahora"}</button>
+          ))}
+        </div>
+      </div>
+      <div className="sala-grid">
+        <div className="lu-card sala-map">
+          <p className="sala-headline" aria-live="polite">{headline}</p>
+          <SalaCanvas data={data} view={view} label={label} />
+          <ul className="sala-legend" aria-label="Leyenda">
+            <li><svg width="22" height="10" aria-hidden><path d="M1 5h20" stroke="rgba(17,17,17,.35)" strokeWidth="1" /></svg>Ya se conocían (su red de LinkedIn)</li>
+            <li><svg width="22" height="10" aria-hidden><path d="M1 5h20" stroke="#D2552E" strokeWidth="2.75" /></svg>Encuentro confirmado en directo</li>
+            <li><svg width="22" height="10" aria-hidden><path d="M1 5h20" stroke="#D2552E" strokeOpacity=".8" strokeWidth="1.5" /></svg>Encuentro simulado para la demo</li>
+            <li><svg width="14" height="14" aria-hidden><circle cx="7" cy="7" r="4.25" fill="#fff" stroke="#111" strokeWidth="1.5" /></svg>Sin ningún encuentro</li>
+            <li><svg width="16" height="16" aria-hidden><circle cx="8" cy="8" r="4.5" fill="#111" /><circle cx="8" cy="8" r="7" fill="none" stroke="#D2552E" strokeWidth="1.5" /></svg>Hace de puente</li>
+            <li><svg width="14" height="14" aria-hidden><circle cx="7" cy="7" r="3.5" fill="#DEDEDE" /></svg>Inscrito, aún sin onboarding</li>
+          </ul>
+        </div>
+        <div className="sala-side">
+          <div className="lu-card sala-item">
+            <b>{plural(s.islands, "invitado sin ningún encuentro todavía", "invitados sin ningún encuentro todavía")}</b>
+            <small>{s.islands} de {s.onboarded} con el onboarding hecho. Son los círculos vacíos del mapa, en la vista Ahora.</small>
+            {s.islands > 0 && (sent === null
+              ? <button className="lu-btn sala-btn" onClick={() => setSent(s.islands)}>Enviarles su recomendación</button>
+              : <p className="sala-done" role="status">Recomendación enviada a {plural(sent, "invitado", "invitados")}. En la demo es simulado: no sale ningún aviso.</p>)}
+            <small>O pide a tu equipo que los presente en persona: cada uno tiene a quién saludar en su lista.</small>
+          </div>
+          <div className="lu-card sala-item">
+            <b>{plural(s.opened, "encuentro ha unido grupos que antes no se hablaban", "encuentros han unido grupos que antes no se hablaban")}</b>
+            <small>{s.opened} de {s.meetings} encuentros: ninguno de los dos conocía a nadie del grupo del otro.</small>
+            {s.openedPairs.length > 0 && (
+              <ul className="sala-pairs">
+                {s.openedPairs.slice(0, 4).map((p) => <li key={p.pair}><span>{p.pair}</span><b>{p.n}</b></li>)}
+              </ul>
+            )}
+          </div>
+          <div className="lu-card sala-item">
+            <b>{plural(s.bridges, "persona hace de puente", "personas hacen de puente")}</b>
+            <small>Sus encuentros llegan a dos o más grupos distintos del suyo. Llevan un anillo en el mapa.{named.length ? ` Entre ellas, ${list(named)}, que ha${named.length > 1 ? "n" : ""} elegido aparecer con su nombre.` : ""}</small>
+          </div>
+          <p className="lu-note sala-privacy">Sin nombres: solo {plural(s.named, "invitado ha", "invitados han")} elegido aparecer con su nombre en el mapa, y se ve al pasar el ratón o tocar. Nunca ves notas ni mensajes. Las relaciones previas salen de la red de LinkedIn de quien la comparte; de quien no ha hecho el onboarding no se dibuja ninguna.</p>
+        </div>
+      </div>
+      <details className="sala-table">
+        <summary>Ver el mapa como tabla</summary>
+        <div className="sala-table-wrap">
+          <table>
+            <thead><tr><th scope="col">Grupo</th><th scope="col">Invitados</th><th scope="col">Con encuentro</th><th scope="col">Sin encuentro</th><th scope="col">Puentes</th></tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.key}><th scope="row">{r.label}</th><td>{r.n}</td>{r.onboarded ? <><td>{r.met}</td><td>{r.islands}</td><td>{r.bridges}</td></> : <td colSpan={3}>Sin datos hasta que hagan el onboarding</td>}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  );
 }
