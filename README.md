@@ -30,3 +30,10 @@ Sin clave de Claude todo funciona con reglas simples. Con clave, Claude (`claude
 37 personas del kit de Nova. Sus facts de origen, sitios donde vivieron y algunas aficiones están sacados de su trayectoria, cambios recientes, respuestas e historial (`scripts/nova_facts.py`, marcados como `dataset`). El kit no trae eventos concretos, así que **los eventos y parte de las aficiones son sintéticos** (`sintetico`). Las fotos son de randomuser.me.
 
 La demo entra directamente con el perfil del presentador (`DEMO_ME` en `scripts/nova_facts.py`). Tras cambiar los datos, `npm run seed` y sube `seedVersion` en `build_seed.py` para que el servidor recargue.
+
+## Maqueta de Luma
+
+- `#/luma`: recreación de la página del evento con el bloque de Coincide dentro. Al pulsarlo se abre Coincide en un panel (iframe).
+- `#/luma/organizador`: pantalla donde el organizador lo activa, elige dónde aparece y ve datos agregados de la sala.
+
+Es una maqueta: no está conectada a Luma. La activación y el correo están simulados; los datos de la sala salen de la demo. El estado del plug-in se guarda en `localStorage`.

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, local } from "../api";
 import { rankAttendees, type Match } from "../lib/match";
 import { CATEGORIES, type Attendee, type Category, type EventInfo } from "../lib/types";
@@ -6,8 +6,14 @@ import { Avatar, CatIcon, Chevron, Logo, Nav, Sheet, Venn, useToast } from "../c
 import { Onboarding } from "./Onboarding";
 import { AskSheet, type ChatMsg } from "../components/AskSheet";
 import { matchFacts as mf } from "../lib/match";
+import { CLOSE_MSG, getPlugin } from "../lib/plugin";
 
-export function EventScreen({ code }: { code: string }) {
+// Dentro de Luma, salir significa cerrar el panel, no ir a la portada de Coincide.
+const embedded = window.parent !== window;
+const leave = () => { if (embedded) window.parent.postMessage(CLOSE_MSG, location.origin); else location.hash = "/"; };
+const chatOn = () => !embedded || getPlugin().chat;
+
+export function EventScreen({ code, person }: { code: string; person?: string }) {
   const [event, setEvent] = useState<EventInfo | null>(null);
   const [attendees, setAttendees] = useState<Attendee[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -41,6 +47,15 @@ export function EventScreen({ code }: { code: string }) {
     return () => clearInterval(t);
   }, [load]);
 
+  // Enlace directo a una persona (#/e/:code/:id), p. ej. desde el bloque de Luma.
+  const pending = useRef(person);
+  useEffect(() => {
+    const a = pending.current && me && attendees.find((x) => x.id === pending.current);
+    if (!a) return;
+    pending.current = undefined;
+    setOpen({ a, matches: mf(me.facts, a) });
+  }, [attendees, me]);
+
   const others = useMemo(() => attendees.filter((a) => a.id !== me?.id), [attendees, me]);
   const ranked = useMemo(() => (me ? rankAttendees(me.facts, others) : []), [me, others]);
   const withMatch = ranked.filter((r) => r.matches.length > 0);
@@ -55,7 +70,7 @@ export function EventScreen({ code }: { code: string }) {
         event={event}
         attendees={others}
         existing={editing ? me : null}
-        onCancel={editing ? () => setEditing(false) : () => (location.hash = "/")}
+        onCancel={editing ? () => setEditing(false) : leave}
         onDone={(saved) => { local.setMe(code, saved); setMe(saved); setEditing(false); load(); }}
       />
     );
@@ -65,7 +80,7 @@ export function EventScreen({ code }: { code: string }) {
   return (
     <>
       <Nav
-        left={<a className="brand" href="#/" style={{ textDecoration: "none", color: "inherit" }}><Logo size={30} /></a>}
+        left={embedded ? null : <a className="brand" href="#/" style={{ textDecoration: "none", color: "inherit" }}><Logo size={30} /></a>}
         title={event.name}
         right={<button onClick={() => setMenu(true)} aria-label="Mi perfil" style={{ display: "inline-block" }}><Avatar src={me.photo} name={me.name} size={34} /></button>}
       />
@@ -118,7 +133,7 @@ export function EventScreen({ code }: { code: string }) {
       </div>
 
       <div style={{ height: 90 }} />
-      {!askOpen && !open && !menu && (
+      {chatOn() && !askOpen && !open && !menu && (
         <button className="fab" onClick={() => setAskOpen(true)}>
           <Logo size={24} stroke="#fff" /> Pregúntale a Coincide
         </button>

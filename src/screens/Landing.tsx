@@ -6,10 +6,10 @@ export function Landing() {
   return (
     <>
       <Nav left={<span className="brand"><Logo size={30} /> Coincide</span>} />
-      <div className="eyebrow" style={{ marginTop: 18 }}>Networking para eventos</div>
+      <div className="eyebrow" style={{ marginTop: 18 }}>Para organizadores de Luma</div>
       <div className="large-title">Lo que tenéis en común, <em>antes de saludar.</em></div>
       <p className="subtitle">
-        En cada evento hay alguien que estuvo en tu mismo concierto, vivió en tu ciudad o juega a lo mismo que tú. Coincide te lo enseña, con cara y nombre.
+        Coincide se añade a tu evento de Luma y enseña a cada invitado quién estuvo en su mismo concierto, vivió en su ciudad o juega a lo mismo que él.
       </p>
 
       <div className="hero-card pop">
@@ -17,15 +17,16 @@ export function Landing() {
         <div className="tag">Evento de demo</div>
         <h2>Claude x Nova Hackathon</h2>
         <p>11–13 dic · Oficina de Nova, Madrid</p>
-        <a href="#/e/nova-claude" className="btn">Entrar al evento</a>
+        <a href="#/luma" className="btn">Verlo en la página de Luma</a>
+        <a href="#/luma/organizador" className="btn secondary" style={{ marginTop: 10 }}>Activarlo como organizador</a>
       </div>
 
       <div className="section-header">Cómo funciona</div>
       <div className="group steps">
         {[
-          ["01", "Cuentas cosas tuyas", "Dónde has vivido, a qué eventos has ido, tus aficiones. Nada de cargos."],
-          ["02", "Ves quién coincide contigo", "Foto y nombre de cada asistente, con lo que compartís."],
-          ["03", "Vas a saludar", "Con un motivo concreto para empezar a hablar."],
+          ["01", "Lo activas en tu evento", "Tus invitados de Luma reciben el acceso al confirmar su plaza."],
+          ["02", "Cada invitado cuenta cosas suyas", "Dónde ha vivido, a qué eventos ha ido, sus aficiones. Nada de cargos."],
+          ["03", "Se saludan con un motivo", "Ven foto, nombre y lo que comparten, en la misma página del evento."],
         ].map(([n, t, s]) => (
           <div className="row" key={t}>
             <div className="row-emoji">{n}</div>
