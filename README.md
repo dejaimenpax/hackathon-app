@@ -40,6 +40,19 @@ Iteración sobre la rama de Sergio (commit 5116df0), no reescritura: se mantiene
 
 API nueva: `GET /api/events/:code/profile/:meId`, `GET /api/events/:code/inbox/:meId`, `GET|POST /api/events/:code/chat/:meId/:otherId` y `POST /api/demo/claude` (`{ off: true }` para enseñar el modo respaldo; no se guarda).
 
+## Novedades: después del evento
+
+La pregunta es "¿y después del evento qué?". En el kit de Nova, de 415 relaciones, 121 nacieron en eventos; de esas 121, 85 llevan más de seis meses sin contacto y solo 19 permitirían pedir un favor. Y 109 de 200 personas dicen que pueden presentar a gente de su red (P22), pero esas presentaciones casi nunca se hacen. Coincide cierra el hueco entre el saludo y el seguimiento.
+
+1. **Nota de voz tras el encuentro.** Al confirmar un encuentro (desde la ficha o desde el chat), la misma hoja pregunta "¿De qué habéis hablado?". Se responde con el dictado del navegador (`src/lib/speech.ts`, con el mismo respaldo a texto) o escribiendo, o se salta con "Ahora no". Claude extrae con salida estructurada (zod) un resumen de una línea, los temas y los compromisos con su dueño (tú o la otra persona: "pasarle el contacto de Marta", "revisarte el deck"). Sin Claude, reglas deterministas (verbos en primera o tercera persona). La nota se guarda en el servidor ligada al encuentro y es privada: solo la ve quien la escribió; el organizador solo ve recuentos. También se puede añadir después desde "Al día siguiente".
+2. **Al día siguiente** (`#/e/:evento/despues`, desde tu perfil y desde `#/demo`). "Ayer conociste a N personas" y, por cada encuentro: qué hablasteis, los compromisos marcables como hechos, y un mensaje de seguimiento redactado por Claude que cumple tus compromisos en el propio mensaje (con huecos entre corchetes para lo que no sabe, como `[correo de Marta]`), recuerda con tacto los de la otra persona y se adapta a lo que le hace contestar (P25) y al canal. Se edita, se copia, se "envía por" LinkedIn o email si esa persona comparte su LinkedIn o su inscripción de Luma (en la demo es simulado y lo dice) o se envía de verdad por el chat de Coincide (el chat de siempre; la otra persona contesta simulada, ya en modo "día siguiente"). Además, "¿Te sirvió conocer a X?" de un toque, "Volvéis a coincidir" con eventos futuros de Luma **simulados** (marcados en la interfaz) y un recordatorio único a 60 días solo si quedan compromisos pendientes.
+3. **Organizador post-evento.** En `#/luma/organizador`, la sección "Después del evento": encuentros confirmados, notas tomadas, compromisos registrados y cumplidos, seguimientos enviados (y por qué canal) y el agregado de "¿Te sirvió conocer a esta persona?". Solo recuentos, nunca el contenido de notas, compromisos ni mensajes. Incluye las cifras del kit.
+4. **Puente con Nova.** Una línea al final de "Al día siguiente": quien tiene encuentro y seguimiento se puede proponer como presentación de Gravity en Nova (o invitar a Nova a quien no es miembro). El botón es simulado: no hay integración.
+5. **Modo demo.** "Al día siguiente (precargado)" deja a Natalia con tres encuentros de ayer: Carla V. con su nota (cinco compromisos), Camille D. con la suya y Pilar C. sin nota, más el chat del evento con Carla. "Pasar al día siguiente" mueve a ayer lo confirmado hoy, para el recorrido en directo (también aparece como enlace en la propia pantalla con las ayudas activadas). Con las ayudas, la hoja de la nota ofrece una "Nota de ejemplo".
+6. **Coste.** Sonnet, esfuerzo bajo, `max_tokens` 600 para la nota y 300 para el seguimiento, bloque de sistema fijo con prompt caching. Las extracciones (`noteCache`) y los seguimientos (`followCache`, por versión del prompt) se guardan en `db.json` y sobreviven al reinicio de la demo: el guion no vuelve a pagar. Con Claude apagado en `#/demo` se enseña siempre el respaldo.
+
+API nueva: `POST /api/events/:code/notes` (`{ meId, otherId, text }`), `POST /api/events/:code/notes/:meId/:otherId/commitments/:cid` (`{ done }`), `GET /api/events/:code/after/:meId`, `POST /api/events/:code/followup` (`{ meId, otherId }`), `POST /api/events/:code/followup/send` (`{ meId, otherId, channel: "chat" | "LinkedIn" | "email" | "copiado", text }`), `POST /api/events/:code/rating` (`{ meId, otherId, value: "si" | "algo" | "no" }`), `POST /api/events/:code/reminder` (`{ meId, otherId, on }`) y `POST /api/demo/next-day` (`{ preload }`). `GET /api/events/:code/stats` añade `after`.
+
 ### Evolución respecto al brand kit (para validar con el equipo)
 
 El kit dice "nunca hablamos de cargo, empresa ni sector en la vista del asistente". Jaime decidió añadir lo profesional, siempre con permiso explícito. Lo resolvemos así:
@@ -61,9 +74,15 @@ El kit dice "nunca hablamos de cargo, empresa ni sector en la vista del asistent
 | Chat con Carla: "¿En qué sala estás?" y confirmar el encuentro desde el chat | `#/e/nova-claude/chat/R037` |
 | Tu perfil: puntos, encuentros, código y QR, lo que compartes | `#/e/nova-claude/perfil` |
 | Bandeja de mensajes | `#/e/nova-claude/mensajes` |
-| Organizador (con conversaciones iniciadas) | `#/luma/organizador` |
+| Nota tras el encuentro ("¿De qué habéis hablado?") | al confirmar el encuentro en la ficha o en el chat |
+| Al día siguiente, precargado | `#/demo` → "Al día siguiente (precargado)", o `#/e/nova-claude/despues` |
+| Organizador (con conversaciones iniciadas y después del evento) | `#/luma/organizador` |
 
-Guion sugerido: en la ficha de Carla, "Escribirle"; toca la respuesta rápida "¿En qué sala estás?" y espera a que conteste (te dirá que está junto a la mesa del café, con su blazer azul marino); "Te veo en 5 minutos"; "Confirmar encuentro" en la cabecera del chat e introduce su código (visible con las ayudas de presentación); termina en tu perfil (10 puntos y el encuentro con su porqué) y en el organizador (1 conversación, 1 encuentro). Para enseñar el respaldo, apaga "Usar Claude" en `#/demo` y escribe a alguien sin pista, como Íñigo S. (`#/e/nova-claude/chat/R106`).
+Guion sugerido: en la ficha de Carla, "Escribirle"; toca la respuesta rápida "¿En qué sala estás?" y espera a que conteste (te dirá que está junto a la mesa del café, con su blazer azul marino); "Te veo en 5 minutos"; "Confirmar encuentro" en la cabecera del chat e introduce su código (visible con las ayudas de presentación); termina en tu perfil (10 puntos y el encuentro con su porqué) y en el organizador (1 conversación, 1 encuentro). 
+
+Cierre "al día siguiente": nada más confirmar con Carla, la hoja pregunta "¿De qué habéis hablado?"; dicta (o toca "Nota de ejemplo") y "Guardar nota": salen el resumen, los temas y los cinco compromisos. Después, en `#/demo`, "Pasar al día siguiente": "Ayer conociste a 1 persona", con el mensaje para Carla ya redactado (le pasa el contacto de Marta y el deck, le recuerda la revisión y la presentación, y el pádel). Marca un compromiso, toca "Sí" en "¿Te sirvió conocer a Carla?", "Enviar por el chat" y "Ver conversación": Carla contesta. Termina en el organizador, sección "Después del evento", con las cifras del kit. Si vas justo de tiempo, salta directamente con "Al día siguiente (precargado)".
+
+Para enseñar el respaldo, apaga "Usar Claude" en `#/demo` y escribe a alguien sin pista, como Íñigo S. (`#/e/nova-claude/chat/R106`).
 
 Con "Ayudas de presentación" activadas en `#/demo` aparecen el LinkedIn de ejemplo, respuestas de ejemplo en la conversación y el código de la persona de demo con la que confirmas el encuentro (no tenemos su móvil).
 
@@ -88,8 +107,11 @@ python -I scripts/build_seed.py <ruta>/kit_hackathon_networking
 | Persona de demo: Natalia V. (R017), CEO que prepara la serie A y contrata un head of sales | Kit; sus facts personales son sintéticos salvo origen y ciudad |
 | Encuentros confirmados | Solo los que se confirman en la demo (empieza en 0) |
 | Mensajes | Los que escribe la persona de demo; las respuestas de los demás son simuladas (Claude o reglas) y se marcan |
+| Notas, compromisos, seguimientos y valoraciones | Los que crea la persona de demo; el estado "al día siguiente" precargado (tres encuentros de Natalia, dos notas y el chat con Carla) es sintético |
+| Eventos futuros de Luma ("Volvéis a coincidir") | Simulados (`server/after.ts`): cuatro eventos inventados y quién va a cada uno, fijo para Natalia y Carla y por hash para el resto |
+| Cifras de "después del evento" (415, 121, 85, 19; 109 de 200) | Kit (relaciones y P22) |
 
-Tras cambiar los datos, sube `SEED_VERSION` en `build_seed.py` para que el servidor recargue. `POST /api/reset-demo` (o el botón de `#/demo`) vuelve al estado inicial (sin perfiles nuevos, encuentros ni mensajes) y conserva los textos y respuestas de Claude ya generados.
+Tras cambiar los datos, sube `SEED_VERSION` en `build_seed.py` para que el servidor recargue. `POST /api/reset-demo` (o el botón de `#/demo`) vuelve al estado inicial (sin perfiles nuevos, encuentros, mensajes, notas, seguimientos ni valoraciones) y conserva los textos y respuestas de Claude ya generados.
 
 ## Qué hay
 
@@ -97,9 +119,10 @@ Tras cambiar los datos, sube `SEED_VERSION` en `build_seed.py` para que el servi
 - `src/screens/EventScreen.tsx`: la sala, la ficha (por qué, cómo encontrarle, motivos con sus puntos) y la confirmación del encuentro con código o QR.
 - `src/screens/LumaMock.tsx`: maqueta de Luma (página del evento con el bloque y el panel; organizador con métricas).
 - `src/screens/Profile.tsx`: tu perfil. `src/screens/Messages.tsx`: bandeja y chat 1 a 1. `src/components/Meet.tsx`: tu código con QR y la confirmación del encuentro (compartidos por la ficha y el chat).
+- `src/screens/After.tsx`: al día siguiente. `src/components/Note.tsx`: la nota tras el encuentro y la lista de compromisos.
 - `src/screens/DemoHub.tsx`: modo demo.
 - `src/lib/match.ts`: coincidencias personales (Sergio). `server/encaje.ts`: motivos profesionales y puntuación total.
-- `server/claude.ts`: conversación y redacción con Claude, con reglas de respaldo. `server/ask.ts`: chat "Pregúntale a Coincide". `server/chat.ts`: respuestas simuladas de la otra persona en los mensajes.
+- `server/claude.ts`: conversación y redacción con Claude, con reglas de respaldo. `server/ask.ts`: chat "Pregúntale a Coincide". `server/chat.ts`: respuestas simuladas de la otra persona en los mensajes. `server/after.ts`: extracción de la nota, mensaje de seguimiento (Claude y respaldo) y eventos futuros simulados.
 - `server/index.ts`: API Express con almacenamiento en `server/data/db.json` (se crea a partir de `seed.json`).
 
 Es una maqueta: no está conectada a Luma ni a LinkedIn. La activación del plug-in y el correo están simulados; su estado se guarda en `localStorage`.
