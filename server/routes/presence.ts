@@ -1,12 +1,11 @@
 import { Router } from "express";
-import { PRESENCE_SOURCES, type PresenceSource, type Zone } from "../../shared/domain.ts";
+import { PRESENCE_SOURCES, type PresenceSource } from "../../shared/domain.ts";
 import { matchFacts, roomTopics } from "../../shared/matching/index.ts";
 import { matchCards } from "../match-cards.ts";
+import { meetups } from "../meetups.ts";
 import type { PresenceTracker } from "../presence/index.ts";
 import { publicView } from "../privacy.ts";
 import type { Store } from "../store/types.ts";
-
-const HALF_HOUR = 30 * 60_000;
 
 /**
  * Mundo físico: zonas con etiqueta (NFC o QR), quién está dónde y la pantalla de la sala.
@@ -95,18 +94,3 @@ export function presenceRouter({ store, presence }: { store: Store; presence: Pr
 
   return r;
 }
-
-/** Quedadas por tema: se reparten entre los puntos de encuentro, a la próxima media hora y escalonadas. */
-function meetups(topics: ReturnType<typeof roomTopics>, zones: Zone[], now = Date.now()) {
-  const spots = zones.filter((z) => z.meetingPoint);
-  if (!spots.length) return [];
-  const first = Math.ceil((now + 10 * 60_000) / HALF_HOUR) * HALF_HOUR; // al menos 10 minutos para llegar
-  return topics.map((t, i) => ({
-    label: t.label,
-    category: t.category,
-    count: t.count,
-    zone: { id: spots[i % spots.length].id, name: spots[i % spots.length].name },
-    at: new Date(first + Math.floor(i / spots.length) * HALF_HOUR).toISOString(),
-  }));
-}
-

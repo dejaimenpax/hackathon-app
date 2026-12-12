@@ -1,13 +1,29 @@
 // Único punto del cliente que habla con el servidor. Si cambia la API (o pasa a otro backend), se toca aquí.
 import type { Attendee, Category, EventInfo, Fact, Presence, PresenceSource, Zone } from "@shared/domain";
+import { scrubDeep, type PiiKind } from "@shared/pii";
 
 async function j<T>(res: Response): Promise<T> {
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? res.statusText);
   return res.json();
 }
 
-const post = (url: string, body?: unknown, method = "POST") =>
-  fetch(url, { method, headers: { "content-type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) });
+const piiListeners = new Set<(kinds: PiiKind[]) => void>();
+
+/** Avisa cuando se ha tapado algún dato personal (aquí, antes de enviarlo, o en el servidor). Devuelve cómo darse de baja. */
+export function onPiiRemoved(fn: (kinds: PiiKind[]) => void) {
+  piiListeners.add(fn);
+  return () => { piiListeners.delete(fn); };
+}
+
+// Todo lo que enviamos pasa antes por las reglas de datos personales: el correo, el teléfono o el DNI que alguien
+// escriba o dicte no salen del dispositivo. El servidor repite el filtro (con Presidio si está configurado).
+const post = async (url: string, body?: unknown, method = "POST") => {
+  const clean = body === undefined ? undefined : scrubDeep(body);
+  const res = await fetch(url, { method, headers: { "content-type": "application/json" }, body: clean && JSON.stringify(clean.value) });
+  const kinds = new Set([...(clean?.found ?? []), ...((res.headers.get("x-coincide-pii")?.split(",") ?? []) as PiiKind[])]);
+  if (kinds.size) piiListeners.forEach((fn) => fn([...kinds]));
+  return res;
+};
 
 type Turn = { role: "user" | "assistant"; content: string };
 
@@ -49,12 +65,31 @@ export interface ScreenView {
   meetups: { label: string; category: Category; count: number; zone: { id: string; name: string }; at: string }[];
 }
 
+/** Plan para el tiempo que tengo: con quién hablar, en qué orden y de qué. */
+export interface PlanView {
+  event: EventRef;
+  brief: string;
+  via: string;
+  minutes: number;
+  perTalk: number;
+  /** `nearby`: nombre de la zona si los dos habéis fichado en ella. */
+  steps: (MatchCard & { reason: string; opener: string; nearby: string | null })[];
+  topics: { label: string; category: Category; count: number }[];
+  meetup: ScreenView["meetups"][number] | null;
+}
+
+/** Nota dictada tras una conversación, ya resumida. */
+/** Lo encontrado en el perfil público (Nova Recruiter): facts propuestos y un id para adjuntar el resto al guardar. */
+export interface EnrichReply { found: boolean; facts: Fact[]; summary: string; via: string; enrichId: string | null }
+
+export interface NoteSummary { summary: string; points: string[]; followUp: string | null; via: string }
+
 export const api = {
   matches: (code: string, id: string) => fetch(`/api/events/${code}/matches/${id}`).then((r) => j<MatchesResponse>(r)),
-  health: () => fetch("/api/health").then((r) => j<{ claude: boolean }>(r)),
+  health: () => fetch("/api/health").then((r) => j<{ claude: boolean; nova?: boolean }>(r)),
   event: (code: string) => fetch(`/api/events/${code}`).then((r) => j<{ event: EventInfo; attendees: Attendee[] }>(r)),
   createEvent: (body: Partial<EventInfo>) => post("/api/events", body).then((r) => j<EventInfo>(r)),
-  saveMe: (code: string, id: string | undefined, body: { name: string; photo: string; facts: Fact[]; consent?: Attendee["consent"] }) =>
+  saveMe: (code: string, id: string | undefined, body: { name: string; photo: string; facts: Fact[]; consent?: Attendee["consent"]; enrichId?: string }) =>
     post(`/api/events/${code}/attendees${id ? "/" + id : ""}`, body, "PUT").then((r) => j<Attendee>(r)),
   extract: (text: string, known: string[]) =>
     post("/api/extract", { text, known }).then((r) => j<{ facts: Fact[]; via: string }>(r)),
@@ -72,6 +107,13 @@ export const api = {
   checkOut: (code: string, attendeeId: string) =>
     fetch(`/api/events/${code}/presence/${attendeeId}`, { method: "DELETE" }).then((r) => j<{ ok: boolean }>(r)),
   screen: (code: string) => fetch(`/api/events/${code}/screen`).then((r) => j<ScreenView>(r)),
+  plan: (code: string, body: { meId: string; minutes: number; goal?: string; skip?: string[] }) =>
+    post(`/api/events/${code}/plan`, body).then((r) => j<PlanView>(r)),
+  enrich: (code: string, body: { name: string; hints?: string; consent: true }) =>
+    post(`/api/events/${code}/enrich`, body).then((r) => j<{ jobId: string }>(r)),
+  enrichStatus: (code: string, jobId: string) =>
+    fetch(`/api/events/${code}/enrich/${jobId}`).then((r) => j<{ status: "buscando" | "listo" | "error"; result?: EnrichReply; error?: string }>(r)),
+  summarizeNote: (text: string, about?: string) => post("/api/notes", { text, about }).then((r) => j<NoteSummary>(r)),
   icebreaker: (otherName: string, shared: string[]) =>
     post("/api/icebreaker", { otherName, shared }).then((r) => j<{ opener: string; via: string }>(r)),
 };

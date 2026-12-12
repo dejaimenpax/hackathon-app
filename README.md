@@ -45,6 +45,36 @@ Cada zona del evento (barra del café, entrada, demos, mesas de equipos, terraza
 - API: `GET /api/events/:code/zones`, `GET /api/events/:code/zones/:zoneId?me=<id>`, `POST /api/events/:code/presence` (`{ attendeeId, zoneId, source }`), `DELETE /api/events/:code/presence/:id` y `GET /api/events/:code/screen`. Cualquier sensor nuevo, como balizas BLE, solo tiene que llamar a `POST /presence`.
 - En la demo, los asistentes del seed aparecen repartidos por las zonas y cambian cada 10 minutos (`DEMO_CROWD=0` lo apaga). La presencia vive en memoria y no se guarda en disco.
 
+## Foco: poco tiempo, poca atención
+
+Para quien llega a un evento con media hora y no puede escuchar a todo el mundo. Se entra desde la sala del evento (botón «¿Poco tiempo?») o en `#/e/nova-claude/plan`.
+
+- **Plan:** dices cuánto tiempo tienes y, si quieres, qué buscas (escrito o dictado). Coincide calcula unos 10 minutos por persona y te dice con quién hablar, en qué orden, por qué y con qué frase empezar, procurando que cada charla vaya de un tema distinto. Si los dos habéis fichado en la misma zona, te dice que está cerca.
+- **En grupo:** tus temas que más se repiten en la sala y la próxima quedada de uno de ellos, para conocer a varias personas de una vez.
+- **Notas:** al despedirte, «Ya hemos hablado» y dictas en 20 segundos qué te llevas. Se resume en una frase, hasta 3 ideas y lo que quedó pendiente. También sirve para una conversación en grupo.
+- **Resumen:** al final tienes todas tus charlas con lo pendiente y puedes copiarlas.
+- API: `POST /api/events/:code/plan` (`{ meId, minutes, goal?, skip? }`) y `POST /api/notes` (`{ text, about? }`). Con o sin `ANTHROPIC_API_KEY`. Las notas no se guardan en el servidor: solo en el móvil de quien las escribe.
+
+## Nova Recruiter (MCP): completar el perfil
+
+En el paso «¿Algo más?» del onboarding, la persona puede dar permiso para buscar su perfil profesional público en Nova Recruiter (opcionalmente con su ciudad o la URL de su LinkedIn). Coincide crea una búsqueda temporal en Nova por su nombre, lee el perfil solo si no hay duda de que es ella, borra la búsqueda y propone hasta 6 facts personales (dónde vivió, dónde estudió, idiomas...) que la persona activa o descarta. Lo profesional (sector, rol, trayectoria) se guarda solo en el servidor para «Pregúntale a Coincide» y el plan de Foco; nunca se enseña.
+
+- Configuración: `NOVA_MCP_URL` en `.env` (Settings › MCP en Nova) y, una vez, `npm run nova:login`: abre el navegador, inicias sesión en Nova, pulsas «Allow» y la sesión se guarda en `server/data/nova-oauth.json` (no se sube). El MCP no acepta la API key de Nova. Con `ANTHROPIC_API_KEY`, los facts los redacta Claude; sin ella, reglas.
+- API: `POST /api/events/:code/enrich` con `{ name, hints?, consent: true }` → `{ jobId }`; `GET /api/events/:code/enrich/:jobId` → `{ status: "buscando" | "listo" | "error", result? }`. Al guardar el perfil, manda `result.enrichId` en `PUT /api/events/:code/attendees`.
+- Una búsqueda en Nova tarda de segundos a minutos, así que va en segundo plano y la tarjeta pregunta cada 4 s.
+- Coincide solo llama a 5 de las 165 herramientas del MCP: `search_create`, `search_execute`, `search_results`, `profile_get` y `search_delete`. Nunca envía mensajes, lanza campañas ni revela contactos.
+
+## Datos personales (PII)
+
+Si alguien escribe o dicta un correo, un teléfono, su DNI, una cuenta bancaria, una tarjeta, una dirección o un perfil de redes, se tapa antes de que llegue a ningún sitio (`[correo]`, `[teléfono]`…) y la app avisa con «Quitado por privacidad».
+
+- **En el navegador:** `src/api/client.ts` pasa todo lo que envía por las reglas de `shared/pii.ts`. El dato no sale del dispositivo.
+- **En el servidor:** un filtro (`server/pii/middleware.ts`) revisa cada petición a `/api` antes que cualquier ruta, así que el store, Claude y Nova ya reciben el texto limpio. Con [Presidio](https://github.com/data-privacy-stack/presidio) configurado, suma su análisis a las reglas; si Presidio no responde, quedan las reglas. Todas las respuestas pasan también por las reglas.
+- **En los facts:** se quita la frase entera. De «Pádel, escríbeme a ana@x.com» queda «Pádel».
+- **Si alguien pide datos de otra persona** en «Pregúntale a Coincide» («dame el móvil de Laura», «¿dónde vive Ana?»), la pregunta no llega a la IA y se responde con una negativa fija.
+- Nombres y ciudades **no** se tapan por defecto: la app funciona con ellos. Se pueden añadir con `PII_ENTITIES=…,PERSON,LOCATION`.
+- Presidio en local, sin Docker: `pip install presidio-analyzer`, el modelo `es_core_news_md` (URL en `scripts/presidio_server.py`), `python scripts/presidio_server.py` y `PRESIDIO_URL=http://127.0.0.1:5002` en `.env`. Con Docker sirve la imagen oficial del analizador, configurada para español, porque solo se usa `POST /analyze`.
+
 ## Coincide headless: Luma, Eventbrite y Meetup
 
 Un motor y varias plataformas. Cada una tiene tres vistas: `#/luma`, `#/luma/onboarding` y `#/luma/organizador` (igual con `eventbrite` y `meetup`).

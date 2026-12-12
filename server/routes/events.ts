@@ -1,14 +1,16 @@
 import { Router } from "express";
 import { randomUUID } from "node:crypto";
 import type { Attendee, Fact } from "../../shared/domain.ts";
+import { asksForPii, hasPlaceholder, PII_REFUSAL } from "../../shared/pii.ts";
 import { slugify } from "../../shared/text.ts";
 import type { AiProvider, AskTurn, OnboardTurn } from "../ai/index.ts";
 import { matchCards } from "../match-cards.ts";
 import { publicView, withVisibleFacts } from "../privacy.ts";
 import type { Store } from "../store/types.ts";
+import type { PendingWork } from "./enrich.ts";
 
 /** Eventos y asistentes: /api/events/... */
-export function eventsRouter({ store, ai }: { store: Store; ai: AiProvider }) {
+export function eventsRouter({ store, ai, pending }: { store: Store; ai: AiProvider; pending?: PendingWork }) {
   const r = Router();
 
   r.get("/events/:code", async (req, res) => {
@@ -41,12 +43,15 @@ export function eventsRouter({ store, ai }: { store: Store; ai: AiProvider }) {
   r.put("/events/:code/attendees{/:id}", async (req, res) => {
     const ev = await store.getEvent(req.params.code);
     if (!ev) return res.status(404).json({ error: "Evento no encontrado" });
-    const { name, photo, facts, consent } = req.body as { name: string; photo: string; facts: Fact[]; consent?: Attendee["consent"] };
+    const { name, photo, facts, consent, enrichId } = req.body as { name: string; photo: string; facts: Fact[]; consent?: Attendee["consent"]; enrichId?: string };
     if (!name?.trim()) return res.status(400).json({ error: "Falta el nombre" });
     const id = req.params.id ?? randomUUID();
     const prev = (await store.listAttendees(ev.code)).find((a) => a.id === id);
-    const me: Attendee = { ...prev, id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }) };
-    res.json(await store.upsertAttendee(me));
+    const work = pending?.take(enrichId); // lo encontrado en su perfil público, si dio permiso (ver routes/enrich.ts)
+    const me: Attendee = { ...prev, id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: (facts ?? []).filter((f) => f.label?.trim()), ...(consent && { consent }), ...(work && { work }) };
+    // A la propia persona le devolvemos también sus facts ocultos, pero nunca `work` ni `consent`.
+    const { work: _w, consent: _c, ...saved } = await store.upsertAttendee(me);
+    res.json(saved);
   });
 
   // Chat "Pregúntale a Coincide": la IA ve `work` de los demás, pero solo sus facts visibles.
@@ -55,6 +60,9 @@ export function eventsRouter({ store, ai }: { store: Store; ai: AiProvider }) {
     const all = await store.listAttendees(req.params.code);
     const me = all.find((a) => a.id === meId);
     if (!me) return res.status(404).json({ error: "No te encuentro en este evento" });
+    // Si piden datos de contacto o personales de alguien, la pregunta no llega a la IA.
+    const last = history?.at(-1);
+    if (last?.role === "user" && asksForPii(last.content)) return res.json({ reply: PII_REFUSAL, people: [], via: "privacidad" });
     try {
       res.json(await ai.ask(me, all.filter((a) => a.id !== meId).map(withVisibleFacts), history ?? []));
     } catch (e) {
@@ -70,7 +78,9 @@ export function eventsRouter({ store, ai }: { store: Store; ai: AiProvider }) {
     const room = (await store.listAttendees(req.params.code)).filter((a) => !a.demoMe);
     const known = new Set(room.flatMap((a) => a.facts.filter((f) => f.visible).map((f) => f.label)));
     try {
-      res.json(await ai.onboard(name, history.slice(-24), facts ?? [], [...known]));
+      const out = await ai.onboard(name, history.slice(-24), facts ?? [], [...known]);
+      // Un fact nunca lleva un dato personal, ni tapado ("Escribo en [perfil]").
+      res.json({ ...out, facts: out.facts.filter((f) => !hasPlaceholder(f.label)) });
     } catch (e) {
       console.error(e);
       res.status(500).json({ error: "No he podido responder. Inténtalo otra vez." });

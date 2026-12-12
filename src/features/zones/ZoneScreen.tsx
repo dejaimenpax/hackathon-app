@@ -3,7 +3,7 @@ import { api, type ZoneView } from "@/api/client";
 import { consumeTagArrival } from "@/integrations/tags";
 import { Avatar, CatIcon, Chevron, Nav, useToast } from "@/ui/components";
 import { hhmm } from "./time";
-import { useMe } from "./useMe";
+import { useMe } from "@/api/useMe";
 import "./zones.css";
 
 /**

@@ -33,3 +33,4 @@ env/
 CLAUDE.local.md
 
 repomix-output.xml
+server/data/nova-oauth.json

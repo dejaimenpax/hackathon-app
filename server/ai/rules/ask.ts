@@ -16,11 +16,17 @@ const SYN: Record<string, string[]> = {
   contratando: ["contrat", "busca gente", "equipo"],
 };
 
+/** Palabras que buscar en los datos de trabajo para una petición en lenguaje natural. */
+export function goalTerms(q: string): string[] {
+  const nq = fold(q);
+  const terms: string[] = [];
+  for (const [k, list] of Object.entries(SYN)) if (nq.includes(k) || list.some((t) => nq.includes(t))) terms.push(...list);
+  return terms.length ? terms : nq.split(/\W+/).filter((w) => w.length > 4);
+}
+
 export function ruleAsk(me: Attendee, others: Attendee[], q: string): AskResult {
   const nq = fold(q);
-  let terms: string[] = [];
-  for (const [k, list] of Object.entries(SYN)) if (nq.includes(k) || list.some((t) => nq.includes(t))) terms.push(...list);
-  if (!terms.length) terms = nq.split(/\W+/).filter((w) => w.length > 4);
+  const terms = goalTerms(q);
   const scored = others
     .map((a) => {
       const w = a.work;

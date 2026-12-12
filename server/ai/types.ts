@@ -7,6 +7,11 @@ export interface IcebreakerInput { myName?: string; otherName: string; shared: s
 export interface IcebreakerResult { opener: string; via: string }
 export type OnboardTurn = AskTurn;
 export interface OnboardResult { reply: string; facts: Fact[]; done: boolean; via: string }
+/** Plan para el tiempo que tienes: `slots` conversaciones como mucho, opcionalmente con un objetivo. */
+export interface PlanInput { minutes: number; slots: number; goal?: string }
+export interface PlanResult { brief: string; people: { id: string; reason: string; opener: string }[]; via: string }
+/** Nota dictada tras una conversación, ya resumida. */
+export interface NoteResult { summary: string; points: string[]; followUp: string | null; via: string }
 
 /**
  * Puerto de IA. Cada capacidad tiene una implementación con LLM y otra por reglas.
@@ -29,4 +34,11 @@ export interface AiProvider {
    * `known`: etiquetas visibles de la sala, para que los labels coincidan.
    */
   onboard(name: string, history: OnboardTurn[], current: Fact[], known: string[]): Promise<OnboardResult>;
+  /**
+   * Prioriza con quién hablar en el tiempo que tiene `me`. `others` llega como en `ask` (con `work`, solo facts
+   * visibles, sin quien ya ha hablado). Devuelve como mucho `slots` ids de `others`, en orden, con motivo y frase.
+   */
+  plan(me: Attendee, others: Attendee[], input: PlanInput): Promise<PlanResult>;
+  /** Resume una nota dictada sobre una conversación (`about`: nombre de la otra persona, si se sabe). No guarda nada. */
+  summarizeNote(text: string, about?: string): Promise<NoteResult>;
 }

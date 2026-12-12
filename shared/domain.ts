@@ -11,7 +11,8 @@ export interface Fact {
   visible: boolean;
   /** Curiosidad que invita a acercarse; la elige Claude en el onboarding. */
   fun?: boolean;
-  source?: "usuario" | "claude" | "dataset" | "sintetico";
+  /** "nova": propuesto a partir del perfil público (Nova Recruiter) y aprobado por la persona. */
+  source?: "usuario" | "claude" | "dataset" | "sintetico" | "nova";
 }
 
 export interface Attendee {

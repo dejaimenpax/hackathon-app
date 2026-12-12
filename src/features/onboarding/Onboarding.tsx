@@ -4,6 +4,7 @@ import { normalize } from "@shared/matching";
 import { api } from "@/api/client";
 import { Avatar, CatIcon, Chevron, Nav, Switch, useToast } from "@/ui/components";
 import { resizePhoto } from "./photo";
+import { PublicProfileCard } from "./PublicProfileCard";
 import { buildSuggestions } from "./suggestions";
 
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -37,6 +38,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
   const [freeText, setFreeText] = useState("");
   const [extracting, setExtracting] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [enrichId, setEnrichId] = useState<string | null>(null);
   const [toast, setToast] = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -73,7 +75,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
   async function finish() {
     setSaving(true);
     try {
-      const me = await api.saveMe(event.code, existing?.id, { name, photo, facts });
+      const me = await api.saveMe(event.code, existing?.id, { name, photo, facts, ...(enrichId && { enrichId }) });
       onDone(me);
     } catch (e) {
       setToast((e as Error).message);
@@ -201,6 +203,9 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
           <textarea className="big" value={freeText} onChange={(e) => setFreeText(e.target.value)}
             placeholder="Ej.: Hice Erasmus en Bolonia en 2015, viví dos años en Londres y en 2022 estuve en la final del Mutua Madrid Open. Los domingos juego al pádel." />
           <p className="section-footer">No compartimos este texto con nadie: solo guardamos los facts que tú apruebes.</p>
+          <PublicProfileCard code={event.code} name={name} onEnrichId={setEnrichId}
+            has={(f) => has(f.category, f.label)}
+            onToggle={(f) => has(f.category, f.label) ? toggle(f.category, f.label) : setFacts((fs) => [...fs, { ...f, id: uid() }])} />
         </>
       ),
       cta: freeText.trim() ? "Sacar facts" : "Saltar",
@@ -220,6 +225,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
                     <div className="row-main">
                       <div className="row-title" style={{ opacity: f.visible ? 1 : 0.45 }}>{f.label}{f.year ? <span className="muted"> · {f.year}</span> : null}</div>
                       {f.source === "claude" && <div className="row-sub">Sugerido por Claude</div>}
+                      {f.source === "nova" && <div className="row-sub">De tu perfil público</div>}
                     </div>
                     <Switch on={f.visible} onChange={(v) => update(f.id, { visible: v })} label={`Mostrar ${f.label}`} />
                   </div>

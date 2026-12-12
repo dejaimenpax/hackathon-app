@@ -8,6 +8,7 @@
     "build": "vite build",
     "typecheck": "tsc -p .",
     "start": "NODE_ENV=production tsx server/index.ts",
+    "nova:login": "tsx scripts/nova-login.ts",
     "seed": "python3 scripts/build_seed.py kit_hackathon_networking"
   },
   "dependencies": {

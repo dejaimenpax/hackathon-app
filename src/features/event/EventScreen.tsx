@@ -98,6 +98,10 @@ export function EventScreen({ code, person }: { code: string; person?: string })
         </p>
       </div>
 
+      <div style={{ padding: "0 24px" }}>
+        <a className="btn secondary" href={`#/e/${code}/plan`}>¿Poco tiempo? Te digo con quién hablar</a>
+      </div>
+
       <ZoneStrip code={code} meId={me.id} />
       <div style={{ height: 22 }} />
 
