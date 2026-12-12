@@ -112,3 +112,44 @@ export const Chevron = ({ dir = "left" }: { dir?: "left" | "right" }) => (
     <path d="M10 2L2 10l8 8" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+const GLYPHS = {
+  work: <><rect x="3.5" y="7.5" width="17" height="12" rx="2" /><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17" /></>,
+  pin: <><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.3" /></>,
+  mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></>,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  link: <><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></>,
+  people: <><circle cx="9" cy="8.5" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><circle cx="17" cy="9.5" r="2.4" /><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5" /></>,
+  chat: <path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3z" />,
+  lock: <><rect x="5" y="10.5" width="14" height="9.5" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></>,
+  ticket: <><path d="M4 8.5V6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2.5a2 2 0 0 0 0 4V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5.5a2 2 0 0 0 0-4Z" /></>,
+  heart: <path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10Z" />,
+  arrow: <path d="M12 19V5M5 12l7-7 7 7" />,
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+} as const;
+export type GlyphName = keyof typeof GLYPHS;
+
+export function Glyph({ name, size = 16, stroke = 1.6 }: { name: GlyphName; size?: number; stroke?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {GLYPHS[name]}
+    </svg>
+  );
+}
+
+/** Marca discreta de dónde sale un texto: de Claude o del texto de respaldo. */
+export function Via({ via }: { via?: string }) {
+  if (!via) return null;
+  return <span className={`via ${via === "claude" ? "on" : ""}`}>{via === "claude" ? "Redactado con Claude" : "Texto de respaldo"}</span>;
+}
+
+/** Origen de un dato: del kit (real anonimizado) o generado para la demo. */
+export function SourceTag({ source }: { source?: string }) {
+  if (source === "dataset") return <span className="src">dataset del kit</span>;
+  if (source === "sintetico") return <span className="src">sintético</span>;
+  if (source === "claude") return <span className="src">extraído por Claude</span>;
+  return null;
+}
+
+/** Ayudas para presentar (respuestas de ejemplo, códigos visibles). Se activan desde #/demo. */
+export const demoHelpers = () => { try { return localStorage.getItem("coincide:helpers") === "1"; } catch { return false; } };

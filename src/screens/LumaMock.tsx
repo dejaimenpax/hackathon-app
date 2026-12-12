@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import "../luma.css";
-import { api, local } from "../api";
-import { matchFacts, rankAttendees } from "../lib/match";
-import type { Attendee } from "../lib/types";
+import { api, local, type Stats } from "../api";
+import { matchFacts } from "../lib/match";
+import { isRecommended, RECO, type Attendee, type MatchView } from "../lib/types";
 import { CLOSE_MSG, getPlugin, setPlugin, type PluginState } from "../lib/plugin";
-import { Avatar, CatIcon, Logo, Switch } from "../components/ui";
+import { Avatar, CatIcon, Glyph, Logo, Switch } from "../components/ui";
 
 // Maqueta de demo: recrea una página de evento de Luma para enseñar dónde iría Coincide.
 const CODE = "nova-claude";
@@ -15,16 +15,20 @@ function useRoom() {
   const [attendees, setAttendees] = useState<Attendee[]>([]);
   const [error, setError] = useState(false);
   const [me, setMe] = useState<Attendee | null>(null);
+  const [matches, setMatches] = useState<MatchView[]>([]);
   const load = useCallback(() => {
-    api.event(CODE).then(({ attendees }) => {
+    const saved = local.getMe(CODE);
+    api.event(CODE, saved?.id).then(({ attendees }) => {
       setError(false);
       setAttendees(attendees);
-      const saved = local.getMe(CODE);
-      setMe(attendees.find((a) => a.id === saved?.id) ?? (local.loggedOut(CODE) ? null : attendees.find((a) => a.demoMe) ?? null));
+      const found = saved ? attendees.find((a) => a.id === saved.id) ?? null : null;
+      setMe(found);
+      if (found) api.matches(CODE, found.id).then((r) => setMatches(r.matches)).catch(() => setMatches([]));
+      else setMatches([]);
     }).catch(() => setError(true));
   }, []);
   useEffect(load, [load]);
-  return { attendees, me, error, load };
+  return { attendees, me, matches, error, load };
 }
 
 function Cover() {
@@ -52,7 +56,7 @@ function Frame({ view, children }: { view: "guest" | "host"; children: ReactNode
 /* ---------- Asistente: página del evento ---------- */
 
 export function LumaEvent() {
-  const { attendees, me, error, load } = useRoom();
+  const { attendees, me, matches, error, load } = useRoom();
   const [open, setOpen] = useState<string | null>(null); // "" = lista, id = esa persona
   const plugin = getPlugin();
   const close = useCallback(() => { setOpen(null); load(); }, [load]);
@@ -83,7 +87,7 @@ export function LumaEvent() {
             </div>
           </section>
 
-          {plugin.active && plugin.block && <CoincideBlock attendees={attendees} me={me} error={error} onOpen={(id = "") => setOpen(id)} />}
+          {plugin.active && plugin.block && <CoincideBlock attendees={attendees} me={me} matches={matches} error={error} onOpen={(id = "") => setOpen(id)} />}
 
           <section className="lu-about">
             <div className="lu-label">Acerca del evento</div>
@@ -111,37 +115,42 @@ export function LumaEvent() {
   );
 }
 
-function CoincideBlock({ attendees, me, error, onOpen }: { attendees: Attendee[]; me: Attendee | null; error: boolean; onOpen: (id?: string) => void }) {
-  const matched = useMemo(
-    () => (me ? rankAttendees(me.facts, attendees.filter((a) => a.id !== me.id)).filter((r) => r.matches.length) : []),
-    [attendees, me],
-  );
+function CoincideBlock({ attendees, me, matches, error, onOpen }: { attendees: Attendee[]; me: Attendee | null; matches: MatchView[]; error: boolean; onOpen: (id?: string) => void }) {
+  const byId = useMemo(() => new Map(attendees.map((a) => [a.id, a])), [attendees]);
+  const top = matches.filter(isRecommended).slice(0, RECO.max);
   if (error) return null; // si Coincide no responde, la página del evento sigue igual
   if (!attendees.length) return <section className="lu-card lu-skeleton" aria-busy="true" />;
 
   return (
     <section className="lu-card">
-      <div className="lu-card-head lu-between"><span>Con quién coincides</span><span className="lu-by"><Logo size={20} /> Coincide</span></div>
+      <div className="lu-card-head lu-between"><span>A quién saludar</span><span className="lu-by"><Logo size={20} /> Coincide</span></div>
       <div className="lu-card-body">
-        {matched.length ? (
+        {me && top.length ? (
           <>
-            <h3>{matched.length === 1 ? "1 persona tiene" : `${matched.length} personas tienen`} algo en común contigo</h3>
+            <h3>{top.length === 1 ? "1 persona de la sala te puede venir bien" : `${top.length} personas de la sala te pueden venir bien`}</h3>
             <div className="lu-matches">
-              {matched.slice(0, 3).map(({ attendee: a, matches }) => (
-                <button key={a.id} onClick={() => onOpen(a.id)}>
-                  <Avatar src={a.photo} name={a.name} size={44} />
-                  <span><b>{a.name}</b><small><CatIcon cat={matches[0].theirs.category} size={14} />{matches[0].text}</small></span>
-                  {matches.length > 1 && <em>+{matches.length - 1}</em>}
-                </button>
-              ))}
+              {top.slice(0, 3).map((m) => {
+                const a = byId.get(m.id);
+                if (!a) return null;
+                const s = m.shared.find((x) => x.strong) ?? m.shared[0];
+                return (
+                  <button key={a.id} onClick={() => onOpen(a.id)}>
+                    <Avatar src={a.photo} name={a.name} size={44} />
+                    <span><b>{a.name}</b>
+                      {m.reasons[0] && <small><Glyph name="work" size={14} />{m.reasons[0].corto}</small>}
+                      {s && <small><CatIcon cat={s.category} size={14} />{s.text}</small>}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-            <button className="lu-btn" onClick={() => onOpen()}>Ver a todos</button>
+            <button className="lu-btn" onClick={() => onOpen()}>Ver toda la sala</button>
           </>
         ) : (
           <>
-            <h3>Descubre con quién tienes algo en común</h3>
-            <p>Cuenta dónde has vivido, a qué eventos has ido o qué te gusta. Te enseñamos quién coincide contigo.</p>
-            <button className="lu-btn" onClick={() => onOpen()}>{me ? "Ver quién viene" : "Empezar"}</button>
+            <h3>Descubre a quién deberías conocer</h3>
+            <p>{attendees.length} invitados ya están en Coincide. Cuéntale qué buscas, por escrito o de viva voz, y te dice a quién saludar y por qué. Tú eliges qué compartes.</p>
+            <button className="lu-btn" onClick={() => onOpen()}>{me ? "Ver la sala" : "Abrir Coincide"}</button>
           </>
         )}
       </div>
@@ -164,9 +173,9 @@ function CoincidePanel({ person, onClose }: { person: string; onClose: () => voi
       <div className="lu-panel" role="dialog" aria-label="Coincide" onClick={(e) => e.stopPropagation()}>
         <div className="lu-panel-bar">
           <button onClick={onClose} autoFocus>Volver al evento</button>
-          <span className="lu-by"><Logo size={20} /> Coincide</span>
+          <span className="lu-pair"><span className="lu-logo-sm">luma</span><i aria-hidden /><span className="lu-by"><Logo size={18} /> Coincide</span></span>
         </div>
-        <iframe title="Coincide" src={`/?embed=1#/e/${CODE}${person ? `/${person}` : ""}`} />
+        <iframe title="Coincide" allow="microphone" src={`/?embed=1#/e/${CODE}${person ? `/${person}` : ""}`} />
       </div>
     </div>
   );
@@ -178,6 +187,13 @@ const SYNC = ["Leyendo la lista de invitados", "Escuchando nuevas inscripciones"
 
 export function LumaHost() {
   const { attendees, error } = useRoom();
+  const [stats, setStats] = useState<Stats | null>(null);
+  useEffect(() => {
+    const f = () => api.stats(CODE).then(setStats).catch(() => {});
+    f();
+    const t = setInterval(f, 10000); // los encuentros se confirman en directo
+    return () => clearInterval(t);
+  }, []);
   const [plugin, set] = useState<PluginState>(getPlugin);
   const [step, setStep] = useState(-1);
   const [copied, setCopied] = useState(false);
@@ -227,7 +243,7 @@ export function LumaHost() {
           <section className="lu-card lu-install">
             <Logo size={64} />
             <h2>Que tus invitados sepan a quién saludar</h2>
-            <p>Coincide enseña a cada asistente con quién comparte conciertos, ciudades o aficiones. Aparece dentro de la página de tu evento.</p>
+            <p>Coincide le dice a cada invitado a quién le viene bien conocer en la sala, por lo que busca y por lo que tiene en común. Aparece dentro de la página de tu evento.</p>
             {step < 0
               ? <button className="lu-btn" onClick={() => setStep(0)}>Activar en este evento</button>
               : <ul className="lu-sync" aria-live="polite">{SYNC.map((s, i) => <li key={s} className={i < step ? "done" : i === step ? "now" : ""}>{s}</li>)}</ul>}
@@ -238,11 +254,13 @@ export function LumaHost() {
               <div className="lu-between"><h2>Tu sala</h2><a href="#/luma">Ver en la página del evento</a></div>
               {error ? <p>No se han podido cargar los datos. Recarga la página.</p> : (
                 <>
-                  <div className="lu-stats">
-                    <div><b>{attendees.length}</b><span>asistentes en Coincide</span></div>
-                    <div><b>{room.withMatch}</b><span>tienen algo en común con alguien</span></div>
-                    <div><b>{room.pairs}</b><span>parejas con tema de conversación</span></div>
-                  </div>
+                  {stats && <Funnel s={stats} />}
+                  {stats && stats.chatShared > 0 && (
+                    <div className="lu-two">
+                      <Bars title="Qué buscan" sub={`De ${stats.chatShared} invitados que han contado qué buscan`} rows={stats.seeking} total={stats.chatShared} />
+                      <Bars title="Qué ofrecen" sub={`De los mismos ${stats.chatShared}`} rows={stats.offering} total={stats.chatShared} />
+                    </div>
+                  )}
                   {room.top.length > 0 && (
                     <div className="lu-card lu-top">
                       <div className="lu-card-head">Lo que más une a tu sala</div>
@@ -251,7 +269,7 @@ export function LumaHost() {
                       ))}
                     </div>
                   )}
-                  <p className="lu-note">Solo ves datos agregados. Cada asistente elige qué comparte y con quién coincide lo ve él, no tú.</p>
+                  <p className="lu-note">Solo ves datos agregados, calculados sobre lo que cada invitado ha decidido compartir.{stats ? ` Comparten su LinkedIn ${stats.consent.linkedin} de ${stats.onboarded}; sus respuestas, ${stats.consent.chat}; cosas personales, ${stats.consent.personal}.` : ""} A quién le recomendamos a cada uno lo ve él, no tú.</p>
                 </>
               )}
             </section>
@@ -283,6 +301,40 @@ export function LumaHost() {
         )}
       </main>
     </Frame>
+  );
+}
+
+const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
+
+/** Del inscrito al encuentro: cada paso con su denominador. */
+function Funnel({ s }: { s: Stats }) {
+  const rows = [
+    { label: "Inscritos en Luma", value: `${s.registered}`, w: 100 },
+    { label: "Han hecho el onboarding de Coincide", value: `${s.onboarded} de ${s.registered}`, w: pct(s.onboarded, s.registered) },
+    { label: "Recomendaciones propuestas", value: `${s.proposed} parejas`, sub: `${s.proposedBoth} con un motivo para hablar y algo en común`, w: -1 },
+    { label: "Encuentros confirmados con código", value: `${s.meetings}`, sub: `${s.peopleMet} de ${s.onboarded} invitados ya han saludado a alguien`, w: pct(s.peopleMet, s.onboarded) },
+  ];
+  return (
+    <div className="lu-card lu-funnel">
+      {rows.map((r) => (
+        <div key={r.label}>
+          <div className="lu-between"><span>{r.label}</span><b>{r.value}</b></div>
+          {r.sub && <small>{r.sub}</small>}
+          {r.w >= 0 && <i><u style={{ width: `${Math.max(r.w, r.w > 0 ? 2 : 0)}%` }} /></i>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Bars({ title, sub, rows, total }: { title: string; sub: string; rows: { label: string; n: number }[]; total: number }) {
+  return (
+    <div className="lu-card lu-top">
+      <div className="lu-card-head">{title}<small>{sub}</small></div>
+      {rows.map((t) => (
+        <div key={t.label}><span>{t.label}</span><i><u style={{ width: `${pct(t.n, total)}%` }} /></i><b>{t.n}</b></div>
+      ))}
+    </div>
   );
 }
 

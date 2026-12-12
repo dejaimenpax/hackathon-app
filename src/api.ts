@@ -1,43 +1,69 @@
-import type { Attendee, EventInfo, Fact } from "./lib/types";
+import type { Attendee, EventInfo, Fact, MatchView, Pro, Why } from "./lib/types";
 
 async function j<T>(res: Response): Promise<T> {
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? res.statusText);
   return res.json();
 }
+const post = (url: string, body: unknown) =>
+  fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+
+export interface OnboardDraft {
+  objetivos: string[];
+  busca: string;
+  puedeAyudar: string[];
+  temaMentoria: string;
+  contratando: string;
+  empresasObjetivo: { id?: string; nombre: string }[];
+  sectoresInteres: string[];
+  facts: Fact[];
+  resumen: string;
+}
+export interface OnboardOut { draft: OnboardDraft; next: { question: string; why: string } | null; via: "claude" | "reglas" }
+export interface Stats {
+  registered: number;
+  onboarded: number;
+  consent: { linkedin: number; luma: number; chat: number; personal: number };
+  proposed: number;
+  proposedBoth: number;
+  proposedPro: number;
+  proposedPersonal: number;
+  meetings: number;
+  peopleMet: number;
+  chatShared: number;
+  seeking: { label: string; n: number }[];
+  offering: { label: string; n: number }[];
+  hiring: number;
+}
 
 export const api = {
-  health: () => fetch("/api/health").then((r) => j<{ claude: boolean }>(r)),
-  event: (code: string) => fetch(`/api/events/${code}`).then((r) => j<{ event: EventInfo; attendees: Attendee[] }>(r)),
-  createEvent: (body: Partial<EventInfo>) =>
-    fetch("/api/events", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => j<EventInfo>(r)),
-  saveMe: (code: string, id: string | undefined, body: { name: string; photo: string; facts: Fact[] }) =>
+  health: () => fetch("/api/health").then((r) => j<{ claude: boolean; model: string }>(r)),
+  event: (code: string, meId?: string) =>
+    fetch(`/api/events/${code}${meId ? `?me=${encodeURIComponent(meId)}` : ""}`).then((r) => j<{ event: EventInfo; attendees: Attendee[] }>(r)),
+  demoMe: (code: string) => fetch(`/api/events/${code}/demo-me`).then((r) => j<Attendee>(r)),
+  saveMe: (code: string, id: string | undefined, body: Partial<Attendee>) =>
     fetch(`/api/events/${code}/attendees${id ? "/" + id : ""}`, {
       method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
     }).then((r) => j<Attendee>(r)),
-  extract: (text: string, known: string[]) =>
-    fetch("/api/extract", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, known }) })
-      .then((r) => j<{ facts: Fact[]; via: string }>(r)),
+  linkedin: (url: string) => post("/api/linkedin", { url }).then((r) => j<{ kitId: string; name: string; ciudad: string; pro: Pro }>(r)),
+  onboard: (body: { code: string; name: string; pro: Pro | null; transcript: { q: string; a: string }[]; adaptiveAsked: number }) =>
+    post("/api/onboard", body).then((r) => j<OnboardOut>(r)),
+  extract: (text: string, known: string[]) => post("/api/extract", { text, known }).then((r) => j<{ facts: Fact[]; via: string }>(r)),
+  matches: (code: string, meId: string) =>
+    fetch(`/api/events/${code}/matches/${meId}`).then((r) => j<{ matches: MatchView[]; points: number; met: number }>(r)),
+  why: (code: string, meId: string, otherId: string) => post(`/api/events/${code}/why`, { meId, otherId }).then((r) => j<Why>(r)),
+  meet: (code: string, meId: string, otherId: string, pin: string) =>
+    post(`/api/events/${code}/meet`, { meId, otherId, code: pin }).then((r) => j<{ ok: boolean; points: number }>(r)),
+  stats: (code: string) => fetch(`/api/events/${code}/stats`).then((r) => j<Stats>(r)),
   ask: (code: string, meId: string, history: { role: "user" | "assistant"; content: string }[]) =>
-    fetch(`/api/events/${code}/ask`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ meId, history }) })
-      .then((r) => j<{ reply: string; people: { id: string; reason: string }[]; via: string }>(r)),
-  icebreaker: (otherName: string, shared: string[]) =>
-    fetch("/api/icebreaker", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ otherName, shared }) })
-      .then((r) => j<{ opener: string; via: string }>(r)),
+    post(`/api/events/${code}/ask`, { meId, history }).then((r) => j<{ reply: string; people: { id: string; reason: string }[]; via: string }>(r)),
+  reset: () => post("/api/reset-demo", {}).then((r) => j<{ ok: boolean }>(r)),
 };
 
 // Mi perfil por evento se recuerda en este dispositivo.
 const KEY = (code: string) => `coincide:me:${code}`;
+const safe = <T,>(f: () => T, fallback: T): T => { try { return f(); } catch { return fallback; } };
 export const local = {
-  getMe: (code: string): Attendee | null => {
-    try { return JSON.parse(localStorage.getItem(KEY(code)) ?? "null"); } catch { return null; }
-  },
-  setMe: (code: string, me: Attendee) => {
-    localStorage.setItem(KEY(code), JSON.stringify(me));
-    localStorage.removeItem(KEY(code) + ":out");
-  },
-  clearMe: (code: string) => {
-    localStorage.removeItem(KEY(code));
-    localStorage.setItem(KEY(code) + ":out", "1");
-  },
-  loggedOut: (code: string) => localStorage.getItem(KEY(code) + ":out") === "1",
+  getMe: (code: string): Attendee | null => safe(() => JSON.parse(localStorage.getItem(KEY(code)) ?? "null"), null),
+  setMe: (code: string, me: Attendee) => safe(() => localStorage.setItem(KEY(code), JSON.stringify(me)), undefined),
+  clearMe: (code: string) => safe(() => localStorage.removeItem(KEY(code)), undefined),
 };

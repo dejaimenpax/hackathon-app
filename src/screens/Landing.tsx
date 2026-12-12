@@ -9,7 +9,7 @@ export function Landing() {
       <div className="eyebrow" style={{ marginTop: 18 }}>Para organizadores de Luma</div>
       <div className="large-title">Lo que tenéis en común, <em>antes de saludar.</em></div>
       <p className="subtitle">
-        Coincide se añade a tu evento de Luma y enseña a cada invitado quién estuvo en su mismo concierto, vivió en su ciudad o juega a lo mismo que él.
+        Coincide se añade a tu evento de Luma y le dice a cada invitado a quién saludar: quién le puede abrir la puerta que busca y qué tienen en común para empezar a hablar.
       </p>
 
       <div className="hero-card pop">
@@ -19,14 +19,15 @@ export function Landing() {
         <p>11–13 dic · Oficina de Nova, Madrid</p>
         <a href="#/luma" className="btn">Verlo en la página de Luma</a>
         <a href="#/luma/organizador" className="btn secondary" style={{ marginTop: 10 }}>Activarlo como organizador</a>
+        <a href="#/demo" className="btn plain" style={{ marginTop: 4 }}>Modo demo</a>
       </div>
 
       <div className="section-header">Cómo funciona</div>
       <div className="group steps">
         {[
           ["01", "Lo activas en tu evento", "Tus invitados de Luma reciben el acceso al confirmar su plaza."],
-          ["02", "Cada invitado cuenta cosas suyas", "Dónde ha vivido, a qué eventos ha ido, sus aficiones. Nada de cargos."],
-          ["03", "Se saludan con un motivo", "Ven foto, nombre y lo que comparten, en la misma página del evento."],
+          ["02", "Cada invitado cuenta qué busca", "En una conversación corta, por escrito o de viva voz. Elige qué comparte: su LinkedIn, sus respuestas, cosas personales."],
+          ["03", "Se saludan con un motivo", "Ven foto, nombre, por qué les viene bien hablar y qué tienen en común. Confirman el encuentro con un código."],
         ].map(([n, t, s]) => (
           <div className="row" key={t}>
             <div className="row-emoji">{n}</div>

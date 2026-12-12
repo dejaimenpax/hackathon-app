@@ -81,3 +81,18 @@ main.lu-host h1 { font-size: 28px; font-weight: 600; letter-spacing: -.4px; line
 }
 @keyframes luUp { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .lu-panel, .lu-backdrop { animation: none; } }
+
+/* Iteración de Jaime: métricas del organizador y logos juntos */
+.lu-pair { display: inline-flex; align-items: center; gap: 12px; }
+.lu-pair i { width: 1px; height: 20px; background: #dedede; }
+.lu-logo-sm { font-size: 18px; font-weight: 600; letter-spacing: -.6px; opacity: .55; }
+.lu-card-head small { display: block; font-size: 13px; font-weight: 400; margin-top: 2px; }
+.lu-funnel { margin-top: 14px; }
+.lu-funnel > div { padding: 14px 16px; display: grid; gap: 6px; } .lu-funnel > div + div { border-top: 1px solid var(--l-line); }
+.lu-funnel span { font-size: 15px; } .lu-funnel b { font-weight: 600; font-variant-numeric: tabular-nums; font-size: 15px; }
+.lu-funnel small { font-size: 13px; color: var(--l-ink2); }
+.lu-funnel i { height: 6px; border-radius: 3px; background: var(--l-tint); } .lu-funnel u { display: block; height: 100%; border-radius: 3px; background: var(--l-ink); }
+.lu-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lu-two .lu-top > div:not(.lu-card-head) { grid-template-columns: minmax(0, 1.4fr) 1fr 24px; font-size: 14px; }
+@media (max-width: 760px) { .lu-two { grid-template-columns: 1fr; } }
+.lu-two .lu-top u { background: var(--l-ink); }
