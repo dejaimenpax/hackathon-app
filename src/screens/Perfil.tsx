@@ -113,6 +113,10 @@ export function Perfil({ ev }: { ev: string }) {
       contratando: "Sí, en los próximos 6 meses",
       queLeHaceContestar: "Que vayan al grano y me cuenten un problema real que quieran resolver.",
     });
+    setTargets([
+      { id: "E107", nombre: "Bransera", descripcion: "" },
+      { id: "E429", nombre: "Derporis", descripcion: "" },
+    ]);
   }
 
   async function submit() {

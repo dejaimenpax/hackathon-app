@@ -164,10 +164,8 @@ function FollowUp({ ev, me, other }: { ev: string; me: string; other: string }) 
 
       {msg && (
         <section className="rise rounded-[22px] border border-line bg-paper p-4">
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-[15px] font-semibold">Mensaje para {oFirst}</h2>
-            {via && <ViaNote via={via} />}
-          </div>
+          <h2 className="text-[15px] font-semibold">Mensaje para {oFirst}</h2>
+          {via && <ViaNote via={via} className="mt-0.5" />}
           <textarea
             aria-label={`Mensaje para ${oFirst}`}
             value={msg}

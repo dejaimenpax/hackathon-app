@@ -181,8 +181,7 @@ export function Organizador({ ev, empresa, boot }: { ev: string; empresa?: strin
             <p className="max-w-[80ch]">
               <Users className="mr-1 inline size-3.5 align-[-2px]" />
               Asistentes simulados: {data.N} perfiles del kit del reto. En esta demo se han registrado{" "}
-              {data.metrics.hablados} conversaciones, {data.metrics.mensajes} mensajes de seguimiento y {data.metrics.recordatorios} recordatorios
-              .
+              {data.metrics.hablados} conversaciones, {data.metrics.mensajes} mensajes de seguimiento y {data.metrics.recordatorios} recordatorios.
             </p>
             <div className="flex items-center gap-4">
               <ResetButton />
