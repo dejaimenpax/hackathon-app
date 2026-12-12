@@ -1,13 +1,8 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { matchFacts } from "../src/lib/match.ts";
 import type { Attendee } from "../src/lib/types.ts";
-import { claudeEnabled } from "./claude.ts";
-
-const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
-let client: Anthropic | null = null;
-const getClient = () => (client ??= new Anthropic());
+import { claudeEnabled, fast, getClient, track } from "./claude.ts";
 
 export interface AskTurn { role: "user" | "assistant"; content: string }
 export interface AskResult { reply: string; people: { id: string; reason: string }[]; via: string }
@@ -19,20 +14,21 @@ const AskSchema = z.object({
 
 const SYSTEM = `Eres el asistente de Coincide dentro de un evento de networking. Ayudas a la persona a encontrar, entre los asistentes, a quién acercarse.
 
-Recibes la lista de asistentes con datos internos de su trabajo (sector, rol, trayectoria, qué buscan, si contratan) y las coincidencias personales que ya hemos calculado con la persona que te escribe.
+Recibes la lista de asistentes con lo que cada uno ha decidido compartir (perfil profesional, qué busca y en qué puede ayudar, si contrata) y las coincidencias personales que ya hemos calculado con la persona que te escribe. Lo que alguien no ha compartido no aparece: no lo supongas.
 
 Cómo responder:
 - Elige como mucho 3 personas que cumplan lo que pide. Entre las que lo cumplen, prioriza a quien tenga más cosas en común con la persona (las coincidencias son el gancho para acercarse).
 - "reply": 1 o 2 frases en español de España, cercanas y directas. Tutea. Sin listas ni markdown. Si nadie encaja, dilo y sugiere lo más parecido.
 - "people[].reason": una frase corta que junte por qué encaja con lo que pide y lo que tenéis en común. Ej.: "Trabaja en farma y, como tú, vivió en Londres en 2019."
-- Habla solo del sector en general (por ejemplo "trabaja en la industria farmacéutica"). Nunca digas su puesto, cargo, nivel ni empresa: la app no muestra cargos para no intimidar. No inventes nada que no esté en los datos.
+- Puedes citar su rol o su empresa solo si vienen en sus datos (los ha compartido). No inventes nada que no esté en los datos.
 - Usa solo ids de la lista.`;
 
 function candidates(me: Attendee, others: Attendee[]) {
   return others.map((a) => ({
     id: a.id,
     nombre: a.name,
-    trabajo: a.work ?? null,
+    trabajo: a.pro ? { rol: a.pro.rol, sector: a.pro.sector, area: a.pro.area, empresa: a.pro.historial.find((h) => h.actual)?.empresa ?? null } : null,
+    busca_y_ofrece: a.intent ? { objetivos: a.intent.objetivos, busca: a.intent.busca, puede_ayudar: a.intent.puedeAyudar, mentoria: a.intent.temaMentoria, contratando: a.intent.contratando } : null,
     facts: a.facts.filter((f) => f.visible).map((f) => `${f.label}${f.year ? ` (${f.year})` : ""}`),
     en_comun_contigo: matchFacts(me.facts, a).map((m) => m.text),
   }));
@@ -44,8 +40,8 @@ export async function ask(me: Attendee, others: Attendee[], history: AskTurn[]):
 
   const ctx = JSON.stringify(candidates(me, others));
   const res = await getClient().messages.parse({
-    model: MODEL,
-    max_tokens: 4000,
+    ...fast(),
+    max_tokens: 2000,
     output_config: { effort: "low", format: zodOutputFormat(AskSchema) },
     system: [
       { type: "text", text: SYSTEM },
@@ -57,6 +53,7 @@ export async function ask(me: Attendee, others: Attendee[], history: AskTurn[]):
       ...history.slice(-8).map((h) => ({ role: h.role, content: h.content })),
     ],
   });
+  track(res.usage, "pregunta");
   if (res.stop_reason === "refusal" || !res.parsed_output) return ruleAsk(me, others, last);
   const ids = new Set(others.map((o) => o.id));
   return { ...res.parsed_output, people: res.parsed_output.people.filter((p) => ids.has(p.id)).slice(0, 3), via: "claude" };
@@ -83,8 +80,8 @@ function ruleAsk(me: Attendee, others: Attendee[], q: string): AskResult {
   if (!terms.length) terms = nq.split(/\W+/).filter((w) => w.length > 4);
   const scored = others
     .map((a) => {
-      const w = a.work;
-      const txt = norm(w ? `${w.sector} ${w.area} ${w.rol} ${w.trayectoria} ${nq.includes("contrat") ? w.contratando : ""}` : "");
+      const w = a.pro, i = a.intent;
+      const txt = norm(`${w ? `${w.sector} ${w.area} ${w.rol} ${w.trayectoria ?? ""}` : ""} ${i && i.contratando.startsWith("Sí") ? "contratando" : ""}`);
       const fit = terms.filter((t) => txt.includes(t)).length;
       const matches = matchFacts(me.facts, a);
       return { a, fit, matches };
@@ -102,7 +99,7 @@ function ruleAsk(me: Attendee, others: Attendee[], q: string): AskResult {
       : `He encontrado ${scored.length === 1 ? "a una persona" : `a ${scored.length} personas`} que encajan.`,
     people: scored.map(({ a, matches }) => ({
       id: a.id,
-      reason: `${a.work?.sector ? `Trabaja en ${a.work.sector.toLowerCase()}` : "Encaja con lo que buscas"}${matches.length ? ` y ${matches[0].text.charAt(0).toLowerCase()}${matches[0].text.slice(1)}` : ""}.`,
+      reason: `${a.pro?.sector ? `Trabaja en ${a.pro.sector.toLowerCase()}` : "Encaja con lo que buscas"}${matches.length ? ` y ${matches[0].text.charAt(0).toLowerCase()}${matches[0].text.slice(1)}` : ""}.`,
     })),
     via: "reglas",
   };
