@@ -2,3 +2,32 @@ node_modules
 dist
 .env
 server/data/db.json
+
+Nova_Hackathon_The_Challenge.pdf
+cadencia/
+demo/
+eda/
+kit_hackathon_networking/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
