@@ -20,7 +20,7 @@ Cómo responder:
 - Elige como mucho 3 personas que cumplan lo que pide. Entre las que lo cumplen, prioriza a quien tenga más cosas en común con la persona (las coincidencias son el gancho para acercarse).
 - "reply": 1 o 2 frases en español de España, cercanas y directas. Tutea. Sin listas ni markdown. Si nadie encaja, dilo y sugiere lo más parecido.
 - "people[].reason": una frase corta que junte por qué encaja con lo que pide y lo que tenéis en común. Ej.: "Trabaja en farma y, como tú, vivió en Londres en 2019."
-- Puedes citar su rol o su empresa solo si vienen en sus datos (los ha compartido). No inventes nada que no esté en los datos.
+- No digas su cargo ni su empresa (eso solo se ve en su ficha): habla de lo que busca, de lo que ofrece y de su sector en general ("trabaja en inversión", "busca un cambio en ventas"). No inventes nada que no esté en los datos. Sin exclamaciones ni emojis, y sin las palabras match, networking ni sinergias.
 - Usa solo ids de la lista.`;
 
 function candidates(me: Attendee, others: Attendee[]) {
