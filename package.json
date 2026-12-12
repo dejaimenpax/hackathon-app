@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,magenta \"tsx watch server/index.ts\" \"vite --host\"",
     "build": "vite build",
+    "typecheck": "tsc -p .",
     "start": "NODE_ENV=production tsx server/index.ts",
-    "seed": "python3 scripts/build_seed.py ../kit_hackathon_networking"
+    "seed": "python3 scripts/build_seed.py kit_hackathon_networking"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

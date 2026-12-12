@@ -1,23 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { api, local } from "../api";
-import { rankAttendees, type Match } from "../lib/match";
-import { CATEGORIES, type Attendee, type Category, type EventInfo } from "../lib/types";
-import { Avatar, CatIcon, Chevron, Logo, Nav, Sheet, Venn, useToast } from "../components/ui";
-import { Onboarding } from "./Onboarding";
-import { AskSheet, type ChatMsg } from "../components/AskSheet";
-import { matchFacts as mf } from "../lib/match";
-import { CLOSE_MSG, getPlugin } from "../lib/plugin";
-
-// Dentro de Luma, salir significa cerrar el panel, no ir a la portada de Coincide.
-const embedded = window.parent !== window;
-const leave = () => { if (embedded) window.parent.postMessage(CLOSE_MSG, location.origin); else location.hash = "/"; };
-const chatOn = () => !embedded || getPlugin().chat;
+import type { Attendee, EventInfo } from "@shared/domain";
+import { matchFacts, rankAttendees, type Match } from "@shared/matching";
+import { firstName } from "@shared/text";
+import { api } from "@/api/client";
+import { session } from "@/api/session";
+import { assistantEnabled, embedded, leaveApp } from "@/integrations/embed";
+import { AskSheet, type ChatMsg } from "@/features/assistant/AskSheet";
+import { Onboarding } from "@/features/onboarding/Onboarding";
+import { Avatar, CatIcon, Logo, Nav, Sheet, Venn } from "@/ui/components";
+import { FactsList } from "./FactsList";
+import { PersonSheet } from "./PersonSheet";
 
 export function EventScreen({ code, person }: { code: string; person?: string }) {
   const [event, setEvent] = useState<EventInfo | null>(null);
   const [attendees, setAttendees] = useState<Attendee[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [me, setMe] = useState<Attendee | null>(() => local.getMe(code));
+  const [me, setMe] = useState<Attendee | null>(() => session.getMe(code));
   const [editing, setEditing] = useState(false);
   const [tab, setTab] = useState<"match" | "all">("match");
   const [q, setQ] = useState("");
@@ -34,9 +32,9 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       setMe((cur) => {
         const found = cur && r.attendees.find((a) => a.id === cur.id);
         if (found) return found;
-        if (cur) local.clearMe(code); // perfil viejo que ya no está en el servidor
+        if (cur) session.clearMe(code); // perfil viejo que ya no está en el servidor
         const demo = r.attendees.find((a) => a.demoMe);
-        if (demo && (!local.loggedOut(code) || cur)) { local.setMe(code, demo); return demo; }
+        if (demo && (!session.loggedOut(code) || cur)) { session.setMe(code, demo); return demo; }
         return null;
       });
     }).catch((e) => setError(e.message));
@@ -53,7 +51,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
     const a = pending.current && me && attendees.find((x) => x.id === pending.current);
     if (!a) return;
     pending.current = undefined;
-    setOpen({ a, matches: mf(me.facts, a) });
+    setOpen({ a, matches: matchFacts(me.facts, a) });
   }, [attendees, me]);
 
   const others = useMemo(() => attendees.filter((a) => a.id !== me?.id), [attendees, me]);
@@ -70,8 +68,8 @@ export function EventScreen({ code, person }: { code: string; person?: string })
         event={event}
         attendees={others}
         existing={editing ? me : null}
-        onCancel={editing ? () => setEditing(false) : leave}
-        onDone={(saved) => { local.setMe(code, saved); setMe(saved); setEditing(false); load(); }}
+        onCancel={editing ? () => setEditing(false) : leaveApp}
+        onDone={(saved) => { session.setMe(code, saved); setMe(saved); setEditing(false); load(); }}
       />
     );
 
@@ -90,7 +88,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
 
       <div className="hero-card pop">
         <Venn />
-        <div className="tag">Hola, {me.name.split(" ")[0]}</div>
+        <div className="tag">Hola, {firstName(me.name)}</div>
         <h2>{withMatch.length ? `${withMatch.length} personas coinciden contigo` : "Aún nadie coincide contigo"}</h2>
         <p>
           {withMatch.length
@@ -133,14 +131,14 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       </div>
 
       <div style={{ height: 90 }} />
-      {chatOn() && !askOpen && !open && !menu && (
+      {assistantEnabled() && !askOpen && !open && !menu && (
         <button className="fab" onClick={() => setAskOpen(true)}>
           <Logo size={24} stroke="#fff" /> Pregúntale a Coincide
         </button>
       )}
       {askOpen && (
         <AskSheet code={code} me={me} attendees={others} msgs={chat} setMsgs={setChat}
-          onOpenPerson={(a) => setOpen({ a, matches: mf(me.facts, a) })} onClose={() => setAskOpen(false)} />
+          onOpenPerson={(a) => setOpen({ a, matches: matchFacts(me.facts, a) })} onClose={() => setAskOpen(false)} />
       )}
       {open && <PersonSheet a={open.a} matches={open.matches} onClose={() => setOpen(null)} />}
       {menu && (
@@ -153,90 +151,10 @@ export function EventScreen({ code, person }: { code: string; person?: string })
           <FactsList facts={me.facts.filter((f) => f.visible)} />
           <div style={{ padding: "20px 20px 0", display: "grid", gap: 10 }}>
             <button className="btn" onClick={() => { setMenu(false); setEditing(true); }}>Editar mis facts</button>
-            <button className="btn plain" onClick={() => { local.clearMe(code); setMe(null); setMenu(false); }}>Salir de este dispositivo</button>
+            <button className="btn plain" onClick={() => { session.clearMe(code); setMe(null); setMenu(false); }}>Salir de este dispositivo</button>
           </div>
         </Sheet>
       )}
     </>
-  );
-}
-
-function FactsList({ facts, exclude }: { facts: Attendee["facts"]; exclude?: Set<string> }) {
-  const rest = facts.filter((f) => !exclude?.has(f.id));
-  const cats = (Object.keys(CATEGORIES) as Category[]).filter((c) => rest.some((f) => f.category === c));
-  return (
-    <>
-      {cats.map((c) => (
-        <div key={c}>
-          <div className="section-header"><CatIcon cat={c} size={14} /> {CATEGORIES[c].title}</div>
-          <div className="group">
-            {rest.filter((f) => f.category === c).map((f) => (
-              <div className="row" key={f.id}><div className="row-main"><div className="row-title">{f.label}{f.year ? <span className="muted"> · {f.year}</span> : null}</div>{f.detail && <div className="row-sub">{f.detail}</div>}</div></div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </>
-  );
-}
-
-function PersonSheet({ a, matches, onClose }: { a: Attendee; matches: Match[]; onClose: () => void }) {
-  const [opener, setOpener] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [toast, setToast] = useToast();
-  const first = a.name.split(" ")[0];
-
-  async function getOpener() {
-    setLoading(true);
-    try {
-      const r = await api.icebreaker(first, matches.map((m) => m.text));
-      setOpener(r.opener);
-    } catch (e) {
-      setToast((e as Error).message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <Sheet onClose={onClose}>
-      <div className="center" style={{ padding: "22px 20px 4px" }}>
-        <div style={{ display: "inline-block", padding: 6, borderRadius: "50%", border: "1px solid var(--line2)" }}>
-          <Avatar src={a.photo} name={a.name} size={128} />
-        </div>
-        <div className="sheet-name">{a.name}</div>
-        <div className="row-sub">Busca su cara en la sala</div>
-      </div>
-
-      {matches.length > 0 && (
-        <>
-          <div className="section-header">Lo que compartís</div>
-          <div className="group">
-            {matches.map((m) => (
-              <div className="row" key={m.theirs.id}>
-                <div className={`row-emoji ${m.strong ? "accent" : ""}`}><CatIcon cat={m.theirs.category} /></div>
-                <div className="row-main"><div className="row-title" style={{ fontWeight: m.strong ? 500 : 400 }}>{m.text}</div>{m.theirs.detail && <div className="row-sub">{m.theirs.detail}</div>}</div>
-              </div>
-            ))}
-          </div>
-          <div className="section-header">Para romper el hielo</div>
-          {opener ? (
-            <div className="opener pop">“{opener}”</div>
-          ) : (
-            <div style={{ padding: "0 20px" }}>
-              <button className="btn secondary" onClick={getOpener} disabled={loading}>
-                {loading ? <span className="spinner" /> : `¿Cómo saludo a ${first}?`}
-              </button>
-            </div>
-          )}
-        </>
-      )}
-
-      <FactsList facts={a.facts} exclude={new Set(matches.map((m) => m.theirs.id))} />
-      <div style={{ padding: "18px 20px 0" }}>
-        <button className="btn plain" onClick={onClose}>Cerrar</button>
-      </div>
-      {toast}
-    </Sheet>
   );
 }

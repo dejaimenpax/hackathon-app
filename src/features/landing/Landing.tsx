@@ -1,4 +1,4 @@
-import { Logo, Nav, Venn, useToast } from "../components/ui";
+import { Logo, Nav, Venn, useToast } from "@/ui/components";
 
 export function Landing() {
   const [toast] = useToast();

@@ -1,28 +1,12 @@
 import { useMemo, useRef, useState } from "react";
-import { api } from "../api";
-import { normalize } from "../lib/match";
-import { CATEGORIES, type Attendee, type Category, type EventInfo, type Fact } from "../lib/types";
-import { Avatar, CatIcon, Chevron, Nav, Switch, useToast } from "../components/ui";
+import { CATEGORIES, type Attendee, type Category, type EventInfo, type Fact } from "@shared/domain";
+import { normalize } from "@shared/matching";
+import { api } from "@/api/client";
+import { Avatar, CatIcon, Chevron, Nav, Switch, useToast } from "@/ui/components";
+import { resizePhoto } from "./photo";
+import { buildSuggestions } from "./suggestions";
 
 const uid = () => Math.random().toString(36).slice(2, 10);
-
-const DEFAULTS: Partial<Record<Category, string[]>> = {
-  evento: ["Mutua Madrid Open", "Mad Cool", "Mobile World Congress", "South Summit", "Web Summit Lisboa", "Maratón de Madrid", "Primavera Sound", "Final de la Champions en Madrid", "Sanfermines"],
-  hobby: ["Pádel", "Running", "Escalada", "Yoga", "Montañismo", "Surf", "Ciclismo de carretera", "Ajedrez", "Cerámica", "Guitarra"],
-  viaje: ["Japón", "Camino de Santiago", "Nueva York", "Islandia", "México", "Tailandia", "Marruecos"],
-  vivido: ["Londres", "Reino Unido", "Berlín", "París", "Nueva York", "Barcelona", "Lisboa"],
-};
-
-async function resizePhoto(file: File): Promise<string> {
-  const img = await createImageBitmap(file);
-  const size = 360;
-  const c = document.createElement("canvas");
-  c.width = c.height = size;
-  const ctx = c.getContext("2d")!;
-  const s = Math.min(img.width, img.height);
-  ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
-  return c.toDataURL("image/jpeg", 0.82);
-}
 
 function AddInput({ placeholder, onAdd }: { placeholder: string; onAdd: (v: string) => void }) {
   const [v, setV] = useState("");
@@ -56,21 +40,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
   const [toast, setToast] = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
 
-  // Sugerencias: lo más repetido entre los asistentes del evento + una lista base.
-  const suggestions = useMemo(() => {
-    const out: Partial<Record<Category, string[]>> = {};
-    for (const cat of Object.keys(CATEGORIES) as Category[]) {
-      const counts = new Map<string, { label: string; n: number }>();
-      for (const a of attendees) for (const f of a.facts) if (f.category === cat) {
-        const k = normalize(f.label);
-        counts.set(k, { label: f.label, n: (counts.get(k)?.n ?? 0) + 1 });
-      }
-      const popular = [...counts.values()].sort((a, b) => b.n - a.n).map((x) => x.label);
-      const merged = [...popular, ...(DEFAULTS[cat] ?? [])];
-      out[cat] = merged.filter((l, i) => merged.findIndex((m) => normalize(m) === normalize(l)) === i).slice(0, 10);
-    }
-    return out;
-  }, [attendees]);
+  const suggestions = useMemo(() => buildSuggestions(attendees), [attendees]);
 
   const has = (cat: Category, label: string) => facts.some((f) => f.category === cat && normalize(f.label) === normalize(label));
   const add = (cat: Category, label: string, year: number | null = null) => {

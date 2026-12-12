@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { api } from "../api";
-import { matchFacts } from "../lib/match";
-import type { Attendee } from "../lib/types";
-import { Avatar, Logo, Sheet } from "./ui";
+import type { Attendee } from "@shared/domain";
+import { matchFacts } from "@shared/matching";
+import { api } from "@/api/client";
+import { Avatar, Logo, Sheet } from "@/ui/components";
 
 export interface ChatMsg {
   role: "user" | "assistant";

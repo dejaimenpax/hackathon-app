@@ -1,6 +1,7 @@
+// Piezas de UI reutilizables (estilo iOS). Sin lógica de negocio ni llamadas a la API.
 import { useEffect, useState, type ReactNode } from "react";
 
-import type { Category } from "../lib/types";
+import type { Category } from "@shared/domain";
 
 export function Avatar({ src, name, size = 56 }: { src?: string; name: string; size?: number }) {
   const [broken, setBroken] = useState(false);

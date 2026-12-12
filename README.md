@@ -19,10 +19,12 @@ Sin clave de Claude todo funciona con reglas simples. Con clave, Claude (`claude
 
 ## Qué hay
 
-- `src/screens/Onboarding.tsx`: onboarding de 7 pasos (nombre + foto, sitios, eventos con año, aficiones y viajes, texto libre con Claude, revisión con interruptor por fact).
-- `src/screens/EventScreen.tsx`: lista de asistentes ordenada por coincidencias, ficha de cada persona y sugerencia para saludar.
-- `src/lib/match.ts`: el matching. Mismo evento y mismo año pesa más ("Los dos estuvisteis en el Mutua Madrid Open 2022"); también cruza origen, sitios vividos y viajes.
-- `server/`: API Express con almacenamiento en `server/data/db.json` (se crea a partir de `seed.json`). `POST /api/reset-demo` lo devuelve al estado inicial.
+La arquitectura por módulos y las reglas para trabajar en el repo están en [AGENTS.md](AGENTS.md).
+
+- `src/features/onboarding/Onboarding.tsx`: onboarding de 7 pasos (nombre + foto, sitios, eventos con año, aficiones y viajes, texto libre con Claude, revisión con interruptor por fact).
+- `src/features/event/EventScreen.tsx`: lista de asistentes ordenada por coincidencias, ficha de cada persona y sugerencia para saludar.
+- `shared/matching/`: el matching (lo usan cliente y servidor). Mismo evento y mismo año pesa más ("Los dos estuvisteis en el Mutua Madrid Open 2022"); también cruza origen, sitios vividos y viajes.
+- `server/`: API Express. Persistencia detrás de `server/store/` (hoy `server/data/db.json`, que se crea a partir de `seed.json`) e IA detrás de `server/ai/` (Claude o reglas). `POST /api/reset-demo` lo devuelve al estado inicial.
 - `scripts/build_seed.py`: genera 36 asistentes de demo a partir del kit de Nova (`npm run seed`).
 
 ## Datos de demo

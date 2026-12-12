@@ -1,3 +1,5 @@
+// Modelo de dominio compartido por cliente y servidor. Sin dependencias: solo tipos y constantes.
+
 export type Category = "evento" | "origen" | "vivido" | "viaje" | "hobby" | "estudios" | "otro";
 
 export interface Fact {

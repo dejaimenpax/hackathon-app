@@ -1,52 +1,6 @@
-import type { Attendee, Category, Fact } from "./types";
-
-// Alias para que "Madrid Open" y "Mutua Madrid Open" cuenten como lo mismo.
-const ALIASES: Record<string, string> = {
-  "madrid open": "mutua madrid open",
-  "open de madrid": "mutua madrid open",
-  "mutua madrid open de tenis": "mutua madrid open",
-  "torneo de tenis de madrid": "mutua madrid open",
-  "mwc": "mobile world congress",
-  "mobile world congress barcelona": "mobile world congress",
-  "mwc barcelona": "mobile world congress",
-  "web summit": "web summit lisboa",
-  "web summit lisbon": "web summit lisboa",
-  "san fermin": "sanfermines",
-  "san fermines": "sanfermines",
-  "maraton madrid": "maraton de madrid",
-  "rock n roll madrid maraton": "maraton de madrid",
-  "london": "londres",
-  "uk": "reino unido",
-  "inglaterra": "reino unido",
-  "united kingdom": "reino unido",
-  "new york": "nueva york",
-  "nyc": "nueva york",
-  "usa": "estados unidos",
-  "eeuu": "estados unidos",
-  "ee uu": "estados unidos",
-  "el camino de santiago": "camino de santiago",
-  "padel": "padel",
-  "correr": "running",
-  "salir a correr": "running",
-  "bici de carretera": "ciclismo de carretera",
-  "ciclismo": "ciclismo de carretera",
-  "f1 barcelona": "gran premio de f1 de barcelona",
-  "gp de barcelona": "gran premio de f1 de barcelona",
-  "gran premio de espana": "gran premio de f1 de barcelona",
-};
-
-export function normalize(label: string): string {
-  let s = label
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/\b(19|20)\d{2}\b/g, "")
-    .replace(/[^a-z0-9ñ ]+/g, " ")
-    .replace(/^(el|la|los|las|en|un|una)\s+/, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  return ALIASES[s] ?? s;
-}
+import type { Attendee, Category, Fact } from "../domain.ts";
+import { firstName } from "../text.ts";
+import { normalize } from "./normalize.ts";
 
 function art(label: string, prep: "en" | "a"): string {
   const n = normalize(label);
@@ -57,6 +11,8 @@ function art(label: string, prep: "en" | "a"): string {
   return `${prep} ${a} ${label}`;
 }
 
+// Puntuación: mismo sitio/evento y mismo año = 3 (strong) · estudios = 2,5-3 · evento = 2 ·
+// lugar misma categoría = 2, cruzada (origen/vivido/viaje) = 1,5 · afición = 1,5 · otro = 1.
 const PLACE: Category[] = ["origen", "vivido", "viaje"];
 
 export interface Match {
@@ -85,7 +41,7 @@ function placeText(a: Fact, b: Fact, name: string): string {
 }
 
 export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
-  const name = other.name.split(" ")[0];
+  const name = firstName(other.name);
   const out: Match[] = [];
   const used = new Set<string>();
   for (const a of myFacts) {
@@ -141,13 +97,4 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
     }
   }
   return out.sort((x, y) => y.score - x.score);
-}
-
-export function rankAttendees(myFacts: Fact[], others: Attendee[]) {
-  return others
-    .map((a) => {
-      const matches = matchFacts(myFacts, a);
-      return { attendee: a, matches, score: matches.reduce((s, m) => s + m.score, 0) };
-    })
-    .sort((x, y) => y.score - x.score || x.attendee.name.localeCompare(y.attendee.name));
 }

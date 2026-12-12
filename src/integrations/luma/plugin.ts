@@ -1,4 +1,4 @@
-// Estado del plug-in en la maqueta de Luma. Lo cambia el organizador y lo leen
+// Contrato entre Luma (anfitrión) y Coincide (embebido). Estado del plug-in en la maqueta de Luma. Lo cambia el organizador y lo leen
 // la página del evento y Coincide (mismo origen), así se ve el efecto al momento.
 export interface PluginState { active: boolean; block: boolean; chat: boolean; email: boolean }
 const KEY = "coincide:luma-plugin";
