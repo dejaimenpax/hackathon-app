@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "coincide", "runtimeExecutable": "env", "runtimeArgs": ["PORT=8787", "npm", "run", "dev"], "port": 5173 },
+    { "name": "coincide-alt", "runtimeExecutable": "env", "runtimeArgs": ["PORT=8797", "WEB_PORT=5183", "DB_FILE=server/data/db-alt.json", "npx", "concurrently", "-k", "tsx watch server/index.ts", "vite --host --bypass-lock"], "port": 5183 }
+  ]
+}

@@ -1,0 +1,2550 @@
+{
+  "seedVersion": 10,
+  "events": {
+    "nova-claude": {
+      "code": "nova-claude",
+      "name": "Claude x Nova Hackathon",
+      "organizer": "Nova Talent",
+      "date": "11–13 dic 2026",
+      "venue": "Oficina de Nova · Madrid",
+      "city": "Madrid"
+    }
+  },
+  "attendees": [
+    {
+      "id": "R004",
+      "eventCode": "nova-claude",
+      "name": "Rafael C.",
+      "photo": "https://randomuser.me/api/portraits/men/20.jpg",
+      "facts": [
+        {
+          "id": "R004-0",
+          "category": "origen",
+          "label": "Andalucía",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R004-1",
+          "category": "vivido",
+          "label": "Sevilla",
+          "year": 2017,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R004-2",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Consultoría tecnológica",
+        "area": "Tecnología",
+        "rol": "Desarrollador backend Java",
+        "trayectoria": "Fue periodista en prensa local de Andalucía durante varios años y después estuvo un par de años de camarero mientras se reciclaba. En 2024 entró de prácticas en una consultora tecnológica en Madrid y ahora desarrolla microservicios en Java para clientes.",
+        "busca": "Alguien que trabaje en una gran tecnológica en Madrid o Barcelona y haya hecho de entrevistador. Que me haga un simulacro y me diga sin anestesia en qué fallo.",
+        "contratando": "No",
+        "puede_ayudar": "Pasar de periodista a backend pasados los 30"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R005",
+      "eventCode": "nova-claude",
+      "name": "Yanelis O.",
+      "photo": "https://randomuser.me/api/portraits/women/79.jpg",
+      "facts": [
+        {
+          "id": "R005-0",
+          "category": "viaje",
+          "label": "Camino de Santiago",
+          "year": 2021,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Su primer viaje largo por España"
+        },
+        {
+          "id": "R005-1",
+          "category": "origen",
+          "label": "Latinoamérica",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R005-2",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R005-3",
+          "category": "hobby",
+          "label": "Yoga",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Retail",
+        "area": "Retail y moda",
+        "rol": "Desarrolladora backend",
+        "trayectoria": "Estudió informática en Latinoamérica y trabajó unos meses en una empresa pública de software allí. Llegó a Madrid en 2021 y desde entonces es desarrolladora backend en el área de tecnología de una gran cadena de talleres y recambios.",
+        "busca": "Otros desarrolladores latinos que hayan dado el salto a empresas grandes o internacionales en Madrid. Que me cuenten cómo fueron sus entrevistas y qué les pidieron.",
+        "contratando": "No",
+        "puede_ayudar": "Buscar trabajo de desarrolladora con el permiso atado al contrato"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R019",
+      "eventCode": "nova-claude",
+      "name": "Begoña L.",
+      "photo": "https://randomuser.me/api/portraits/women/14.jpg",
+      "facts": [
+        {
+          "id": "R019-0",
+          "category": "vivido",
+          "label": "Reino Unido",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R019-1",
+          "category": "estudios",
+          "label": "Bootcamp de programación",
+          "year": 2018,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R019-2",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R019-3",
+          "category": "hobby",
+          "label": "Surf",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Banca / tecnología",
+        "area": "Finanzas y seguros",
+        "rol": "Desarrolladora front-end",
+        "trayectoria": "Empezó en investigación y bases de datos geográficas en la universidad. Después encadenó trabajos de apoyo administrativo y, en una etapa en Reino Unido, de auxiliar en una residencia. Pasados los 40 hizo un bootcamp de programación para mujeres y desde 2018 trabaja como desarrolladora front-end para banca.",
+        "busca": "Gente que cambió de profesión tarde, como yo, y le ha ido bien. Y gente joven del sector que me cuente qué se está moviendo.",
+        "contratando": "No",
+        "puede_ayudar": "Reciclarse a programación pasados los 40 con un bootcamp"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R020",
+      "eventCode": "nova-claude",
+      "name": "Gonzalo R.",
+      "photo": "https://randomuser.me/api/portraits/men/33.jpg",
+      "facts": [
+        {
+          "id": "R020-0",
+          "category": "evento",
+          "label": "Mutua Madrid Open",
+          "year": 2022,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Le regalaron entradas para la semifinal"
+        },
+        {
+          "id": "R020-1",
+          "category": "viaje",
+          "label": "Camino de Santiago",
+          "year": 2021,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Lo hizo desde Sarria al volver de Alemania"
+        },
+        {
+          "id": "R020-2",
+          "category": "vivido",
+          "label": "Alemania",
+          "year": 2017,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R020-3",
+          "category": "estudios",
+          "label": "Doctorado en Química",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R020-4",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R020-5",
+          "category": "hobby",
+          "label": "Montañismo",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Software científico",
+        "area": "Ciencia e investigación",
+        "rol": "Desarrollador front-end",
+        "trayectoria": "Químico de formación, hizo el doctorado y fue investigador y profesor en una universidad alemana unos cuatro años. En 2021 volvió a España y se reconvirtió a desarrollo web; tras pasar por una gran consultora y una startup de salud, ahora lleva el front de una plataforma de software científico.",
+        "busca": "Gente que haya saltado de la ciencia al software y ahora esté en un rol senior o de liderazgo. En biotech o farma, mejor.",
+        "contratando": "No",
+        "puede_ayudar": "Salir de la academia al desarrollo web después del doctorado"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R021",
+      "eventCode": "nova-claude",
+      "name": "Kevin M.",
+      "photo": "https://randomuser.me/api/portraits/men/60.jpg",
+      "facts": [
+        {
+          "id": "R021-0",
+          "category": "vivido",
+          "label": "Reino Unido",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R021-1",
+          "category": "estudios",
+          "label": "Bootcamp de programación",
+          "year": 2024,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R021-2",
+          "category": "evento",
+          "label": "Mobile World Congress",
+          "year": 2026,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R021-3",
+          "category": "hobby",
+          "label": "Running",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Desarrollo web",
+        "area": "Tecnología",
+        "rol": "Desarrollador full stack freelance (buscando primer empleo)",
+        "trayectoria": "Trabajó como jefe de equipo en un hotel en Reino Unido y después en un gran almacén logístico cerca de Madrid. Tras unas prácticas de contabilidad, hizo un bootcamp de desarrollo full stack y desde 2025 hace proyectos por su cuenta y colabora con un proyecto deportivo pequeño mientras busca su primer empleo como desarrollador.",
+        "busca": "Desarrolladores con algunos años que me revisen los proyectos y me digan si estoy listo. Y gente de empresas que contraten juniors de verdad.",
+        "contratando": "No",
+        "puede_ayudar": "Montar proyectos de portfolio que parezcan curro real"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R022",
+      "eventCode": "nova-claude",
+      "name": "Diego F.",
+      "photo": "https://randomuser.me/api/portraits/men/35.jpg",
+      "facts": [
+        {
+          "id": "R022-0",
+          "category": "evento",
+          "label": "Mad Cool",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Repite todos los años"
+        },
+        {
+          "id": "R022-1",
+          "category": "estudios",
+          "label": "Erasmus en Bolonia",
+          "year": 2016,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Jugaba en el equipo de fútbol de la facultad"
+        },
+        {
+          "id": "R022-2",
+          "category": "hobby",
+          "label": "Fútbol",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R022-3",
+          "category": "otro",
+          "label": "Entrenador de fútbol base",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R022-4",
+          "category": "evento",
+          "label": "Maratón de Madrid",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Software / IA",
+        "area": "Tecnología",
+        "rol": "CTO",
+        "trayectoria": "Compaginó durante años la carrera con clases particulares y entrenando fútbol base. Fue científico de datos en una consultora Big Four, en una gran energética y en una teleco, donde llegó a liderar un equipo, y a principios de 2025 se fue de CTO a una startup de Madrid.",
+        "busca": "CTOs que hayan pasado de 5 a 50 ingenieros. Y backends senior que estén hartos de corporación y quieran algo con más impacto.",
+        "contratando": "Sí, ahora mismo",
+        "puede_ayudar": "Pasar de científico de datos en empresa grande a CTO de startup"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R023",
+      "eventCode": "nova-claude",
+      "name": "Mateo H.",
+      "photo": "https://randomuser.me/api/portraits/men/21.jpg",
+      "facts": [
+        {
+          "id": "R023-0",
+          "category": "vivido",
+          "label": "Norte de Europa",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R023-1",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R023-2",
+          "category": "evento",
+          "label": "Sanfermines",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R023-3",
+          "category": "hobby",
+          "label": "Running",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Salud digital / IA",
+        "area": "Salud",
+        "rol": "CTO",
+        "trayectoria": "Ingeniero de software con más de veinte años de carrera, varios de ellos en una gran tecnológica del norte de Europa. De vuelta en Madrid lideró ingeniería en una insurtech en pleno crecimiento, pasó por una gran tecnológica estadounidense y fue CTO de una startup de IA. Desde 2025 dirige tecnología en una empresa de IA aplicada a salud.",
+        "busca": "Pares: CTOs de empresas reguladas (salud, banca) con quienes hablar en confianza de cosas que no puedo contar a mi equipo. Y gente senior de ML que se esté pensando moverse.",
+        "contratando": "Sí, ahora mismo",
+        "puede_ayudar": "Montar equipos de ML en entornos regulados de salud"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R026",
+      "eventCode": "nova-claude",
+      "name": "Lucía P.",
+      "photo": "https://randomuser.me/api/portraits/women/29.jpg",
+      "facts": [
+        {
+          "id": "R026-0",
+          "category": "vivido",
+          "label": "Estados Unidos",
+          "year": 2023,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R026-1",
+          "category": "evento",
+          "label": "Web Summit Lisboa",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R026-2",
+          "category": "hobby",
+          "label": "Montañismo",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Consultoría",
+        "area": "Derecho y consultoría",
+        "rol": "Consultora de estrategia y operaciones",
+        "trayectoria": "Empezó como analista en el área tecnológica de una gran consultora en Madrid. Se fue a Estados Unidos, donde pasó casi tres años como analista de operaciones y sostenibilidad en una gestora inmobiliaria de centros comerciales. A la vuelta entró como consultora de estrategia en una consultora especializada en regulación financiera.",
+        "busca": "Gente que trabaje en estrategia o en sostenibilidad dentro de una eléctrica o de una startup de renovables en Madrid, que me cuente cómo es el día a día y cómo son sus procesos de selección. Y alguien que haya vuelto del extranjero y haya pasado por lo mismo.",
+        "contratando": "No",
+        "puede_ayudar": "Irte a trabajar a EE. UU. después de la carrera y volver a Madrid sin red"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R027",
+      "eventCode": "nova-claude",
+      "name": "Daria V.",
+      "photo": "https://randomuser.me/api/portraits/women/64.jpg",
+      "facts": [
+        {
+          "id": "R027-0",
+          "category": "origen",
+          "label": "Europa del Este",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R027-1",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R027-2",
+          "category": "hobby",
+          "label": "Yoga",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Consultoría",
+        "area": "Derecho y consultoría",
+        "rol": "Consultora de estrategia de marketing",
+        "trayectoria": "Nació en Europa del Este y se mudó a Madrid al terminar la carrera. Trabajó un año como analista de marketing digital en una empresa pequeña y desde hace unos dos años es consultora de estrategia de marketing en una firma Big Four.",
+        "busca": "Alguien que trabaje en growth en una startup de Madrid y que quiera hacer de mentora un rato al mes. Si es otra persona extranjera que haya empezado de cero aquí, mejor.",
+        "contratando": "No",
+        "puede_ayudar": "Entrar en una Big Four en Madrid siendo extranjera y sin red de universidad aquí"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R031",
+      "eventCode": "nova-claude",
+      "name": "Thomas L.",
+      "photo": "https://randomuser.me/api/portraits/men/29.jpg",
+      "facts": [
+        {
+          "id": "R031-0",
+          "category": "origen",
+          "label": "Francia",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R031-1",
+          "category": "vivido",
+          "label": "Barcelona",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R031-2",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R031-3",
+          "category": "hobby",
+          "label": "Escalada",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Abogacía",
+        "area": "Derecho y consultoría",
+        "rol": "Abogado senior associate de litigación y arbitraje",
+        "trayectoria": "Abogado de origen francés que vino a España para hacer un máster y se quedó. Trabajó unos cinco años en Barcelona en un despacho internacional y desde hace más de una década está en otro despacho internacional en Madrid, en litigación, arbitraje y operaciones de carteras de préstamos inmobiliarios para fondos.",
+        "busca": "General counsels o abogados senior in-house de fondos o servicers en Madrid, que me den una visión honesta de si mi perfil encaja y qué me falta.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Hacer carrera en un despacho en España siendo abogado extranjero"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R036",
+      "eventCode": "nova-claude",
+      "name": "Julien P.",
+      "photo": "https://randomuser.me/api/portraits/men/46.jpg",
+      "facts": [
+        {
+          "id": "R036-0",
+          "category": "origen",
+          "label": "Francia",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R036-1",
+          "category": "vivido",
+          "label": "Asia",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R036-2",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R036-3",
+          "category": "hobby",
+          "label": "Yoga",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Private equity",
+        "area": "Finanzas y seguros",
+        "rol": "Asociado de private equity",
+        "trayectoria": "Francés, hizo prácticas en banca, en estrategia de una empresa industrial y en un organismo público en el extranjero. Empezó como analista de private equity en Francia en una gestora mid-market y hace un par de años se trasladó a Madrid para el equipo ibérico, donde ya es asociado.",
+        "busca": "Partners o principals de fondos de VC en Madrid, y gente que haya pasado de PE a VC. También fundadores con los que pueda tener una relación más allá de un evento.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Preparar un caso de LBO para entrevistas de private equity"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R037",
+      "eventCode": "nova-claude",
+      "name": "Carla V.",
+      "photo": "https://randomuser.me/api/portraits/women/76.jpg",
+      "facts": [
+        {
+          "id": "R037-0",
+          "category": "evento",
+          "label": "Mutua Madrid Open",
+          "year": 2022,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Fue a cuartos y a la final"
+        },
+        {
+          "id": "R037-1",
+          "category": "evento",
+          "label": "Mad Cool",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Fue por los Red Hot Chili Peppers"
+        },
+        {
+          "id": "R037-2",
+          "category": "hobby",
+          "label": "Pádel",
+          "year": null,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Busca pareja para torneos de empresa"
+        },
+        {
+          "id": "R037-3",
+          "category": "origen",
+          "label": "Cataluña",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R037-4",
+          "category": "vivido",
+          "label": "Barcelona",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R037-5",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Private equity",
+        "area": "Finanzas y seguros",
+        "rol": "Asociada de private equity",
+        "trayectoria": "Catalana, hizo prácticas de M&A en Barcelona y se fue a Madrid a la banca de inversión de una gran entidad española, donde pasó casi cuatro años. Desde hace un par de años está en un fondo de private equity mid-market, primero como analista y ahora como asociada.",
+        "busca": "Mujeres senior en fondos, alguien con diez años más que yo que me diga si el MBA merece la pena. Y gente de fondos de impacto.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Pasar de banca de inversión a un fondo de private equity"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R047",
+      "eventCode": "nova-claude",
+      "name": "Amparo T.",
+      "photo": "https://randomuser.me/api/portraits/women/61.jpg",
+      "facts": [
+        {
+          "id": "R047-0",
+          "category": "origen",
+          "label": "Comunidad Valenciana",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R047-1",
+          "category": "vivido",
+          "label": "Valencia",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R047-2",
+          "category": "vivido",
+          "label": "Alicante",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R047-3",
+          "category": "evento",
+          "label": "Mobile World Congress",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R047-4",
+          "category": "hobby",
+          "label": "Running",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Compliance",
+        "area": "Finanzas y seguros",
+        "rol": "Responsable de cumplimiento normativo",
+        "trayectoria": "Abogada en ejercicio durante casi veinte años en la Comunidad Valenciana, asesorando como externa a empresas industriales y con una etapa breve en la administración de justicia. Hace unos cuatro años se mudó a Madrid para ser compliance officer de una empresa de investigación clínica, donde ahora es responsable del área.",
+        "busca": "Responsables legales o de compliance de empresas tecnológicas en Madrid, y gente que esté implantando la regulación de IA en empresas.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Pasar de abogada de despacho a compliance in-house cambiando de ciudad pasados los 45"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R051",
+      "eventCode": "nova-claude",
+      "name": "Andrés V.",
+      "photo": "https://randomuser.me/api/portraits/men/39.jpg",
+      "facts": [
+        {
+          "id": "R051-0",
+          "category": "origen",
+          "label": "Sudamérica",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R051-1",
+          "category": "evento",
+          "label": "Web Summit Lisboa",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Sanidad",
+        "area": "Salud",
+        "rol": "Médico de familia",
+        "trayectoria": "Se formó como médico en Sudamérica y llegó a Madrid hace casi diez años. Trabajó un par de años en una mutua mientras homologaba el título, hizo la residencia en un gran hospital público de la ciudad y ahora es médico de familia en un centro de salud de la Comunidad de Madrid.",
+        "busca": "Médicos que hayan dado el salto a farma (medical advisor, MSL) o a startups de salud digital, mejor si también vienen de primaria. Alguien que me diga honestamente qué les sirvió y qué no.",
+        "contratando": "No",
+        "puede_ayudar": "Homologar el título de Medicina viniendo de Latinoamérica y preparar el MIR mientras trabajas en otra cosa"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R077",
+      "eventCode": "nova-claude",
+      "name": "Irene C.",
+      "photo": "https://randomuser.me/api/portraits/women/71.jpg",
+      "facts": [
+        {
+          "id": "R077-0",
+          "category": "vivido",
+          "label": "Latinoamérica",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R077-1",
+          "category": "hobby",
+          "label": "Cine documental",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R077-2",
+          "category": "evento",
+          "label": "Maratón de Madrid",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Audiovisual",
+        "area": "Cultura, medios y diseño",
+        "rol": "Jefa de producción de cine documental",
+        "trayectoria": "Antropóloga de formación, pasó casi diez años en ONG de cooperación y proyectos sociales, con estancias largas en el extranjero donde empezó a grabar y producir vídeos para campañas. Después se formó en cine documental, dirigió la producción de un festival de cine temático y ahora trabaja como jefa de producción en un programa de residencias de cine fuera de Madrid.",
+        "busca": "Productoras de documental con algo de recorrido que coproduzcan con fuera. Y alguien que haya hecho el mismo salto que yo, de lo social al cine, para preguntarle cómo se lo montó.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Pasar de la cooperación al documental sin escuela de cine detrás"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R081",
+      "eventCode": "nova-claude",
+      "name": "Joaquín G.",
+      "photo": "https://randomuser.me/api/portraits/men/32.jpg",
+      "facts": [
+        {
+          "id": "R081-0",
+          "category": "origen",
+          "label": "Argentina",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R081-1",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R081-2",
+          "category": "evento",
+          "label": "Final de la Champions en Madrid",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Periodismo y comunicación",
+        "area": "Cultura, medios y diseño",
+        "rol": "Responsable de comunicación en una fundación",
+        "trayectoria": "Periodista nacido en Argentina, lleva más de una década en Madrid escribiendo como autónomo para medios digitales e impresos, sobre todo de política, energía y clima. Para llegar a fin de mes ha hecho redacción SEO, copy para agencias, newsletters para un medio latinoamericano y preproducción de una serie documental. Este año ha entrado como responsable de comunicación en una fundación del sector energético, con contrato temporal.",
+        "busca": "Directores/as de comunicación que vengan del periodismo y hayan dado el salto a empresa o fundación. Me gustaría preguntarles qué les costó más y cómo vendieron su perfil.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Vender temas de clima y energía a los medios siendo freelance y extranjero"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R083",
+      "eventCode": "nova-claude",
+      "name": "Mercedes L.",
+      "photo": "https://randomuser.me/api/portraits/women/83.jpg",
+      "facts": [
+        {
+          "id": "R083-0",
+          "category": "vivido",
+          "label": "Bilbao",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R083-1",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R083-2",
+          "category": "hobby",
+          "label": "Escalada",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Comunicación corporativa",
+        "area": "Cultura, medios y diseño",
+        "rol": "Responsable de comunicación interna",
+        "trayectoria": "Empezó como redactora en diarios regionales del norte y en una revista económica, donde llegó a redactora jefe. A principios de los 2000 pasó a la comunicación de empresa y lleva casi veinte años en una gran empresa española de infraestructuras, donde dirige la comunicación interna.",
+        "busca": "Directores/as de comunicación o de personas de empresas medianas que estén montando su área de comunicación interna. Y headhunters especializados en comunicación, no generalistas.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Hacer comunicación interna en una empresa con miles de personas en obra que no miran el correo"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R131",
+      "eventCode": "nova-claude",
+      "name": "Rubén M.",
+      "photo": "https://randomuser.me/api/portraits/men/41.jpg",
+      "facts": [
+        {
+          "id": "R131-0",
+          "category": "vivido",
+          "label": "Canarias",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R131-1",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R131-2",
+          "category": "hobby",
+          "label": "Escalada",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Ingeniería civil",
+        "area": "Construcción e inmobiliaria",
+        "rol": "Ingeniero de caminos en consultora de infraestructuras aeroportuarias",
+        "trayectoria": "Durante una década compaginó proyectos como autónomo para administraciones (urbanismo, abastecimiento, obras lineales) con unos cuatro años como técnico de un ayuntamiento en Canarias. Volvió a Madrid hace un par de años y, tras pasar por otra consultora, ahora trabaja en una ingeniería especializada en aeropuertos.",
+        "busca": "Ingenieros de mi edad en consultoras de infraestructuras de Madrid, sobre todo aeropuertos y agua. Gente con la que tomar algo y enterarme de por dónde se mueven los proyectos.",
+        "contratando": "No",
+        "puede_ayudar": "Hacer proyectos para ayuntamientos pequeños como autónomo: contratos menores, plazos y cómo cobrar"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R132",
+      "eventCode": "nova-claude",
+      "name": "Diego S.",
+      "photo": "https://randomuser.me/api/portraits/men/23.jpg",
+      "facts": [
+        {
+          "id": "R132-0",
+          "category": "vivido",
+          "label": "Londres",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Año y medio en una obra al este de Londres"
+        },
+        {
+          "id": "R132-1",
+          "category": "evento",
+          "label": "Mutua Madrid Open",
+          "year": 2022,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Estuvo en la Caja Mágica el día de la final"
+        },
+        {
+          "id": "R132-2",
+          "category": "hobby",
+          "label": "Pádel",
+          "year": null,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Juega los jueves por la noche en Chamartín"
+        },
+        {
+          "id": "R132-3",
+          "category": "evento",
+          "label": "Web Summit Lisboa",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R132-4",
+          "category": "evento",
+          "label": "Final de la Champions en Madrid",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Construcción",
+        "area": "Construcción e inmobiliaria",
+        "rol": "Jefe de producción en obra",
+        "trayectoria": "Entró de becario en una gran constructora española y ha hecho obra de naves logísticas e industriales en el sur de Madrid. Pasó cerca de año y medio en una obra de la empresa en Reino Unido y volvió a Madrid para una promoción de viviendas.",
+        "busca": "Gente que haya pasado de constructora a promotora o a gestión de proyectos para fondos, y que me diga si compensa de verdad.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Irte a una obra en Reino Unido con la constructora: papeles, idioma y si compensa de verdad"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R133",
+      "eventCode": "nova-claude",
+      "name": "Inés V.",
+      "photo": "https://randomuser.me/api/portraits/women/58.jpg",
+      "facts": [
+        {
+          "id": "R133-0",
+          "category": "vivido",
+          "label": "Sudamérica",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R133-1",
+          "category": "evento",
+          "label": "Primavera Sound",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R133-2",
+          "category": "hobby",
+          "label": "Montañismo",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Ingeniería civil",
+        "area": "Construcción e inmobiliaria",
+        "rol": "Ingeniera de caminos en asistencia técnica a la Administración",
+        "trayectoria": "Empezó en una constructora española en Sudamérica, donde pasó unos cinco años en obras de carreteras. A la vuelta entró en una consultora que da asistencia técnica al Ministerio en la red de carreteras y lleva allí más de diez años, primero en conservación y ahora en proyectos de sostenibilidad como vías ciclistas o iluminación eficiente.",
+        "busca": "Gente de movilidad sostenible y de ayuntamientos que esté haciendo carriles bici o infraestructura verde, fuera del mundillo del Ministerio.",
+        "contratando": "No",
+        "puede_ayudar": "Aguantar en obra de carreteras siendo la única mujer, que lo viví con veintitantos en Sudamérica"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R151",
+      "eventCode": "nova-claude",
+      "name": "Álvaro M.",
+      "photo": "https://randomuser.me/api/portraits/men/14.jpg",
+      "facts": [
+        {
+          "id": "R151-0",
+          "category": "vivido",
+          "label": "Londres",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Vivió en Shoreditch mientras trabajaba en banca"
+        },
+        {
+          "id": "R151-1",
+          "category": "hobby",
+          "label": "Pádel",
+          "year": null,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Se aficionó al volver a Madrid"
+        },
+        {
+          "id": "R151-2",
+          "category": "evento",
+          "label": "Maratón de Madrid",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Recursos humanos y selección",
+        "area": "Marketing y RR. HH.",
+        "rol": "Consultor de selección en boutique de headhunting de perfiles comerciales",
+        "trayectoria": "Empezó en banca haciendo revisiones de cumplimiento normativo y conocimiento del cliente, en Madrid y durante una temporada en el extranjero. En 2020 dio el salto a ventas como SDR en startups y después encadenó puestos de account executive en empresas de software para el sector legal. A principios de 2026, una boutique de headhunting de perfiles comerciales que había intentado moverle a él le ofreció cambiar de lado: ahora busca AEs, SDRs y jefes de ventas para empresas de software.",
+        "busca": "Heads of sales y directores comerciales de SaaS en Madrid que contraten AEs cada trimestre. Y algún headhunter con años que me enseñe a cerrar encargos en exclusiva sin regalar la tarifa.",
+        "contratando": "Sí, ahora mismo",
+        "puede_ayudar": "Pasar de SDR a AE sin carrera y prepararse el role play"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R152",
+      "eventCode": "nova-claude",
+      "name": "Óscar P.",
+      "photo": "https://randomuser.me/api/portraits/men/12.jpg",
+      "facts": [
+        {
+          "id": "R152-0",
+          "category": "origen",
+          "label": "Venezuela",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R152-1",
+          "category": "evento",
+          "label": "Primavera Sound",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R152-2",
+          "category": "evento",
+          "label": "Mobile World Congress",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Software",
+        "area": "Tecnología",
+        "rol": "Ejecutivo de cuentas en startup SaaS",
+        "trayectoria": "Trabajó en ventas de tienda y como closer para una agencia en Venezuela. Llegó a Madrid hace unos dos años y entró como SDR en una startup de software, donde le subieron a ejecutivo de cuentas en pocos meses.",
+        "busca": "Un head of sales o un AE senior que haya empezado de cero como yo y me diga qué hacer para pasar a mid-market. Y gente de otras startups de Madrid para no estar solo con los de mi empresa.",
+        "contratando": "No",
+        "puede_ayudar": "Entrar de SDR en Madrid recién llegado y sin que nadie conozca tus empresas anteriores"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R153",
+      "eventCode": "nova-claude",
+      "name": "Rubén C.",
+      "photo": "https://randomuser.me/api/portraits/men/77.jpg",
+      "facts": [
+        {
+          "id": "R153-0",
+          "category": "vivido",
+          "label": "Latinoamérica",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R153-1",
+          "category": "evento",
+          "label": "Final de la Champions en Madrid",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R153-2",
+          "category": "hobby",
+          "label": "Yoga",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Software inmobiliario",
+        "area": "Tecnología",
+        "rol": "Account executive en software para inmobiliarias",
+        "trayectoria": "Lleva unos quince años saltando entre sectores: eventos, un pequeño negocio propio en el extranjero con un socio, una agencia inmobiliaria de lujo y atención a clientes en una plataforma de inversión. Hace dos años entró como BDR en una empresa de software de gestión de alquileres que pertenece a un grupo grande del sector y ya cierra cuentas como AE.",
+        "busca": "Gente que haya hecho una carrera poco lineal y haya acabado bien en ventas de software. Y algún recruiter interno de scale-ups que me diga sinceramente si mi perfil encaja o no.",
+        "contratando": "No",
+        "puede_ayudar": "Volver a empezar de BDR con casi 40 sin que se te caigan los anillos"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R171",
+      "eventCode": "nova-claude",
+      "name": "Pilar C.",
+      "photo": "https://randomuser.me/api/portraits/women/0.jpg",
+      "facts": [
+        {
+          "id": "R171-0",
+          "category": "vivido",
+          "label": "Bilbao",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R171-1",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R171-2",
+          "category": "evento",
+          "label": "Primavera Sound",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R171-3",
+          "category": "hobby",
+          "label": "Fotografía analógica",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Consultoría jurídica",
+        "area": "Derecho y consultoría",
+        "rol": "Directora comercial en consultora jurídica",
+        "trayectoria": "Empezó en entidades financieras de factoring en Madrid y pasó más de una década en el norte dirigiendo equipos comerciales en una agencia de marketing y en una empresa de productos de diseño. Volvió a Madrid hace unos once años y dirige la parte comercial de una consultora jurídica especializada en el sector del automóvil.",
+        "busca": "Gerentes de pymes de 20 a 100 personas que no tienen director comercial y lo necesitan a ratos. Y mujeres que hayan hecho este cambio después de los 50.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Montar un equipo comercial en una pyme que nunca lo ha tenido"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R172",
+      "eventCode": "nova-claude",
+      "name": "Tomás G.",
+      "photo": "https://randomuser.me/api/portraits/men/24.jpg",
+      "facts": [
+        {
+          "id": "R172-0",
+          "category": "hobby",
+          "label": "Coches",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R172-1",
+          "category": "evento",
+          "label": "Web Summit Lisboa",
+          "year": 2022,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Automoción",
+        "area": "Industria y energía",
+        "rol": "Director de ventas en concesionario",
+        "trayectoria": "Lleva toda la vida vendiendo coches: de comercial de concesionario pasó a responsable de marca y a director de ventas en varias concesiones del este de Madrid. Durante unos dos años trabajó por su cuenta como formador de equipos comerciales del sector.",
+        "busca": "Vendedores buenos de coches, que no sobran. Y algún formador que viva de esto y me cuente cómo consigue clientes, porque yo no lo conseguí.",
+        "contratando": "Sí, ahora mismo",
+        "puede_ayudar": "Vender coches de una marca que todavía no conoce nadie"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R179",
+      "eventCode": "nova-claude",
+      "name": "Tomás L.",
+      "photo": "https://randomuser.me/api/portraits/men/13.jpg",
+      "facts": [
+        {
+          "id": "R179-0",
+          "category": "vivido",
+          "label": "Centroamérica",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R179-1",
+          "category": "vivido",
+          "label": "Caribe",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R179-2",
+          "category": "evento",
+          "label": "Final de la Champions en Madrid",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R179-3",
+          "category": "hobby",
+          "label": "Yoga",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Cooperación internacional",
+        "area": "Sector público y tercer sector",
+        "rol": "Coordinador de proyectos de cooperación",
+        "trayectoria": "Empezó en el área financiera de la obra social de una entidad bancaria y a los pocos años se pasó a la cooperación. Pasó más de una década en Centroamérica y el Caribe coordinando programas educativos, hizo un máster fuera y trabajó en la fundación de una gran empresa en Latinoamérica. Desde hace unos ocho años coordina proyectos regionales en una ONGD grande en Madrid.",
+        "busca": "Gente que trabaje en fundaciones de empresa o en áreas de sostenibilidad social de grandes compañías, que me cuente qué buscan y si mi perfil les encaja o les suena demasiado a 'ONG'.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Irse a trabajar sobre el terreno en Centroamérica y aguantar más de dos años sin quemarse"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R180",
+      "eventCode": "nova-claude",
+      "name": "Júlia P.",
+      "photo": "https://randomuser.me/api/portraits/women/40.jpg",
+      "facts": [
+        {
+          "id": "R180-0",
+          "category": "origen",
+          "label": "Cataluña",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R180-1",
+          "category": "vivido",
+          "label": "Barcelona",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R180-2",
+          "category": "evento",
+          "label": "Mobile World Congress",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R180-3",
+          "category": "hobby",
+          "label": "Cerámica",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Tercer sector",
+        "area": "Sector público y tercer sector",
+        "rol": "Coordinadora de proyectos de inclusión digital",
+        "trayectoria": "Hizo las prácticas en servicios sociales municipales y en una fundación de su ciudad, en Cataluña. Trabajó como trabajadora social y técnica de proyectos en una fundación grande catalana y hace dos años se mudó a Madrid para coordinar proyectos de inclusión digital en otra fundación.",
+        "busca": "Gente que lleve años en ONG o fundaciones de Madrid y sepa cómo se mueven las vacantes. Y gente de mi edad del sector para quedar, que aquí estoy un poco sola.",
+        "contratando": "No",
+        "puede_ayudar": "Montar talleres de competencias digitales para personas mayores"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R185",
+      "eventCode": "nova-claude",
+      "name": "Sergio A.",
+      "photo": "https://randomuser.me/api/portraits/men/43.jpg",
+      "facts": [
+        {
+          "id": "R185-0",
+          "category": "viaje",
+          "label": "Japón",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Viaje de novios"
+        },
+        {
+          "id": "R185-1",
+          "category": "vivido",
+          "label": "Reino Unido",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R185-2",
+          "category": "vivido",
+          "label": "Suecia",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R185-3",
+          "category": "evento",
+          "label": "Final de la Champions en Madrid",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R185-4",
+          "category": "evento",
+          "label": "Mobile World Congress",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R185-5",
+          "category": "hobby",
+          "label": "Surf",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Banca",
+        "area": "Finanzas y seguros",
+        "rol": "Project manager en el área de finanzas",
+        "trayectoria": "Empezó en contabilidad en dos multinacionales industriales en Madrid y entró en un banco extranjero como analista financiero. Pasó unos años entre Reino Unido y Suecia implantando sistemas contables en sucursales europeas y volvió a Madrid como project manager en el área de finanzas.",
+        "busca": "Gente de finanzas corporativas o de PMO en empresas españolas grandes que haya pasado de banco a empresa. Y alguien senior que me haga un poco de mentor.",
+        "contratando": "No",
+        "puede_ayudar": "Irte unos años a una sucursal europea del banco y volver a Madrid sin perder el tren"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R115",
+      "eventCode": "nova-claude",
+      "name": "Jonathan R.",
+      "photo": "https://randomuser.me/api/portraits/men/71.jpg",
+      "facts": [
+        {
+          "id": "R115-0",
+          "category": "hobby",
+          "label": "Running",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R115-1",
+          "category": "evento",
+          "label": "Final de la Champions en Madrid",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Retail",
+        "area": "Retail y moda",
+        "rol": "Adjunto a dirección de tienda",
+        "trayectoria": "Tras unas prácticas en tienda de un gran grupo de moda, entró en una marca internacional de material deportivo, donde lleva casi diez años. Ha sido encargado de tienda y desde hace dos años es adjunto a la dirección en su tienda más grande de Madrid. Durante un tiempo colaboró como voluntario en eventos de emprendimiento.",
+        "busca": "Gente que esté en la central de marcas de deporte o moda en Madrid y que haya empezado en tienda. Me vendría bien saber cómo lo hicieron.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Pasar de dependiente a encargado en retail deportivo y llevar un equipo de tienda joven"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R008",
+      "eventCode": "nova-claude",
+      "name": "Pol V.",
+      "photo": "https://randomuser.me/api/portraits/men/81.jpg",
+      "facts": [
+        {
+          "id": "R008-0",
+          "category": "vivido",
+          "label": "Londres",
+          "year": 2021,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Hizo allí un máster de diseño"
+        },
+        {
+          "id": "R008-1",
+          "category": "evento",
+          "label": "Mad Cool",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Bajó desde Barcelona solo para el festival"
+        },
+        {
+          "id": "R008-2",
+          "category": "vivido",
+          "label": "Barcelona",
+          "year": 2023,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R008-3",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R008-4",
+          "category": "hobby",
+          "label": "Ajedrez",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Salud digital",
+        "area": "Salud",
+        "rol": "Senior product manager",
+        "trayectoria": "Empezó en investigación en un hospital de Barcelona y se fue a Londres a hacer un máster de diseño, donde trabajó en innovación de producto y dio clases. Volvió a Barcelona en 2023 como PM junior en una startup de dispositivos médicos y este año ha pasado a senior PM en una multinacional de datos de salud.",
+        "busca": "Alguien 5-10 años por delante en producto de salud, que haya pasado de startup a empresa grande. Si es de Barcelona, mejor.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Saltar de investigación biomédica a producto en salud digital"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R014",
+      "eventCode": "nova-claude",
+      "name": "Enrique L.",
+      "photo": "https://randomuser.me/api/portraits/men/31.jpg",
+      "facts": [
+        {
+          "id": "R014-0",
+          "category": "vivido",
+          "label": "Londres",
+          "year": 2012,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Ocho años allí antes de volver a Zaragoza"
+        },
+        {
+          "id": "R014-1",
+          "category": "vivido",
+          "label": "Zaragoza",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R014-2",
+          "category": "evento",
+          "label": "Web Summit Lisboa",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R014-3",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Fintech / criptoactivos",
+        "area": "Finanzas y seguros",
+        "rol": "Staff SRE en remoto",
+        "trayectoria": "Empezó como consultor de gestión documental en Madrid y en 2012 se fue a Londres, donde pasó por una consultora, la administración pública británica y un banco digital antes de especializarse en fiabilidad de sistemas. Desde 2020 trabaja en remoto para una plataforma de inversión en criptoactivos y hace unos años volvió a Zaragoza.",
+        "busca": "Gente técnica senior de Zaragoza, de plataforma o infraestructura, para tomar un café de vez en cuando. No para buscar trabajo, para hablar.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Irse a currar a Londres y volver con familia sin dejar el remoto"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R039",
+      "eventCode": "nova-claude",
+      "name": "Florencia G.",
+      "photo": "https://randomuser.me/api/portraits/women/33.jpg",
+      "facts": [
+        {
+          "id": "R039-0",
+          "category": "origen",
+          "label": "Argentina",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R039-1",
+          "category": "vivido",
+          "label": "Alemania",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R039-2",
+          "category": "vivido",
+          "label": "Valencia",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R039-3",
+          "category": "evento",
+          "label": "Web Summit Lisboa",
+          "year": 2022,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R039-4",
+          "category": "hobby",
+          "label": "Montañismo",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Finanzas",
+        "area": "Finanzas y seguros",
+        "rol": "Responsable de administración y finanzas (en remoto)",
+        "trayectoria": "Argentina, trabajó en la administración pública y en banca en su país antes de emigrar a Alemania. Allí estuvo unos meses en marketing y desde hace años lleva la administración y las finanzas de una pequeña empresa alemana de servicios como autónoma. Se mudó a Valencia y sigue trabajando para ellos en remoto.",
+        "busca": "Directores financieros o controllers de pymes valencianas, y gente que haga interim management o CFO externalizado aquí. Que me cuenten cómo consiguen los clientes.",
+        "contratando": "No",
+        "puede_ayudar": "Trabajar de autónoma en remoto para una empresa alemana viviendo en España"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R183",
+      "eventCode": "nova-claude",
+      "name": "Camille D.",
+      "photo": "https://randomuser.me/api/portraits/women/49.jpg",
+      "facts": [
+        {
+          "id": "R183-0",
+          "category": "evento",
+          "label": "Mutua Madrid Open",
+          "year": 2022,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Vio ganar a Alcaraz desde la grada alta"
+        },
+        {
+          "id": "R183-1",
+          "category": "estudios",
+          "label": "Erasmus en Bolonia",
+          "year": 2015,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Compartió piso con dos españoles en Via Zamboni"
+        },
+        {
+          "id": "R183-2",
+          "category": "viaje",
+          "label": "Japón",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Dos semanas entre Tokio y Kioto en primavera"
+        },
+        {
+          "id": "R183-3",
+          "category": "origen",
+          "label": "Francia",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R183-4",
+          "category": "vivido",
+          "label": "París",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R183-5",
+          "category": "vivido",
+          "label": "Barcelona",
+          "year": 2025,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R183-6",
+          "category": "evento",
+          "label": "Mobile World Congress",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R183-7",
+          "category": "hobby",
+          "label": "Escalada",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Software B2B",
+        "area": "Tecnología",
+        "rol": "Customer Success Manager senior",
+        "trayectoria": "Francesa. Empezó en marketing de producto en el sector del automóvil, con prácticas en Latinoamérica y una temporada en Madrid, y después pasó varios años como gestora de cuentas de startups en una gran tecnológica estadounidense en París. Hace casi dos años se mudó a Barcelona como primera persona de atención a clientes de una startup europea de software B2B.",
+        "busca": "Heads o VP de Customer Success de scaleups de Barcelona. Gente que me explique cómo contratan aquí y si un perfil francés que habla español 'regular' tiene sitio.",
+        "contratando": "No",
+        "puede_ayudar": "Pasar de gestionar cuentas en una gran tecnológica a ser la primera de Customer Success en una startup"
+      },
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "R106",
+      "eventCode": "nova-claude",
+      "name": "Íñigo S.",
+      "photo": "https://randomuser.me/api/portraits/men/62.jpg",
+      "facts": [
+        {
+          "id": "R106-0",
+          "category": "hobby",
+          "label": "Pádel",
+          "year": null,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Se apuntó a un club en Palma para conocer gente"
+        },
+        {
+          "id": "R106-1",
+          "category": "viaje",
+          "label": "Japón",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Fue a ver cómo trabajan los ryokan"
+        },
+        {
+          "id": "R106-2",
+          "category": "vivido",
+          "label": "Palma",
+          "year": 2026,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R106-3",
+          "category": "evento",
+          "label": "Final de la Champions en Madrid",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R106-4",
+          "category": "evento",
+          "label": "Maratón de Madrid",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Hotelería",
+        "area": "Hostelería, turismo y ocio",
+        "rol": "Revenue manager regional",
+        "trayectoria": "Empezó en revenue management en una gran cadena hotelera española en Madrid y pasó varios años fuera de España en una cadena internacional. Dejó la hotelería un par de años por un proyecto emprendedor y volvió como revenue manager de un grupo de hoteles en Madrid. Hace unos meses se trasladó a Palma para llevar el revenue de varios resorts de una cadena internacional.",
+        "busca": "Revenue y directores comerciales de cadenas mallorquinas, gente que lleve años aquí y sepa cómo funciona la temporada con los turoperadores. Y gente de mi edad fuera del hotel para hacer vida.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Entrar en revenue hotelero viniendo de ADE, y volver al sector después de montar algo propio que no salió"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R143",
+      "eventCode": "nova-claude",
+      "name": "Iván N.",
+      "photo": "https://randomuser.me/api/portraits/men/97.jpg",
+      "facts": [
+        {
+          "id": "R143-0",
+          "category": "hobby",
+          "label": "Pádel",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R143-1",
+          "category": "vivido",
+          "label": "Málaga",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R143-2",
+          "category": "evento",
+          "label": "Web Summit Lisboa",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Construcción",
+        "area": "Construcción e inmobiliaria",
+        "rol": "Arquitecto técnico (director de ejecución de obra)",
+        "trayectoria": "Se pagó la carrera trabajando de monitor deportivo y en tiendas. Pasó seis años como jefe de producción y luego jefe de obra en una constructora de villas de lujo de la Costa del Sol, y hace unos tres años montó su propio despacho de dirección de ejecución de obra.",
+        "busca": "Promotores y family offices que construyan en la Costa del Sol, y arquitectos extranjeros que proyecten aquí y no tengan dirección de ejecución local.",
+        "contratando": "Sí, en los próximos 6 meses",
+        "puede_ayudar": "Dejar la constructora y montar despacho de dirección de ejecución con treinta años: primeros encargos, seguro y tarifas"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R010",
+      "eventCode": "nova-claude",
+      "name": "Héctor V.",
+      "photo": "https://randomuser.me/api/portraits/men/1.jpg",
+      "facts": [
+        {
+          "id": "R010-0",
+          "category": "hobby",
+          "label": "Fútbol",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R010-1",
+          "category": "vivido",
+          "label": "Valencia",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R010-2",
+          "category": "evento",
+          "label": "Maratón de Madrid",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R010-3",
+          "category": "evento",
+          "label": "Final de la Champions en Madrid",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Consultoría tecnológica",
+        "area": "Tecnología",
+        "rol": "Analista de datos / BI",
+        "trayectoria": "Empezó como consultor de business intelligence en una consultora tecnológica de Valencia haciendo cuadros de mando para una gran energética. Pasó unos meses por una empresa pública y volvió a la consultoría. Hizo un máster de datos aplicados al fútbol porque quiere trabajar en un club.",
+        "busca": "Gente de departamentos de análisis o scouting de clubes, aunque sean de categorías bajas. Saber cómo entraron ellos.",
+        "contratando": "No",
+        "puede_ayudar": "Analizar partidos con datos públicos y enseñarlo en redes"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R056",
+      "eventCode": "nova-claude",
+      "name": "Clara B.",
+      "photo": "https://randomuser.me/api/portraits/women/23.jpg",
+      "facts": [
+        {
+          "id": "R056-0",
+          "category": "vivido",
+          "label": "Londres",
+          "year": 2019,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Un verano de prácticas en un laboratorio de King's Cross"
+        },
+        {
+          "id": "R056-1",
+          "category": "hobby",
+          "label": "Pádel",
+          "year": null,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Juega los viernes con otros delegados médicos"
+        },
+        {
+          "id": "R056-2",
+          "category": "viaje",
+          "label": "Japón",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Fue a un congreso en Osaka y se quedó una semana más"
+        },
+        {
+          "id": "R056-3",
+          "category": "vivido",
+          "label": "Barcelona",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R056-4",
+          "category": "evento",
+          "label": "Web Summit Lisboa",
+          "year": 2023,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R056-5",
+          "category": "evento",
+          "label": "Sanfermines",
+          "year": 2022,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Industria farmacéutica",
+        "area": "Salud",
+        "rol": "Medical Science Liaison (MSL)",
+        "trayectoria": "Biotecnóloga, empezó con unas prácticas en un laboratorio de reproducción asistida en Barcelona. Entró en la industria como medical advisor y MSL en una pyme farmacéutica de salud femenina y hace poco ha pasado a MSL en una multinacional de genéricos y biosimilares.",
+        "busca": "Medical managers o heads de medical affairs que me cuenten cómo se pasa de MSL a medical advisor y luego a manager. Y gente de market access, que me llama la atención.",
+        "contratando": "No",
+        "puede_ayudar": "Entrar en la industria como MSL viniendo de biotecnología y no de medicina"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R057",
+      "eventCode": "nova-claude",
+      "name": "Montse R.",
+      "photo": "https://randomuser.me/api/portraits/women/52.jpg",
+      "facts": [
+        {
+          "id": "R057-0",
+          "category": "viaje",
+          "label": "Camino de Santiago",
+          "year": 2021,
+          "visible": true,
+          "source": "sintetico",
+          "detail": "Lo hace por tramos con amigas de la carrera"
+        },
+        {
+          "id": "R057-1",
+          "category": "origen",
+          "label": "Cataluña",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R057-2",
+          "category": "vivido",
+          "label": "Barcelona",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R057-3",
+          "category": "evento",
+          "label": "Primavera Sound",
+          "year": 2025,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R057-4",
+          "category": "hobby",
+          "label": "Fotografía analógica",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Industria farmacéutica",
+        "area": "Salud",
+        "rol": "Medical manager en oncología",
+        "trayectoria": "Farmacéutica de formación, empezó en una oficina de farmacia de Barcelona. Pasó más de diez años como visitadora médica en dos multinacionales, después saltó a MSL en oncología y desde hace unos años es medical manager en una farmacéutica europea.",
+        "busca": "Directores médicos y de medical affairs de biotechs medianas que estén creciendo en España. También gente joven buena que quiera entrar como MSL y no tenga a nadie que la recomiende.",
+        "contratando": "Sí, ahora mismo",
+        "puede_ayudar": "Pasar de visitadora médica a MSL, que hace más de diez años casi nadie lo conseguía"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R074",
+      "eventCode": "nova-claude",
+      "name": "Graciela M.",
+      "photo": "https://randomuser.me/api/portraits/women/86.jpg",
+      "facts": [
+        {
+          "id": "R074-0",
+          "category": "origen",
+          "label": "Argentina",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R074-1",
+          "category": "vivido",
+          "label": "Valencia",
+          "year": 2016,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R074-2",
+          "category": "evento",
+          "label": "South Summit",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R074-3",
+          "category": "evento",
+          "label": "Sanfermines",
+          "year": 2022,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Investigación clínica",
+        "area": "Salud",
+        "rol": "Principal clinical data scientist",
+        "trayectoria": "Farmacéutica argentina, empezó en gestión de datos clínicos y codificación médica en una farmacéutica multinacional en su país y fue pasando por monitorización de ensayos y dirección de equipos de datos en varias CRO. Se trasladó a España hace unos diez años dentro de su empresa y desde entonces trabaja en remoto desde Valencia para CRO internacionales.",
+        "busca": "Data scientists y bioinformáticos de hospitales, institutos de investigación y startups de salud de Valencia. Gente de mi edad o más joven, lo mismo da, que esté haciendo cosas con IA en clínica.",
+        "contratando": "No decido yo, pero influyo",
+        "puede_ayudar": "Pasar de monitora de ensayos a datos clínicos sin quedarte encasillada"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "R012",
+      "eventCode": "nova-claude",
+      "name": "Laurent D.",
+      "photo": "https://randomuser.me/api/portraits/men/34.jpg",
+      "facts": [
+        {
+          "id": "R012-0",
+          "category": "origen",
+          "label": "Francia",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R012-1",
+          "category": "vivido",
+          "label": "Reino Unido",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R012-2",
+          "category": "vivido",
+          "label": "Bélgica",
+          "year": null,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R012-3",
+          "category": "vivido",
+          "label": "Málaga",
+          "year": 2025,
+          "visible": true,
+          "source": "dataset"
+        },
+        {
+          "id": "R012-4",
+          "category": "evento",
+          "label": "Primavera Sound",
+          "year": 2024,
+          "visible": true,
+          "source": "sintetico"
+        },
+        {
+          "id": "R012-5",
+          "category": "hobby",
+          "label": "Escalada",
+          "year": null,
+          "visible": true,
+          "source": "sintetico"
+        }
+      ],
+      "seed": true,
+      "work": {
+        "sector": "Diseño digital / UX",
+        "area": "Tecnología",
+        "rol": "Diseñador UX autónomo",
+        "trayectoria": "Diseñador de experiencia de usuario de origen francés con más de veinte años de oficio. Trabajó mucho tiempo fuera de su país, sobre todo en Reino Unido y Bélgica, para empresas de ocio digital y de software. En 2025 se instaló en un pueblo de la provincia de Málaga y desde el verano trabaja por su cuenta en UX y accesibilidad web.",
+        "busca": "Agencias digitales y desarrolladores de Málaga que tengan clientes obligados a cumplir accesibilidad (con la normativa europea hay muchos) y no sepan cómo hacerlo.",
+        "contratando": "No",
+        "puede_ayudar": "Auditorías de accesibilidad web con la normativa europea"
+      },
+      "consentAt": "2026-12-01T10:00:00Z"
+    },
+    {
+      "id": "demo-sergio",
+      "eventCode": "nova-claude",
+      "name": "Sergio González",
+      "photo": "",
+      "facts": [],
+      "draft": [
+        {
+          "id": "me-0",
+          "category": "evento",
+          "label": "Mutua Madrid Open",
+          "year": 2022,
+          "visible": false,
+          "source": "sintetico",
+          "detail": "La final, Alcaraz contra Zverev"
+        },
+        {
+          "id": "me-1",
+          "category": "evento",
+          "label": "Mad Cool",
+          "year": 2023,
+          "visible": false,
+          "source": "sintetico"
+        },
+        {
+          "id": "me-2",
+          "category": "hobby",
+          "label": "Pádel",
+          "year": null,
+          "visible": false,
+          "source": "sintetico"
+        },
+        {
+          "id": "me-3",
+          "category": "vivido",
+          "label": "Londres",
+          "year": 2019,
+          "visible": false,
+          "source": "sintetico"
+        },
+        {
+          "id": "me-4",
+          "category": "estudios",
+          "label": "Erasmus en Bolonia",
+          "year": 2016,
+          "visible": false,
+          "source": "sintetico"
+        },
+        {
+          "id": "me-5",
+          "category": "viaje",
+          "label": "Japón",
+          "year": 2024,
+          "visible": false,
+          "source": "sintetico"
+        },
+        {
+          "id": "me-6",
+          "category": "viaje",
+          "label": "Camino de Santiago",
+          "year": 2021,
+          "visible": false,
+          "source": "sintetico"
+        }
+      ],
+      "demoMe": true
+    },
+    {
+      "id": "demo-lucia",
+      "eventCode": "nova-claude",
+      "name": "Lucía Ortega",
+      "photo": "https://randomuser.me/api/portraits/women/44.jpg",
+      "facts": [
+        {
+          "id": "lu-0",
+          "category": "estudios",
+          "label": "Erasmus en Bolonia",
+          "year": 2016,
+          "visible": true,
+          "source": "usuario",
+          "detail": "Vivía en Via del Pratello y cenaba los jueves en la mensa de Via Zamboni"
+        },
+        {
+          "id": "lu-1",
+          "category": "viaje",
+          "label": "Camino de Santiago",
+          "year": 2021,
+          "visible": true,
+          "source": "usuario",
+          "detail": "Lo hizo desde Sarria con su hermana"
+        },
+        {
+          "id": "lu-2",
+          "category": "evento",
+          "label": "Mutua Madrid Open",
+          "year": 2022,
+          "visible": true,
+          "source": "usuario",
+          "detail": "Estaba en la grada el día de la final"
+        },
+        {
+          "id": "lu-3",
+          "category": "origen",
+          "label": "Soria",
+          "year": null,
+          "visible": true,
+          "source": "usuario"
+        },
+        {
+          "id": "lu-4",
+          "category": "hobby",
+          "label": "Escalada",
+          "year": null,
+          "visible": true,
+          "source": "usuario"
+        }
+      ],
+      "demoMe": true,
+      "seed": true,
+      "consentAt": "2026-12-01T10:00:00Z",
+      "nextEvent": {
+        "joined": true,
+        "visible": true
+      }
+    },
+    {
+      "id": "demo-pablo",
+      "eventCode": "nova-claude",
+      "name": "Pablo Herrero",
+      "photo": "https://randomuser.me/api/portraits/men/52.jpg",
+      "facts": [],
+      "demoMe": true,
+      "registration": {
+        "submittedAt": "2026-11-20T19:42:00Z",
+        "answers": [
+          {
+            "q": "Nombre completo",
+            "a": "Pablo Herrero Fernández"
+          },
+          {
+            "q": "Email",
+            "a": "pablo.herrero@example.com"
+          },
+          {
+            "q": "Perfil de LinkedIn (URL)",
+            "a": "https://www.linkedin.com/in/pablo-herrero-demo"
+          },
+          {
+            "q": "GitHub (URL)",
+            "a": "https://github.com/pherrero-demo"
+          },
+          {
+            "q": "Portfolio o web personal (opcional)",
+            "a": ""
+          },
+          {
+            "q": "Ciudad donde vives",
+            "a": "Madrid"
+          },
+          {
+            "q": "¿Cuál es tu rol principal?",
+            "a": "Desarrollo (backend)"
+          },
+          {
+            "q": "Años de experiencia",
+            "a": "8-10"
+          },
+          {
+            "q": "¿Vienes con equipo?",
+            "a": "No, busco equipo"
+          },
+          {
+            "q": "¿Qué te gustaría construir en el hackathon?",
+            "a": "Algo con agentes que ayude a organizar quedadas de deporte; llevo años montando salidas de trail con amigos por WhatsApp y es un caos."
+          },
+          {
+            "q": "Cuéntanos algo de ti que no esté en tu LinkedIn",
+            "a": "Soy de Gijón, he corrido la Transvulcania dos veces y los domingos hago paella para quien se apunte."
+          },
+          {
+            "q": "¿Has participado antes en algún hackathon?",
+            "a": "Sí, en HackUPC 2015 y en el de la Junction de Helsinki en 2018"
+          },
+          {
+            "q": "Talla de camiseta",
+            "a": "L"
+          },
+          {
+            "q": "Alergias o restricciones alimentarias",
+            "a": "Ninguna"
+          },
+          {
+            "q": "¿Cómo te enteraste del evento?",
+            "a": "Por un amigo"
+          }
+        ],
+        "linkedin": {
+          "url": "https://www.linkedin.com/in/pablo-herrero-demo",
+          "headline": "Backend engineer",
+          "location": "Madrid, Comunidad de Madrid",
+          "education": [
+            {
+              "school": "Universidad de Oviedo",
+              "city": "Gijón",
+              "degree": "Grado en Ingeniería Informática",
+              "from": 2010,
+              "to": 2014
+            },
+            {
+              "school": "Aalto University",
+              "city": "Helsinki",
+              "degree": "Erasmus",
+              "from": 2013,
+              "to": 2014
+            }
+          ],
+          "experience": [
+            {
+              "title": "Backend engineer",
+              "company": "Rutalia",
+              "city": "Madrid",
+              "from": 2020,
+              "to": null
+            },
+            {
+              "title": "Software engineer",
+              "company": "Pagora",
+              "city": "Barcelona",
+              "from": 2016,
+              "to": 2020
+            },
+            {
+              "title": "Becario de desarrollo",
+              "company": "Asturtec",
+              "city": "Gijón",
+              "from": 2014,
+              "to": 2016
+            }
+          ],
+          "volunteering": [
+            {
+              "role": "Voluntario",
+              "org": "Maratón de Valencia",
+              "year": 2022
+            }
+          ],
+          "languages": [
+            "Español",
+            "Inglés",
+            "Finés (básico)"
+          ]
+        },
+        "github": {
+          "url": "https://github.com/pherrero-demo",
+          "location": "Madrid",
+          "repos": [
+            {
+              "name": "trail-routes",
+              "description": "Rutas de trail por los Picos de Europa en GPX, con desnivel y fuentes de agua"
+            },
+            {
+              "name": "paella-calc",
+              "description": "Calculadora de raciones de paella según comensales"
+            },
+            {
+              "name": "quedadas-bot",
+              "description": "Bot de Telegram para organizar salidas a correr"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "demo-irene",
+      "eventCode": "nova-claude",
+      "name": "Irene Valdés",
+      "photo": "https://randomuser.me/api/portraits/women/68.jpg",
+      "facts": [],
+      "demoMe": true,
+      "registration": {
+        "submittedAt": "2026-11-24T10:15:00Z",
+        "answers": [
+          {
+            "q": "Nombre completo",
+            "a": "Irene Valdés Prieto"
+          },
+          {
+            "q": "Email",
+            "a": "irene.valdes@example.com"
+          },
+          {
+            "q": "Perfil de LinkedIn (URL)",
+            "a": "https://www.linkedin.com/in/irene-valdes-demo"
+          },
+          {
+            "q": "GitHub (URL)",
+            "a": "https://github.com/ivaldes-demo"
+          },
+          {
+            "q": "Portfolio o web personal (opcional)",
+            "a": "https://irenevaldes.example.com"
+          },
+          {
+            "q": "Ciudad donde vives",
+            "a": "Madrid"
+          },
+          {
+            "q": "¿Cuál es tu rol principal?",
+            "a": "Diseño de producto"
+          },
+          {
+            "q": "Años de experiencia",
+            "a": "5-7"
+          },
+          {
+            "q": "¿Vienes con equipo?",
+            "a": "No, busco equipo"
+          },
+          {
+            "q": "¿Qué te gustaría construir en el hackathon?",
+            "a": "Una app que te diga con quién compartir coche para ir a carreras de montaña."
+          },
+          {
+            "q": "Cuéntanos algo de ti que no esté en tu LinkedIn",
+            "a": "Soy de Oviedo y en 2019 corrí la Transvulcania; llegué destrozada pero volvería mañana."
+          },
+          {
+            "q": "¿Has participado antes en algún hackathon?",
+            "a": "Sí, en HackUPC 2015, mi primer hackathon"
+          },
+          {
+            "q": "Talla de camiseta",
+            "a": "S"
+          },
+          {
+            "q": "Alergias o restricciones alimentarias",
+            "a": "Vegetariana"
+          },
+          {
+            "q": "¿Cómo te enteraste del evento?",
+            "a": "Por LinkedIn"
+          }
+        ],
+        "linkedin": {
+          "url": "https://www.linkedin.com/in/irene-valdes-demo",
+          "headline": "Product designer",
+          "location": "Madrid, Comunidad de Madrid",
+          "education": [
+            {
+              "school": "Universidad Politécnica de Valencia",
+              "city": "Valencia",
+              "degree": "Grado en Diseño Industrial",
+              "from": 2009,
+              "to": 2014
+            },
+            {
+              "school": "Aalto University",
+              "city": "Helsinki",
+              "degree": "Erasmus",
+              "from": 2013,
+              "to": 2014
+            }
+          ],
+          "experience": [
+            {
+              "title": "Product designer",
+              "company": "Montaña Labs",
+              "city": "Madrid",
+              "from": 2021,
+              "to": null
+            },
+            {
+              "title": "Diseñadora UX",
+              "company": "Ondaria",
+              "city": "Valencia",
+              "from": 2015,
+              "to": 2021
+            }
+          ],
+          "volunteering": [],
+          "languages": [
+            "Español",
+            "Inglés"
+          ]
+        },
+        "github": {
+          "url": "https://github.com/ivaldes-demo",
+          "location": "Madrid",
+          "repos": [
+            {
+              "name": "carpool-montana",
+              "description": "Prototipo para compartir coche a carreras de trail"
+            },
+            {
+              "name": "sketches-picos",
+              "description": "Dibujos y mapas de rutas por los Picos de Europa"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
