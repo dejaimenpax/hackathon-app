@@ -80,20 +80,47 @@ CURATED = {
     "R057": [("viaje", "Camino de Santiago", 2021, "Lo hace por tramos con amigas de la carrera")],
 }
 
-# Perfil del presentador para la demo (se puede editar desde la app o aquí).
+# Perfil de demo (red de seguridad): Natalia V. (R017 del kit). Su perfil profesional
+# y lo que busca y ofrece salen del kit tal cual (como si hubiera pegado su LinkedIn y
+# respondido la conversación). Sus facts personales son sintéticos, elegidos para cruzar
+# con los CURATED de arriba; origen y ciudad sí salen de su trayectoria.
 DEMO_ME = {
-    "id": "demo-sergio",
-    "name": "Sergio González",
-    "photo": "",
+    "id": "demo-natalia",
+    "kit_id": "R017",
+    "photo": "https://randomuser.me/api/portraits/women/68.jpg",
+    "hint": "Jersey verde, cerca del escenario",
     "facts": [
-        ("evento", "Mutua Madrid Open", 2022, "La final, Alcaraz contra Zverev"),
-        ("evento", "Mad Cool", 2023, None),
-        ("hobby", "Pádel", None, None),
-        ("vivido", "Londres", 2019, None),
-        ("estudios", "Erasmus en Bolonia", 2016, None),
-        ("viaje", "Japón", 2024, None),
-        ("viaje", "Camino de Santiago", 2021, None),
+        ("evento", "Mutua Madrid Open", 2022, "La final, Alcaraz contra Zverev", "sintetico"),
+        ("evento", "Mad Cool", 2023, None, "sintetico"),
+        ("hobby", "Pádel", None, None, "sintetico"),
+        ("viaje", "Japón", 2024, None, "sintetico"),
+        ("viaje", "Camino de Santiago", 2021, None, "sintetico"),
+        ("origen", "Europa del Este", None, None, "dataset"),
+        ("vivido", "Barcelona", 2022, None, "dataset"),
     ],
+}
+
+# Asistentes que se suman a la sala de Sergio (40) porque tienen sinergias profesionales
+# reales en el kit con la persona de demo: trabajan hoy en una de sus empresas objetivo,
+# invierten, son contacto directo o buscan cambiar a un puesto comercial.
+EXTRA_ROSTER = ["R096", "R111", "R018", "R092", "R154", "R168", "R114", "R007"]
+
+# Pistas para encontrar a la persona en la sala (sintéticas; cada asistente la escribe si quiere).
+HINTS = {
+    "R037": "Blazer azul marino, suele estar junto a la mesa de café",
+    "R183": "Pelo rizado y gafas de pasta rojas",
+    "R132": "Camisa de cuadros, en la zona de mentores",
+    "R096": "Sudadera negra con un dibujo de un pixel art",
+    "R111": "Pañuelo amarillo, cerca de la entrada",
+    "R171": "Chaqueta de cuero marrón",
+    "R023": "Muy alto, con portátil lleno de pegatinas",
+    "R151": "Barba y chaleco gris",
+    "R020": "Lleva una mochila naranja",
+    "R056": "Vestido verde, en la primera fila",
+    "R022": "Gorra del Rayo Vallecano",
+    "R008": "Gafas redondas y camiseta blanca",
+    "R018": "Pelo corto plateado, zona de mesas altas",
+    "R092": "Jersey de rayas bretonas",
 }
 
 # Foto de randomuser.me elegida a mano para cada perfil (edad, nombre y origen creíbles).
@@ -106,5 +133,7 @@ PHOTOS = {
     "R179": "men/13", "R180": "women/40", "R185": "men/43", "R115": "men/71", "R008": "men/81",
     "R014": "men/31", "R039": "women/33", "R183": "women/49", "R106": "men/62", "R143": "men/97",
     "R010": "men/1", "R012": "men/34",
+    "R096": "men/52", "R111": "women/12", "R018": "women/44", "R092": "men/75", "R154": "women/26",
+    "R168": "women/90", "R114": "women/37", "R007": "women/57",
     "R056": "women/23", "R057": "women/52", "R074": "women/86",
 }
