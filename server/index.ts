@@ -205,9 +205,8 @@ app.post("/api/events/:code/session", async (req, res) => {
     me = { id: randomUUID(), eventCode: ev.code, name: "", photo: "", facts: [] };
     db.attendees.push(me);
   }
-  // Persona nueva que hizo la prueba en Luma: lo que marcó pasa a su borrador para no repetirlo.
-  const trial = !as && cleanFacts(req.body?.draft);
-  if (trial) me.draft = trial.slice(0, 6).map((f) => ({ ...f, visible: false, from: "prueba" }));
+  // Persona nueva o inscrita que hizo la prueba en Luma: lo que marcó pasa a su borrador para no repetirlo.
+  const trial = !me.consentAt && (!as || me.registration) ? cleanFacts(req.body?.draft) : null;
   me.token ??= randomBytes(24).toString("base64url");
   // Inscrito en Luma: con el permiso ya dado, lo que rellenó al apuntarse se convierte en borrador.
   if (!me.consentAt && me.registration && !me.facts.length && !me.draft?.length) {
@@ -216,6 +215,10 @@ app.post("/api/events/:code/session", async (req, res) => {
     } catch (e) {
       console.error(e);
     }
+  }
+  if (trial?.length) {
+    const has = (f: Fact) => (me.draft ?? []).some((x) => x.category === f.category && normalize(x.label) === normalize(f.label));
+    me.draft = [...(me.draft ?? []), ...trial.slice(0, 4).filter((f) => !has(f)).map((f) => ({ ...f, visible: false, from: "prueba" }))];
   }
   me.consentAt ??= new Date().toISOString();
   save();

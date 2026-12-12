@@ -49,6 +49,8 @@ function itemsOf(reg: Registration): Item[] {
   return out;
 }
 
+const TRIAL_Q: Partial<Record<string, string>> = { vivido: "Una ciudad donde has vivido", hobby: "Una afición", estudios: "Dónde estudiaste", evento: "Un evento al que fuiste" };
+
 const TAG: Record<Use, string> = { si: "Coincide lo usa", parcial: "Coincide usa una parte", no: "No se usa" };
 
 export function LumaSignup() {
@@ -73,7 +75,10 @@ export function LumaSignup() {
     api.registration(CODE, as).then(setReg).catch(() => setReg(null));
   }, [as]);
 
-  const items = useMemo(() => (reg ? itemsOf(reg.registration) : []), [reg]);
+  // Lo que marcó en la prueba de la página del evento (sin apuntarse): va con la inscripción.
+  const items = useMemo(() => (reg ? [...itemsOf(reg.registration), ...local.trial(CODE).map((f): Item => ({
+    section: "Tu prueba en la página del evento", label: TRIAL_Q[f.category] ?? f.category, value: f.label, use: "si", note: "Solo en tu navegador hasta que aceptes",
+  }))] : []), [reg]);
   const current = items[step - 1];
   const done = step >= items.length && typed >= (current?.value.length ?? 0);
 
@@ -90,7 +95,7 @@ export function LumaSignup() {
   };
   const fillAll = () => { setStep(items.length); setTyped(Number.MAX_SAFE_INTEGER); };
   const restart = () => { setStep(0); setTyped(0); };
-  const goToEvent = () => { local.setAs(as); local.clear(CODE); location.hash = "/luma"; };
+  const goToEvent = () => { local.setAs(as); local.setRegistered(as); local.clear(CODE); location.hash = "/luma"; };
 
   const shown = items.slice(0, step);
   const sections = [...new Set(shown.map((i) => i.section))];

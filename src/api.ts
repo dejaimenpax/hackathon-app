@@ -15,6 +15,7 @@ const KEY = (code: string) => `coincide:s:${code}`;
 const AS = "coincide:as";
 const SKIP = (code: string) => `coincide:skip:${code}`;
 const TRIAL = (code: string) => `coincide:prueba:${code}`;
+const REG = "coincide:luma-inscritos";
 
 export const local = {
   get: (code: string): Session | null => {
@@ -32,6 +33,10 @@ export const local = {
   trial: (code: string): Fact[] => { try { return JSON.parse(localStorage.getItem(TRIAL(code)) ?? "[]"); } catch { return []; } },
   setTrial: (code: string, facts: Fact[]) => localStorage.setItem(TRIAL(code), JSON.stringify(facts)),
   clearTrial: (code: string) => localStorage.removeItem(TRIAL(code)),
+  /** Maqueta de Luma: perfiles de demo con formulario (Pablo, Irene) que ya enviaron la inscripción en este navegador. */
+  isRegistered: (id: string) => (JSON.parse(localStorage.getItem(REG) ?? "[]") as string[]).includes(id),
+  setRegistered: (id: string) => localStorage.setItem(REG, JSON.stringify([...new Set([...JSON.parse(localStorage.getItem(REG) ?? "[]"), id])])),
+  clearRegistered: () => localStorage.removeItem(REG),
 };
 
 const json = (method: string, body?: unknown, token?: string): RequestInit => ({

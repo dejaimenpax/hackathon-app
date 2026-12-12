@@ -133,3 +133,8 @@ main.lu-host h1 { font-size: 28px; font-weight: 600; letter-spacing: -.4px; line
 .lu-trial-fields input { font: inherit; font-size: 15px; color: var(--l-ink); padding: 10px 12px; border-radius: 9px; border: 1px solid var(--l-line); background: #fff; min-width: 0; }
 .lu .lu-result { color: var(--l-ink); }
 .lu-row { display: flex; gap: 8px; flex-wrap: wrap; } .lu-row .lu-btn { width: auto; }
+
+/* Reinicio total de la demo, siempre a mano abajo a la izquierda */
+.lu-reset { position: fixed; left: 16px; bottom: 16px; z-index: 40; padding: 9px 14px; border-radius: 999px; background: #1c1c1c; color: #fff; font-size: 13px; font-weight: 500; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.lu-reset:hover { opacity: .88; }
+@media (max-width: 760px) { .lu-signup ~ .lu-reset { bottom: 80px; } }

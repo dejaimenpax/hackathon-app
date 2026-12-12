@@ -67,8 +67,17 @@ export function Frame({ view, children, persona }: { view: "guest" | "host" | "s
       </nav>
       </header>
       {children}
+      <button className="lu-reset" onClick={resetAll}>Reiniciar demo</button>
     </div>
   );
+}
+
+/** Reinicio total de la demo: servidor (perfiles, chats, puntos, fase) y lo guardado en este navegador. Mantiene el perfil elegido. */
+async function resetAll() {
+  if (!confirm("¿Reiniciar toda la demo? Se borran inscripciones, perfiles nuevos, chats, contactos y puntos, y la fase vuelve a «Antes».")) return;
+  await api.resetDemo().catch(() => {});
+  local.clear(CODE); local.clearTrial(CODE); local.clearRegistered();
+  location.reload();
 }
 
 /* ---------- Asistente: página del evento ---------- */
@@ -79,7 +88,10 @@ export function LumaEvent() {
   const plugin = getPlugin();
   const close = useCallback(() => { setOpen(false); load(); }, [load]);
   const persona = demo.find((d) => d.id === as);
-  const visitor = as === VISITOR;
+  // Sin inscribir: el visitante anónimo, o Pablo/Irene hasta que envían el formulario de inscripción.
+  const visitor = as === VISITOR || (!!persona?.registered && !local.isRegistered(persona.id));
+  // Apuntarse lleva al formulario de inscripción de la maqueta (se rellena solo); lo marcado en la prueba va con él.
+  const signUp = () => { location.hash = "/luma/inscripcion"; };
   const rem = inbox?.reminder;
   const confirm = async (going: boolean) => {
     const s = local.get(CODE);
@@ -111,9 +123,9 @@ export function LumaEvent() {
             <div className="lu-card-body">
               {visitor ? (
                 <>
-                  <h3>Aún no te has apuntado</h3>
-                  <p>Plazas gratuitas. El organizador revisa las inscripciones.</p>
-                  <button className="lu-btn" onClick={() => setAs("")}>Apuntarme</button>
+                  {persona && <div className="lu-in"><Avatar src={persona.photo} name={persona.name} size={36} /><span><b>{persona.name}</b></span></div>}
+                  <p>¡Te damos la bienvenida! Para unirte al evento, inscríbete a continuación.</p>
+                  <button className="lu-btn" onClick={signUp}>Inscribirme</button>
                 </>
               ) : (
                 <>
@@ -125,7 +137,7 @@ export function LumaEvent() {
           </section>
 
           {plugin.active && plugin.block && (visitor
-            ? <TrialBlock error={error} onJoin={() => setAs("")} />
+            ? <TrialBlock error={error} onJoin={signUp} />
             : <CoincideBlock me={me} person={person} phase={phase} error={error} onOpen={() => setOpen(true)} />)}
 
           {plugin.active && plugin.email && phase === "antes" && rem && !rem.dropped && (
@@ -274,7 +286,7 @@ function TrialBlock({ error, onJoin }: { error: boolean; onJoin: () => void }) {
               : "Con eso aún no vemos a nadie, pero la sala tiene de todo. Apúntate y cuéntanos más: te proponemos a alguien antes del evento."}
           </p>
         )}
-        <button className="lu-btn" onClick={() => { local.setTrial(CODE, facts); onJoin(); }}>Apuntarme</button>
+        <button className="lu-btn" onClick={() => { local.setTrial(CODE, facts); onJoin(); }}>Inscribirme</button>
       </div>
     </section>
   );
@@ -447,7 +459,7 @@ export function LumaHost() {
               <button className="lu-off" onClick={() => update({ active: false })}>Desactivar Coincide en este evento</button>
               <button className="lu-off" onClick={async () => {
                 if (!confirm("¿Reiniciar la demo? Se borran perfiles nuevos, solicitudes, chats y puntos.")) return;
-                await api.resetDemo(); local.clear(CODE); local.clearTrial(CODE); await setPhase("antes"); setReset(true); setTimeout(() => setReset(false), 2000);
+                await api.resetDemo(); local.clear(CODE); local.clearTrial(CODE); local.clearRegistered(); await setPhase("antes"); setReset(true); setTimeout(() => setReset(false), 2000);
               }}>{reset ? "Demo reiniciada" : "Reiniciar la demo"}</button>
             </section>
           </>

@@ -42,8 +42,8 @@ export function EventScreen({ code }: { code: string }) {
         onAccept={async () => {
           setStarting(true);
           try {
-            // Persona nueva: lo que marcó en la prueba de Luma pasa a su borrador.
-            const s = await api.start(code, persona?.id, persona ? undefined : local.trial(code));
+            // Lo que marcó en la prueba de Luma pasa a su borrador (el servidor solo lo usa para personas nuevas o inscritas).
+            const s = await api.start(code, persona?.id, local.trial(code));
             local.clearTrial(code);
             local.set(code, s);
             setSession(s);
