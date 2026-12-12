@@ -18,6 +18,8 @@ export interface Persona {
   contestar?: string;
   /** Pista para encontrarla, escrita en tercera persona. Sin pista, no revela dónde está. */
   hint?: string;
+  /** Al día siguiente: ya os visteis y esto es el seguimiento, no quedar en la sala. */
+  after?: boolean;
 }
 /** Una línea de la conversación, vista desde la persona interpretada. */
 export interface Line { mine: boolean; text: string }
@@ -48,7 +50,9 @@ Lo que has compartido en Coincide:
 - En qué puedes ayudar: ${p.ayuda?.join(", ") || "no lo has contado"}
 - Qué te hace contestar: ${p.contestar || "no lo has contado"}
 - Cosas personales: ${p.facts.join("; ") || "no has compartido ninguna"}
-- Pista de dónde encontrarte: ${p.hint ?? "no la has compartido; no reveles dónde estás"}`;
+- Pista de dónde encontrarte: ${p.hint ?? "no la has compartido; no reveles dónde estás"}${p.after ? `
+
+Ahora: el evento terminó ayer y ya os conocisteis en persona. Te escribe para hacer el seguimiento. Contesta a eso: agradece lo concreto, responde a lo que te pregunte y, si te recuerda algo que quedaste en hacer, di que lo haces esta semana. No propongas veros en la sala ni hables de dónde estás.` : ""}`;
 }
 
 /** Respuesta de la persona interpretada. Con Claude si se puede; si no, reglas que usan la pista de ubicación. */
@@ -107,6 +111,7 @@ export function splitHint(hint: string) {
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 export function ruleReply(p: Persona, lines: Line[]): Reply {
+  if (p.after) return { text: `Gracias, ${p.otherName.split(" ")[0]}. Me alegro mucho de que nos conociéramos ayer. Lo mío te lo mando esta semana.`, via: "reglas" };
   const last = norm([...lines].reverse().find((l) => !l.mine)?.text ?? "");
   const other = p.otherName.split(" ")[0];
   const said = lines.filter((l) => l.mine).length;
