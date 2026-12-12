@@ -135,7 +135,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       <div style={{ height: 90 }} />
       {chatOn() && !askOpen && !open && !menu && (
         <button className="fab" onClick={() => setAskOpen(true)}>
-          <Logo size={24} stroke="#fff" /> Pregúntale a Coincide
+          <Logo size={24} stroke="#fff" accent="#fff" /> Pregúntale a Coincide
         </button>
       )}
       {askOpen && (

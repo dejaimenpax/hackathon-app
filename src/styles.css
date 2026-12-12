@@ -9,9 +9,9 @@
   --line: #eeeeee;
   --line2: #dedede;
   --fill: #f5f5f5;
-  --brand: #0b7285;          /* color propio de Coincide: logo */
+  --brand: #1b2a6b;          /* color propio de Coincide: logo */
   --accent: var(--brand);    /* acento de la interfaz: cada plataforma puede cambiarlo */
-  --accent-ink: #085663;     /* el acento en texto pequeño */
+  --accent-ink: #1b2a6b;     /* el acento en texto pequeño */
   --r-btn: 999px;
   --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
   --on-ink: #ffffff;
