@@ -30,6 +30,7 @@ type Sala = SalaPublica & {
   msgsPnj: number;
   proactivos: number;
   ultimoMensajeReal: number;
+  sinPublicoDesde: number | null;
 };
 
 const salas = new Map<string, Sala>();
@@ -40,7 +41,7 @@ export const horaSim = (min: number) => {
 };
 
 function publica(s: Sala): SalaPublica {
-  const { inicioReal, pausadaEn, clientes, cola, ocupada, msgsAgentes, msgsPnj, proactivos, ultimoMensajeReal, ...pub } = s;
+  const { inicioReal, pausadaEn, clientes, cola, ocupada, msgsAgentes, msgsPnj, proactivos, ultimoMensajeReal, sinPublicoDesde, ...pub } = s;
   return { ...pub, minuto: minutoActual(s) };
 }
 
@@ -76,6 +77,7 @@ function nueva(base: Omit<SalaPublica, "id"> & { id?: string }): Sala {
     msgsPnj: 0,
     proactivos: 0,
     ultimoMensajeReal: Date.now(),
+    sinPublicoDesde: null,
   };
   salas.set(s.id, s);
   return s;
@@ -148,8 +150,18 @@ export function avanzar(id: string) {
 }
 
 let ultimoMinutoEmitido = new Map<string, number>();
+const PAUSA_SIN_PUBLICO_MS = Number(process.env.PAUSA_SIN_PUBLICO_S ?? 60) * 1000; // 0 = nunca
 function tick(s: Sala) {
   if (s.estado !== "en_curso") return;
+  // Si nadie mira la sala durante un minuto, se pausa sola para no gastar llamadas.
+  if (s.clientes.size > 0) s.sinPublicoDesde = null;
+  else if (s.sinPublicoDesde == null) s.sinPublicoDesde = Date.now();
+  else if (PAUSA_SIN_PUBLICO_MS > 0 && Date.now() - s.sinPublicoDesde > PAUSA_SIN_PUBLICO_MS) {
+    s.sinPublicoDesde = null;
+    pausar(s.id);
+    console.log(`[sala ${s.id}] pausada: nadie conectado`);
+    return;
+  }
   const m = minutoActual(s);
   for (const ev of s.escenario.eventos) {
     if (!s.eventosLanzados.includes(ev.id) && ev.minuto <= m) lanzarEvento(s, ev);

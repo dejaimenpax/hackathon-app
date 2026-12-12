@@ -83,7 +83,7 @@ export function NegocioScreen() {
             <>
               {" "}
               La <a className="underline" {...enlace("/informe/demo")}>sesión de ejemplo</a> ({d.demo.mensajes} mensajes, {d.demo.participantes} participantes, escenario e informes incluidos) costó{" "}
-              <Num>{d.demo.costeUsd.toFixed(2)} $</Num> en {d.demo.llamadas} llamadas a Claude.
+              <Num>{d.demo.costeUsd.toLocaleString("es-ES", { maximumFractionDigits: 2 })} $</Num> en {d.demo.llamadas} llamadas a Claude.
             </>
           )}
         </p>
