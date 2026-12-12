@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
+import { rankAttendees } from "../src/lib/match.ts";
 import type { Attendee, EventInfo, Fact } from "../src/lib/types.ts";
 import { claudeEnabled, extractFacts, icebreaker } from "./claude.ts";
 import { ask, type AskTurn } from "./ask.ts";
@@ -44,6 +45,21 @@ app.get("/api/events/:code", (req, res) => {
   if (!ev) return res.status(404).json({ error: "Evento no encontrado" });
   const attendees = db.attendees.filter((a) => a.eventCode === ev.code).map(publicView);
   res.json({ event: ev, attendees });
+});
+
+// API headless: las coincidencias de una persona, listas para pintar en cualquier plataforma.
+app.get("/api/events/:code/matches/:id", (req, res) => {
+  const ev = db.events[req.params.code];
+  const all = db.attendees.filter((a) => a.eventCode === req.params.code);
+  const me = all.find((a) => a.id === req.params.id);
+  if (!ev || !me) return res.status(404).json({ error: "No te encuentro en este evento" });
+  const people = rankAttendees(me.facts, all.filter((a) => a.id !== me.id).map(publicView))
+    .filter((r) => r.matches.length)
+    .map(({ attendee: a, matches }) => ({
+      id: a.id, name: a.name, photo: a.photo,
+      common: matches.map((m) => ({ text: m.text, category: m.theirs.category, detail: m.theirs.detail })),
+    }));
+  res.json({ event: { code: ev.code, name: ev.name }, attendee: { id: me.id, name: me.name, photo: me.photo }, total: people.length, people });
 });
 
 app.post("/api/events", (req, res) => {

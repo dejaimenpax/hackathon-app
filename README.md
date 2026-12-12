@@ -31,17 +31,20 @@ Sin clave de Claude todo funciona con reglas simples. Con clave, Claude (`claude
 
 La demo entra directamente con el perfil del presentador (`DEMO_ME` en `scripts/nova_facts.py`). Tras cambiar los datos, `npm run seed` y sube `seedVersion` en `build_seed.py` para que el servidor recargue.
 
-## Maqueta de Luma
+## Coincide headless: Luma, Eventbrite y Meetup
 
-- `#/luma`: recreación de la página del evento con el bloque de Coincide dentro. Al pulsarlo se abre Coincide en un panel (iframe).
-- `#/luma/organizador`: pantalla donde el organizador lo activa, elige dónde aparece y ve datos agregados de la sala.
+Un motor y varias plataformas. Cada una tiene tres vistas: `#/luma`, `#/luma/onboarding` y `#/luma/organizador` (igual con `eventbrite` y `meetup`).
 
-Es una maqueta: no está conectada a Luma. La activación y el correo están simulados; los datos de la sala salen de la demo. El estado del plug-in se guarda en `localStorage`.
+- **API:** `GET /api/events/:code/matches/:id` devuelve las coincidencias listas para pintar. Es de demo: no pide autenticación.
+- **Plataformas:** `src/hosts/`. Cada página de evento pinta esa respuesta con su diseño. Para añadir otra: una entrada en `hosts.ts`, su página y su ruta en `main.tsx`.
+- **Tema:** Coincide embebido (`?embed=luma`) toma color, letra y esquinas de la plataforma con los bloques `[data-host]` de `styles.css`. El color propio de Coincide es `--brand`.
 
-### Onboarding por chat (`#/luma/onboarding`)
+Son maquetas: no están conectadas a ninguna plataforma. La activación del organizador está simulada y se guarda en `localStorage`.
+
+### Onboarding por chat (`#/<plataforma>/onboarding`)
 
 Permiso para compartir datos, charla con Claude (texto o voz) y resumen que la persona revisa antes de guardar. En cada turno, `POST /api/events/:code/onboard` devuelve la respuesta, el perfil completo actualizado, los fun facts y `done` cuando Claude decide terminar (máximo 8 respuestas).
 
 - La voz la transcribe el navegador (Chrome o Safari, en localhost o https). Claude recibe solo el texto.
 - Guardar sustituye el perfil de demo. Para recuperarlo: enlace "restaurar el perfil de demo" al final de la pantalla de permiso.
-- El nombre viene del perfil de demo; no se lee nada real de Luma ni de LinkedIn.
+- El nombre viene del perfil de demo; no se lee nada real de las plataformas ni de LinkedIn.

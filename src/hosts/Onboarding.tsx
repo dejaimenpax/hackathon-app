@@ -4,14 +4,15 @@ import { Typewriter } from "../components/AskSheet";
 import { CatIcon, Logo, Switch } from "../components/ui";
 import { useDictation } from "../lib/useDictation";
 import type { Attendee, Fact } from "../lib/types";
-import { CODE, Frame } from "./LumaMock";
+import { CODE, type Host } from "./hosts";
+import { Frame } from "./shared";
 
 interface Msg { role: "user" | "assistant"; content: string; voice?: boolean; added?: string[]; fresh?: boolean }
-interface State { step: "permiso" | "chat" | "resumen"; shareLuma: boolean; msgs: Msg[]; facts: Fact[] }
+interface State { step: "permiso" | "chat" | "resumen"; shareBack: boolean; msgs: Msg[]; facts: Fact[] }
 
 // Se conserva al cambiar de vista en la maqueta, hasta guardar o empezar de nuevo.
 const KEY = "coincide:onboarding";
-const EMPTY: State = { step: "permiso", shareLuma: false, msgs: [], facts: [] };
+const EMPTY: State = { step: "permiso", shareBack: false, msgs: [], facts: [] };
 const saved = (): State => {
   try {
     const s: State = { ...EMPTY, ...JSON.parse(sessionStorage.getItem(KEY) ?? "{}") };
@@ -20,63 +21,63 @@ const saved = (): State => {
 };
 const tag = (f: Fact) => (f.year ? `${f.label} ${f.year}` : f.label);
 
-export function LumaOnboarding() {
+export function Onboarding({ host }: { host: Host }) {
   const [s, setS] = useState<State>(saved);
   const [me, setMe] = useState<Attendee | null>(null);
   const [loadError, setLoadError] = useState(false);
   const patch = (p: Partial<State>) => setS((x) => ({ ...x, ...p }));
 
   useEffect(() => { sessionStorage.setItem(KEY, JSON.stringify(s)); }, [s]);
-  // La persona ya está inscrita en Luma: de ahí salen su nombre y su foto.
+  // La persona ya está inscrita en la plataforma: de ahí sale su nombre.
   useEffect(() => {
     api.event(CODE).then(({ attendees }) => setMe(attendees.find((a) => a.demoMe) ?? null)).catch(() => setLoadError(true));
   }, []);
 
-  if (loadError) return <Frame view="onboarding"><main className="ob"><p>No se ha podido cargar tu inscripción. Recarga la página.</p></main></Frame>;
-  if (!me) return <Frame view="onboarding"><main className="ob" aria-busy="true" /></Frame>;
+  if (loadError) return <Frame host={host} view="onboarding"><main className="ob"><p>No se ha podido cargar tu inscripción. Recarga la página.</p></main></Frame>;
+  if (!me) return <Frame host={host} view="onboarding"><main className="ob" aria-busy="true" /></Frame>;
   const first = me.name.split(" ")[0];
 
   const start = () => patch({
     step: "chat",
-    msgs: [{ role: "assistant", fresh: true, content: `Hola, ${first}. Tu trabajo ya lo cuenta LinkedIn, así que vamos con lo demás. ¿Dónde has vivido y qué te llevaste de allí?` }],
+    msgs: [{ role: "assistant", fresh: true, content: host.hello(first) }],
     facts: [],
   });
 
   return (
-    <Frame view="onboarding">
-      {s.step === "permiso" && <Consent me={me} shareLuma={s.shareLuma} onShare={(shareLuma) => patch({ shareLuma })} onAccept={start} />}
+    <Frame host={host} view="onboarding">
+      {s.step === "permiso" && <Consent host={host} me={me} shareBack={s.shareBack} onShare={(shareBack) => patch({ shareBack })} onAccept={start} />}
       {s.step === "chat" && <Chat name={me.name} s={s} setS={setS} onFinish={() => patch({ step: "resumen" })} onReset={() => setS(EMPTY)} />}
-      {s.step === "resumen" && <Summary me={me} s={s} patch={patch} onReset={() => setS(EMPTY)} />}
+      {s.step === "resumen" && <Summary host={host} me={me} s={s} patch={patch} onReset={() => setS(EMPTY)} />}
     </Frame>
   );
 }
 
 /* ---------- 1. Permiso ---------- */
 
-function Consent({ me, shareLuma, onShare, onAccept }: { me: Attendee; shareLuma: boolean; onShare: (v: boolean) => void; onAccept: () => void }) {
+function Consent({ host, me, shareBack, onShare, onAccept }: { host: Host; me: Attendee; shareBack: boolean; onShare: (v: boolean) => void; onAccept: () => void }) {
   const [restored, setRestored] = useState(false);
   return (
     <main className="ob ob-consent pop">
-      <div className="ob-link" aria-hidden><span>luma</span><i /><Logo size={46} /></div>
+      <div className="ob-link" aria-hidden><span className={`wm wm-${host.id}`}>{host.wordmark}</span><i /><Logo size={46} /></div>
       <h1>{me.name.split(" ")[0]}, ya tienes plaza. Ahora, ¿con quién coincides?</h1>
       <p>El organizador usa Coincide para que los invitados se conozcan por lo que tienen en común. Necesitamos tu permiso para empezar.</p>
 
       <div className="ob-perms">
         <section>
-          <h2>Luma comparte con Coincide</h2>
-          <p>Tu nombre, tu foto, tu LinkedIn y que vienes a este evento. Es necesario para crear tu perfil.</p>
+          <h2>{host.name} comparte con Coincide</h2>
+          <p>{host.shares} Es necesario para crear tu perfil.</p>
         </section>
         <section className="ob-opt">
           <div>
-            <h2>Coincide comparte con Luma</h2>
+            <h2>Coincide comparte con {host.name}</h2>
             <p>Lo que cuentes aquí, para no repetirlo en tus próximos eventos. Es opcional.</p>
           </div>
-          <Switch on={shareLuma} onChange={onShare} label="Coincide comparte mi perfil con Luma" />
+          <Switch on={shareBack} onChange={onShare} label={`Coincide comparte mi perfil con ${host.name}`} />
         </section>
       </div>
 
       <button className="btn" onClick={onAccept}>Permitir y empezar</button>
-      <a className="btn plain" href="#/luma">Ahora no</a>
+      <a className="btn plain" href={`#/${host.id}`}>Ahora no</a>
       <p className="ob-small">Vas a hablar con una IA: Claude, de Anthropic, lee tus respuestas para crear el perfil. Si hablas por el micrófono, tu navegador convierte el audio en texto y Coincide no guarda la grabación. Nadie de la sala ve nada hasta que tú lo apruebes al final.</p>
       <button className="ob-restore" disabled={restored} onClick={() => api.restoreDemoMe(CODE).then((a) => { local.setMe(CODE, a); setRestored(true); }).catch(() => {})}>
         {restored ? "Perfil de demo restaurado" : "Maqueta: restaurar el perfil de demo"}
@@ -183,7 +184,7 @@ function Chat({ name, s, setS, onFinish, onReset }: { name: string; s: State; se
 
 /* ---------- 3. Resumen ---------- */
 
-function Summary({ me, s, patch, onReset }: { me: Attendee; s: State; patch: (p: Partial<State>) => void; onReset: () => void }) {
+function Summary({ host, me, s, patch, onReset }: { host: Host; me: Attendee; s: State; patch: (p: Partial<State>) => void; onReset: () => void }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const fun = s.facts.filter((f) => f.fun);
@@ -194,10 +195,10 @@ function Summary({ me, s, patch, onReset }: { me: Attendee; s: State; patch: (p:
   async function save() {
     setSaving(true); setError("");
     try {
-      const mine = await api.saveMe(CODE, me.id, { name: me.name, photo: me.photo, facts: s.facts, consent: { coincide: true, luma: s.shareLuma, at: new Date().toISOString() } });
+      const mine = await api.saveMe(CODE, me.id, { name: me.name, photo: me.photo, facts: s.facts, consent: { coincide: true, host: host.id, shareBack: s.shareBack, at: new Date().toISOString() } });
       local.setMe(CODE, mine);
       sessionStorage.removeItem(KEY); // se sale de la pantalla: la próxima vez empieza de cero
-      location.hash = "#/luma";
+      location.hash = `#/${host.id}`;
     } catch (e) { setError((e as Error).message); setSaving(false); }
   }
 

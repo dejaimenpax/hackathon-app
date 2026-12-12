@@ -15,7 +15,7 @@ export function Avatar({ src, name, size = 56 }: { src?: string; name: string; s
 }
 
 /** Marca: dos círculos que se cruzan; la intersección es lo que tenéis en común. */
-export function Logo({ size = 26, accent = "var(--accent)", stroke = "currentColor" }: { size?: number; accent?: string; stroke?: string }) {
+export function Logo({ size = 26, accent = "var(--brand)", stroke = "currentColor" }: { size?: number; accent?: string; stroke?: string }) {
   return (
     <svg width={size} height={size * 0.7} viewBox="0 0 40 28" fill="none" aria-hidden>
       <defs>

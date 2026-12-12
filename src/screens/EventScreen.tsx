@@ -8,10 +8,10 @@ import { AskSheet, type ChatMsg } from "../components/AskSheet";
 import { matchFacts as mf } from "../lib/match";
 import { CLOSE_MSG, getPlugin } from "../lib/plugin";
 
-// Dentro de Luma, salir significa cerrar el panel, no ir a la portada de Coincide.
+// Dentro de otra plataforma, salir significa cerrar el panel, no ir a la portada de Coincide.
 const embedded = window.parent !== window;
 const leave = () => { if (embedded) window.parent.postMessage(CLOSE_MSG, location.origin); else location.hash = "/"; };
-const chatOn = () => !embedded || getPlugin().chat;
+const chatOn = () => !embedded || getPlugin(new URLSearchParams(location.search).get("embed") ?? "").chat;
 
 export function EventScreen({ code, person }: { code: string; person?: string }) {
   const [event, setEvent] = useState<EventInfo | null>(null);
@@ -47,7 +47,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
     return () => clearInterval(t);
   }, [load]);
 
-  // Enlace directo a una persona (#/e/:code/:id), p. ej. desde el bloque de Luma.
+  // Enlace directo a una persona (#/e/:code/:id), p. ej. desde el bloque de otra plataforma.
   const pending = useRef(person);
   useEffect(() => {
     const a = pending.current && me && attendees.find((x) => x.id === pending.current);

@@ -4,7 +4,6 @@
 .lu h1, .lu h2, .lu h3, .lu p, .lu ul { margin: 0; }
 .lu p { color: var(--l-ink2); line-height: 1.5; font-size: 15px; }
 .lu-nav { height: 60px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
-.lu-logo { font-size: 20px; font-weight: 600; letter-spacing: -.8px; opacity: .45; }
 .lu-page { max-width: 962px; margin: 0 auto; padding: 30px 16px 0; display: grid; grid-template-columns: 332px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 32px; }
 .lu-cover-wrap { grid-column: 1; }
 .lu-cover { width: 100%; aspect-ratio: 1; border-radius: 14px; object-fit: cover; box-shadow: 0 10px 34px rgba(150,70,40,.2); }
@@ -31,7 +30,7 @@
 .lu-matches button:hover { background: var(--l-tint); }
 .lu-matches button > span { flex: 1; min-width: 0; } .lu-matches b { display: block; font-weight: 600; font-size: 15px; }
 .lu-matches small { display: flex; gap: 6px; font-size: 14px; color: var(--l-ink2); margin-top: 2px; line-height: 1.35; } .lu-matches small svg { flex: none; margin-top: 2px; }
-.lu-matches em { font-style: normal; font-size: 13px; font-weight: 600; color: #a43d1c; }
+.lu-matches em { font-style: normal; font-size: 13px; font-weight: 600; color: var(--accent-ink); }
 .lu-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 0 18px; border-radius: 9px; background: var(--l-ink); color: #fff; font-weight: 500; text-decoration: none; transition: opacity .15s; }
 .lu-btn:hover { opacity: .88; } .lu-card-body p + .lu-btn { margin-top: 16px; }
 .lu-label { font-size: 14px; font-weight: 500; color: var(--l-ink2); border-bottom: 1px solid var(--l-line); padding-bottom: 9px; margin-bottom: 12px; }
@@ -41,8 +40,6 @@
 .lu-dot { width: 24px; height: 24px; border-radius: 6px; background: #cc785c; }
 .lu :is(button, a):focus-visible { outline: 2px solid var(--l-ink); outline-offset: 2px; }
 
-.lu-demo { display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px; background: #1b1b1b; color: #fff; font-size: 13px; }
-.lu-demo span { padding: 0 8px 0 12px; color: #a8a8a8; } .lu-demo a { color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 999px; } .lu-demo a.on { background: #fff; color: #111; font-weight: 500; }
 
 /* Panel lateral con Coincide dentro */
 .lu-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(41,7,0,.28); animation: fade .2s; }
@@ -53,7 +50,7 @@
 .lu-panel iframe { flex: 1; width: 100%; border: 0; }
 
 /* Organizador */
-.lu.lu-host { --l-ink: #131517; --l-ink2: rgba(19,21,23,.64); --l-line: rgba(19,21,23,.1); --l-tint: rgba(19,21,23,.04); --l-card: #fff; --l-bg: #f7f8f9; }
+.lu-host.h-luma { --l-ink: #131517; --l-ink2: rgba(19,21,23,.64); --l-line: rgba(19,21,23,.1); --l-tint: rgba(19,21,23,.04); --l-card: #fff; --l-bg: #f7f8f9; }
 main.lu-host { max-width: 792px; margin: 0 auto; padding: 22px 16px 0; }
 main.lu-host h1 { font-size: 28px; font-weight: 600; letter-spacing: -.4px; line-height: 1.2; text-wrap: balance; }
 .lu-tabs { display: flex; gap: 20px; overflow-x: auto; border-bottom: 1px solid var(--l-line); margin-top: 20px; scrollbar-width: none; }
@@ -83,23 +80,23 @@ main.lu-host h1 { font-size: 28px; font-weight: 600; letter-spacing: -.4px; line
 @media (prefers-reduced-motion: reduce) { .lu-panel, .lu-backdrop { animation: none; } }
 
 /* Onboarding por chat: ya es Coincide, así que usa su identidad */
-.lu-onboarding { --l-bg: #fff; padding-bottom: 0; font-family: var(--sans); }
+.lu.lu-onboarding { --l-bg: var(--bg); padding-bottom: 0; font-family: var(--sans); }
 .ob { max-width: 560px; margin: 0 auto; padding: 28px 24px 48px; color: var(--ink); }
 .lu .ob p { color: var(--ink2); }
 .lu .ob h1 { font-size: 34px; font-weight: 600; letter-spacing: -1.2px; line-height: 1.08; margin-bottom: 12px; text-wrap: balance; }
-.ob-link { display: flex; align-items: center; gap: 14px; margin: 12px 0 30px; } .ob-link span { font: 600 26px/1 -apple-system, BlinkMacSystemFont, Inter, sans-serif; letter-spacing: -1px; } .ob-link i { width: 34px; border-top: 2px dotted var(--ink3); }
+.ob-link { display: flex; align-items: center; gap: 14px; margin: 12px 0 30px; } .ob-link .wm { font-size: 26px; opacity: 1; } .ob-link i { width: 34px; border-top: 2px dotted var(--ink3); }
 .ob-perms { margin: 26px 0; border-top: 1px solid var(--line2); }
 .ob-perms section { padding: 18px 0; border-bottom: 1px solid var(--line2); } .ob-perms h2 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
 .ob-opt { display: flex; gap: 20px; align-items: center; justify-content: space-between; }
 .lu .ob .ob-small { font-size: 13px; margin-top: 18px; }
 .ob-restore { margin-top: 26px; font-size: 13px; color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; } .ob-restore:disabled { text-decoration: none; }
-.ob-chat { height: calc(100dvh - 60px); padding: 0; display: flex; flex-direction: column; }
+.lu-onboarding:has(.ob-chat) { height: 100dvh; display: flex; flex-direction: column; } .ob-chat { flex: 1; min-height: 0; width: 100%; padding: 8px 0 0; display: flex; flex-direction: column; }
 .ob-head { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 24px; } .ob-head > div { display: flex; gap: 18px; } .ob-head button { font-size: 14px; color: var(--ink2); padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; }
 .ob-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 24px; display: flex; flex-direction: column; gap: 20px; } .ob-scroll > * { flex: none; }
 .lu .ob .msg-ai p { color: var(--ink); font-size: 18px; max-width: 44ch; }
 .ob .msg-user { font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; } .ob-live { opacity: .6; }
 .ob-voice { display: flex; align-items: center; gap: 5px; font-size: 13px; color: rgba(255,255,255,.72); margin-bottom: 4px; }
-.ob-added { font-size: 13px; color: #a43d1c; margin-bottom: 8px; line-height: 1.4; }
+.ob-added { font-size: 13px; color: var(--accent-ink); margin-bottom: 8px; line-height: 1.4; }
 .ob-error { font-size: 14px; color: #a52a12; line-height: 1.45; } .ob-error button { font-weight: 600; text-decoration: underline; color: inherit; padding: 4px; } .ob-mic-error { padding: 10px 24px; }
 .ob .ask-input { border-top: 0; align-items: flex-end; } .ob .ask-input textarea { max-height: 140px; } .ob .ask-send:disabled { opacity: .35; }
 .ob-rec { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)) 24px; font-variant-numeric: tabular-nums; } .ob-rec span { display: flex; align-items: center; gap: 9px; } .ob-rec i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: recPulse 1.2s infinite ease-in-out; } .ob-cancel { color: var(--ink2); padding: 10px 0; }
@@ -110,5 +107,5 @@ main.lu-host h1 { font-size: 28px; font-weight: 600; letter-spacing: -.4px; line
 .ob-fact.off > div, .ob-fact.off > svg { opacity: .4; } .ob-fact .del { flex: none; }
 .ob-fun .ob-fact b { font-size: 21px; font-weight: 600; letter-spacing: -.5px; } .ob-fun .ob-fact > svg { color: var(--accent); }
 .ob-actions { display: grid; gap: 8px; margin-top: 30px; }
-@media (max-width: 760px) { .lu-demo > span { display: none; } .lu-demo a { padding: 7px 10px; } .ob { padding-top: 12px; } .ob-chat { padding: 0; } }
+@media (max-width: 760px) { .ob { padding-top: 12px; } .ob-chat { padding: 0; } }
 @media (prefers-reduced-motion: reduce) { .ob-rec i { animation: none; } }

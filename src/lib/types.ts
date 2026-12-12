@@ -23,7 +23,7 @@ export interface Attendee {
   /** Solo en el servidor: datos profesionales para el buscador. Nunca se envían al cliente. */
   work?: Record<string, string>;
   /** Permisos aceptados en el onboarding. Tampoco se envían a otros asistentes. */
-  consent?: { coincide: true; luma: boolean; at: string };
+  consent?: { coincide: true; host: string; shareBack: boolean; at: string };
 }
 
 export interface EventInfo {

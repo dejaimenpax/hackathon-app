@@ -1,11 +1,19 @@
-import type { Attendee, EventInfo, Fact } from "./lib/types";
+import type { Attendee, Category, EventInfo, Fact } from "./lib/types";
 
 async function j<T>(res: Response): Promise<T> {
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? res.statusText);
   return res.json();
 }
 
+export interface MatchesResponse {
+  event: { code: string; name: string };
+  attendee: { id: string; name: string; photo: string };
+  total: number;
+  people: { id: string; name: string; photo: string; common: { text: string; category: Category; detail?: string }[] }[];
+}
+
 export const api = {
+  matches: (code: string, id: string) => fetch(`/api/events/${code}/matches/${id}`).then((r) => j<MatchesResponse>(r)),
   health: () => fetch("/api/health").then((r) => j<{ claude: boolean }>(r)),
   event: (code: string) => fetch(`/api/events/${code}`).then((r) => j<{ event: EventInfo; attendees: Attendee[] }>(r)),
   createEvent: (body: Partial<EventInfo>) =>
