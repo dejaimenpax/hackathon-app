@@ -30,6 +30,16 @@ Iteración sobre la rama de Sergio (commit 5116df0), no reescritura: se mantiene
 6. **Marca.** Se aplica el brand kit oficial (`brand/brand-kit.html`, copiado tal cual): logos SVG en `brand/logo/` con la geometría del kit, favicon, General Sans empaquetada en `public/fonts/` (gratuita para uso comercial en Fontshare) y el token `--accent-ink`. Terracota solo para lo que tenéis en común y una acción por pantalla. Junto a Luma, Coincide va más pequeño y con filete de 1 px. No se usa Liquid Glass: choca con la marca (sombras, brillos, refracción).
 7. **Claude.** Modelo por defecto `claude-sonnet-5-5` (rápido y barato), sin pensamiento extendido (`between_tools`) y esfuerzo bajo; prompt caching en los bloques de sistema fijos; cabecera `anthropic-workspace-id` para claves de usuario. `/api/health` enseña el gasto acumulado de la sesión.
 
+## Novedades: tu perfil y mensajes entre invitados
+
+1. **Tu perfil** (`#/e/:evento/perfil`, desde tu avatar en la sala). Tus puntos y tus encuentros confirmados, calculados en el servidor (con quién, cuándo y por qué os recomendamos hablar: el texto de Claude que ya viste en la ficha o, si no lo hay, el primer motivo calculado), cómo se ganan puntos en una línea, tu código y QR para que otros confirmen el encuentro contigo, acceso a tus mensajes con los no leídos y lo que compartes con un interruptor por tipo de dato. Al apagar algo, el servidor lo borra y deja de usarlo; tu dispositivo lo guarda por si lo vuelves a encender. "Revisar dato por dato" abre la revisión de siempre.
+2. **Mensajes 1 a 1** para quedar en la sala ("¿en qué sala estás?", "te espero en la barra del café"). Privacidad primero: solo puedes escribir a quien Coincide te recomienda (las mismas 12 de "Para ti") o a quien ya has saludado, y solo si esa persona tiene encendido "Recibir mensajes" (nuevo interruptor en qué compartes, en la revisión y en el perfil; activo por defecto en el seed). Si lo apagas, tampoco puedes escribir. Se escribe desde la ficha ("Escribirle") o desde la bandeja (`#/e/:evento/mensajes`, icono junto a tu avatar con el número de no leídos), con respuestas rápidas: "¿En qué sala estás?", "¿Nos vemos en el café?", "Te veo en 5 minutos". Desde el chat se confirma el encuentro con el flujo de código de siempre. Los mensajes se guardan en `db.json` y la pantalla se actualiza por sondeo corto (1,5 s en el chat, 3 a 5 s en bandeja y sala), que funciona igual detrás del proxy de Vite y dentro del iframe de Luma.
+3. **La otra persona, simulada para la demo.** Solo hay un humano (Natalia), así que los invitados del seed contestan interpretados por Claude (`server/chat.ts`) a partir de lo que han compartido, del motivo por el que os recomendamos y de su pista para encontrarle, con un "escribiendo…" de uno a tres segundos. Si no ha dejado pista, no revela dónde está y propone la barra del café. Cada respuesta lleva una marca discreta ("respuesta simulada con Claude" o "texto de respaldo") y el chat avisa de que es una simulación. Sin clave, con Claude apagado desde `#/demo` o si la API falla, las respuestas son deterministas y usan la pista de ubicación.
+4. **Organizador.** El embudo añade "Conversaciones iniciadas en Coincide" y cuánta gente ha escrito, siempre agregado y sin el contenido de los mensajes.
+5. **Coste.** Sonnet con `max_tokens` 160 y esfuerzo bajo; el bloque fijo de reglas y el de la persona se cachean juntos (prompt caching) y cada respuesta generada se guarda (`chatCache` en `db.json`) para que el mismo guion de demo no vuelva a pagar. Reiniciar la demo borra mensajes, encuentros y perfiles nuevos pero conserva esas respuestas.
+
+API nueva: `GET /api/events/:code/profile/:meId`, `GET /api/events/:code/inbox/:meId`, `GET|POST /api/events/:code/chat/:meId/:otherId` y `POST /api/demo/claude` (`{ off: true }` para enseñar el modo respaldo; no se guarda).
+
 ### Evolución respecto al brand kit (para validar con el equipo)
 
 El kit dice "nunca hablamos de cargo, empresa ni sector en la vista del asistente". Jaime decidió añadir lo profesional, siempre con permiso explícito. Lo resolvemos así:
@@ -47,8 +57,13 @@ El kit dice "nunca hablamos de cargo, empresa ni sector en la vista del asistent
 | Página del evento en Luma (sin perfil) y botón "Abrir Coincide" | `#/luma` |
 | Qué compartes, LinkedIn, conversación, revisión | se abre en el panel desde `#/luma`, o en `#/e/nova-claude` sin perfil |
 | La sala con los motivos | `#/e/nova-claude` |
-| Ficha, frase para saludar y confirmar encuentro | `#/e/nova-claude/R037` (Carla V.) |
-| Organizador | `#/luma/organizador` |
+| Ficha, frase para saludar y "Escribirle" | `#/e/nova-claude/R037` (Carla V.) |
+| Chat con Carla: "¿En qué sala estás?" y confirmar el encuentro desde el chat | `#/e/nova-claude/chat/R037` |
+| Tu perfil: puntos, encuentros, código y QR, lo que compartes | `#/e/nova-claude/perfil` |
+| Bandeja de mensajes | `#/e/nova-claude/mensajes` |
+| Organizador (con conversaciones iniciadas) | `#/luma/organizador` |
+
+Guion sugerido: en la ficha de Carla, "Escribirle"; toca la respuesta rápida "¿En qué sala estás?" y espera a que conteste (te dirá que está junto a la mesa del café, con su blazer azul marino); "Te veo en 5 minutos"; "Confirmar encuentro" en la cabecera del chat e introduce su código (visible con las ayudas de presentación); termina en tu perfil (10 puntos y el encuentro con su porqué) y en el organizador (1 conversación, 1 encuentro). Para enseñar el respaldo, apaga "Usar Claude" en `#/demo` y escribe a alguien sin pista, como Íñigo S. (`#/e/nova-claude/chat/R106`).
 
 Con "Ayudas de presentación" activadas en `#/demo` aparecen el LinkedIn de ejemplo, respuestas de ejemplo en la conversación y el código de la persona de demo con la que confirmas el encuentro (no tenemos su móvil).
 
@@ -72,17 +87,19 @@ python -I scripts/build_seed.py <ruta>/kit_hackathon_networking
 | Qué comparte cada invitado, pistas para encontrarle, códigos de encuentro, fotos (randomuser.me) | Sintéticos |
 | Persona de demo: Natalia V. (R017), CEO que prepara la serie A y contrata un head of sales | Kit; sus facts personales son sintéticos salvo origen y ciudad |
 | Encuentros confirmados | Solo los que se confirman en la demo (empieza en 0) |
+| Mensajes | Los que escribe la persona de demo; las respuestas de los demás son simuladas (Claude o reglas) y se marcan |
 
-Tras cambiar los datos, sube `SEED_VERSION` en `build_seed.py` para que el servidor recargue. `POST /api/reset-demo` (o el botón de `#/demo`) vuelve al estado inicial y conserva los textos de Claude ya generados.
+Tras cambiar los datos, sube `SEED_VERSION` en `build_seed.py` para que el servidor recargue. `POST /api/reset-demo` (o el botón de `#/demo`) vuelve al estado inicial (sin perfiles nuevos, encuentros ni mensajes) y conserva los textos y respuestas de Claude ya generados.
 
 ## Qué hay
 
 - `src/screens/Onboarding.tsx`: qué compartes, conversación con voz (`src/lib/speech.ts`), revisión con interruptor por dato y añadir cosas personales a mano.
 - `src/screens/EventScreen.tsx`: la sala, la ficha (por qué, cómo encontrarle, motivos con sus puntos) y la confirmación del encuentro con código o QR.
 - `src/screens/LumaMock.tsx`: maqueta de Luma (página del evento con el bloque y el panel; organizador con métricas).
+- `src/screens/Profile.tsx`: tu perfil. `src/screens/Messages.tsx`: bandeja y chat 1 a 1. `src/components/Meet.tsx`: tu código con QR y la confirmación del encuentro (compartidos por la ficha y el chat).
 - `src/screens/DemoHub.tsx`: modo demo.
 - `src/lib/match.ts`: coincidencias personales (Sergio). `server/encaje.ts`: motivos profesionales y puntuación total.
-- `server/claude.ts`: conversación y redacción con Claude, con reglas de respaldo. `server/ask.ts`: chat "Pregúntale a Coincide".
+- `server/claude.ts`: conversación y redacción con Claude, con reglas de respaldo. `server/ask.ts`: chat "Pregúntale a Coincide". `server/chat.ts`: respuestas simuladas de la otra persona en los mensajes.
 - `server/index.ts`: API Express con almacenamiento en `server/data/db.json` (se crea a partir de `seed.json`).
 
 Es una maqueta: no está conectada a Luma ni a LinkedIn. La activación del plug-in y el correo están simulados; su estado se guarda en `localStorage`.
