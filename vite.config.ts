@@ -10,4 +10,5 @@ export default defineConfig({
     proxy: { "/api": { target: "http://localhost:8788", changeOrigin: true } },
   },
   preview: { port: 5174 },
+  build: { chunkSizeWarningLimit: 800 },
 });

@@ -238,7 +238,7 @@ export async function generarInforme(s: SalaPublica, respaldo: boolean): Promise
   } else {
     candidatos = cands.map((p) => candidatoRespaldo(s, p.id, sen[p.id]));
     const mejor = [...candidatos].sort((a, b) => media(b) - media(a))[0];
-    resumen = `Informe calculado con reglas (sin modelo): cuenta compromisos, propuestas y reacciones a los eventos en el canal. Quien más señales dio fue ${mejor.nombre}.`;
+    resumen = `Informe calculado con reglas (sin modelo): cuenta compromisos, propuestas y reacciones a los eventos en el canal. Quien más señales dio fue ${mejor.nombre.replace(/\.$/, "")}.`;
   }
 
   // --- Cohortes ---
@@ -325,7 +325,7 @@ function candidatoRespaldo(s: SalaPublica, pid: string, sen: InformeCandidato["s
   c.fortalezas = orden.slice(0, 2).map((x) => `Señales de ${nombre(x.dimension)} en el canal`);
   c.riesgos = orden.slice(-2).map((x) => `Pocas señales de ${nombre(x.dimension)}`);
   c.recomendacion = m >= 3 ? "avanzar" : m >= 2 ? "dudas" : "no_avanzar";
-  c.justificacion = `${sen.mensajes} mensajes y respuesta a ${sen.eventosRespondidos} de ${sen.eventosTotales} eventos. Nota media ${m.toFixed(1)} sobre 5 calculada por reglas.`;
+  c.justificacion = `${sen.mensajes} ${sen.mensajes === 1 ? "mensaje" : "mensajes"} y respuesta a ${sen.eventosRespondidos} de ${sen.eventosTotales} eventos. Nota media ${m.toFixed(1)} sobre 5 calculada por reglas.`;
   return c;
 }
 
@@ -352,7 +352,7 @@ function cohorteRespaldo(s: SalaPublica, pid: string, candidatos: InformeCandida
   return {
     id: pid,
     nombre: p.nombre,
-    comoTrabajaste: sen ? `Escribiste ${sen.mensajes} mensajes y reaccionaste a ${sen.eventosRespondidos} de ${sen.eventosTotales} eventos del día.` : "",
+    comoTrabajaste: sen ? `Escribiste ${sen.mensajes} ${sen.mensajes === 1 ? "mensaje" : "mensajes"} y reaccionaste a ${sen.eventosRespondidos} de ${sen.eventosTotales} eventos del día.` : "",
     conexiones,
   };
 }

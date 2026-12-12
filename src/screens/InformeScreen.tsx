@@ -110,7 +110,7 @@ function VistaEmpresa({ sala, sel, base }: { sala: SalaPublica; sel: string | nu
       </div>
       <div className="mt-2 flex items-center gap-3 text-xs text-ink-3">
         <Fuente fuente={inf.generadoPor} />
-        {inf.modelo && <span className="font-mono">{inf.modelo}</span>}
+        {inf.modelo && <span className="font-mono whitespace-nowrap">{inf.modelo}</span>}
         <span>Notas de 1 a 5 sobre lo que cada persona hizo en el canal, no sobre su CV.</span>
       </div>
 
@@ -320,7 +320,7 @@ function VistaCandidatos({ sala, sel, base }: { sala: SalaPublica & { relaciones
                       <ul className="mt-3 flex flex-wrap gap-1.5">
                         {x.enComun.map((t) => (
                           <li key={t}>
-                            <Pill>{t}</Pill>
+                            <Pill className="whitespace-normal">{t}</Pill>
                           </li>
                         ))}
                       </ul>

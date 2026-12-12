@@ -35,7 +35,7 @@ export function Avatar({ id, nombre, size = 32, tipo }: { id: string; nombre: st
 
 /** Indicador discreto de quién ha generado un contenido. */
 export function Fuente({ fuente, className = "" }: { fuente: string; className?: string }) {
-  if (fuente === "humano") return null;
+  if (fuente === "humano" || fuente === "guion") return null;
   const claude = fuente === "claude";
   return (
     <span

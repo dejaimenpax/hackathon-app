@@ -17,7 +17,7 @@ import {
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api, horaSim, useMinuto, useSala } from "../api.ts";
 import { recordarSala } from "../App.tsx";
-import { GlassBadge, GlassButton, GlassSlideToConfirm } from "../components/liquid-glass";
+import { GlassButton, GlassSlideToConfirm } from "../components/liquid-glass";
 import { toast } from "../components/liquid-glass/glass-toast";
 import { Avatar, Boton, Cargando, Fuente, Pill } from "../components/ui.tsx";
 import type { EventoGuion, Mensaje, SalaPublica, TipoEvento } from "../lib/types.ts";
@@ -101,7 +101,12 @@ function Sala({ sala, escribiendo }: { sala: SalaPublica; escribiendo: string[] 
               {sala.escenario.proyecto.nombre} · cliente {sala.escenario.cliente.nombre}, {sala.escenario.cliente.empresa}
             </p>
           </div>
-          {sala.estado === "en_curso" && <GlassBadge className="shrink-0">En directo</GlassBadge>}
+          {sala.estado === "en_curso" && (
+            <Pill tono="ok" className="shrink-0">
+              <span className="size-1.5 animate-pulse rounded-full bg-ok" aria-hidden /> En directo
+            </Pill>
+          )}
+          {sala.estado === "pausada" && sala.mensajes.length > 0 && <Pill className="shrink-0">En pausa</Pill>}
           {sala.esDemo && <Pill tono="warn">Sesión de ejemplo guardada</Pill>}
         </header>
         <Mensajes sala={sala} escribiendo={escribiendo} antesDeEmpezar={antesDeEmpezar} />

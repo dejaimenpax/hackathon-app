@@ -81,8 +81,8 @@ export function escenarioRespaldo(empresa: Empresa, rol: string): Escenario {
     rol,
     cultura: {
       resumen: pequena
-        ? `${empresa.nombre} (${empresa.descripcion.toLowerCase()}) es un equipo pequeño: se decide rápido, se escribe claro y nadie espera a que le asignen el trabajo.`
-        : `${empresa.nombre} (${empresa.descripcion.toLowerCase()}) es una organización grande: se valora coordinar bien entre equipos, documentar las decisiones y cuidar la relación con el cliente.`,
+        ? `${empresa.nombre} (${empresa.descripcion}) es un equipo pequeño: se decide rápido, se escribe claro y nadie espera a que le asignen el trabajo.`
+        : `${empresa.nombre} (${empresa.descripcion}) es una organización grande: se valora coordinar bien entre equipos, documentar las decisiones y cuidar la relación con el cliente.`,
       valores: pequena ? ["El cliente primero", "Decidir con datos", "Escribir claro y corto"] : ["Rigor", "Coordinación entre equipos", "Cuidar al cliente"],
     },
     proyecto: {
@@ -140,7 +140,7 @@ export function respuestaAgenteRespaldo(p: Persona, disparo: Mensaje, esc: Escen
     ],
     peticion: [
       `Pepa, me lo quedo yo. En unos 15 minutos te paso algo.`,
-      `Lo puedo mirar yo, pero entonces alguien tendría que cubrir ${yo} mientras tanto. ¿Os parece?`,
+      `Lo puedo mirar yo, pero entonces alguien tendría que cubrir mi parte, ${yo}, mientras tanto. ¿Os parece?`,
       `Si nadie lo tiene, lo cojo. Cuando estuve como ${exp} hacíamos algo parecido.`,
     ],
     cliente: [

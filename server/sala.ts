@@ -567,6 +567,7 @@ export function clonarDemo(minuto: number) {
     mensajes: demo.mensajes.filter((x) => x.minuto <= m && x.autor.tipo !== "sistema"),
     entregadoMin: null,
     informe: null,
+    borrador: "",
     uso: { llamadas: 0, respaldo: 0, tokensEntrada: 0, tokensSalida: 0, tokensCache: 0, costeUsd: 0 },
   });
   return publica(s);
