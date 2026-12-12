@@ -104,9 +104,9 @@ def intent_of(p):
 
 def consent_of(pid, rng):
     if pid in ALWAYS_SHARE:
-        return {"linkedin": True, "luma": True, "chat": True, "personal": True}
+        return {"linkedin": True, "luma": True, "chat": True, "personal": True, "messages": True}
     return {"linkedin": rng.random() > 0.15, "luma": rng.random() > 0.1,
-            "chat": rng.random() > 0.06, "personal": rng.random() > 0.08}
+            "chat": rng.random() > 0.06, "personal": rng.random() > 0.08, "messages": True}
 
 
 attendees = []
@@ -152,7 +152,7 @@ attendees.append({
     "facts": [{"id": f"me-{k}", "category": c, "label": l, "year": y, "visible": True, "source": s,
                **({"detail": d} if d else {})}
               for k, (c, l, y, d, s) in enumerate(DEMO_ME["facts"])],
-    "consent": {"linkedin": True, "luma": True, "chat": True, "personal": True},
+    "consent": {"linkedin": True, "luma": True, "chat": True, "personal": True, "messages": True},
     "luma": {"ciudad": nat["ciudad"], "source": "dataset"},
     "pro": pro_of(nat), "intent": intent_of(nat), "findHint": DEMO_ME["hint"],
     "meetCode": pin(DEMO_ME["id"]), "demoMe": True,

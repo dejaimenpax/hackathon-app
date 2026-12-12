@@ -23,6 +23,21 @@ export interface Consent {
   chat: boolean;
   /** Datos personales para coincidencias: sitios, eventos, aficiones. */
   personal: boolean;
+  /** Recibir mensajes de quien Coincide te recomienda o de quien ya has saludado. */
+  messages: boolean;
+}
+
+/** Mensaje 1 a 1 entre invitados de un evento. */
+export interface ChatMessage {
+  id: string;
+  eventCode: string;
+  from: string;
+  to: string;
+  text: string;
+  at: string;
+  /** Respuesta interpretada para la demo (la otra persona no está). */
+  simulated?: boolean;
+  via?: "claude" | "reglas";
 }
 
 export interface Job {

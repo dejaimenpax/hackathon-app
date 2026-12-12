@@ -27,7 +27,7 @@ export interface Ctx {
   currentJobs: Record<string, string[]>;
 }
 
-const ALL: Consent = { linkedin: true, luma: true, chat: true, personal: true };
+const ALL: Consent = { linkedin: true, luma: true, chat: true, personal: true, messages: true };
 const consent = (a: Attendee) => a.consent ?? ALL;
 
 /** Vista de una persona con solo lo que ha compartido. */

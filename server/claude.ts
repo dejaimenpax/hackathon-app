@@ -7,8 +7,13 @@ import { P10, P22, P23, type Category, type Fact } from "../src/lib/types.ts";
 export const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 
 let client: Anthropic | null = null;
+/** Hay clave de Claude configurada. */
+export const claudeKey = () => Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+/** Interruptor de la demo para enseñar el modo respaldo sin tocar la clave (no se guarda: vuelve a encendido al reiniciar). */
+let forcedOff = false;
+export const setClaudeOff = (off: boolean) => { forcedOff = off; };
 export function claudeEnabled() {
-  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+  return !forcedOff && claudeKey();
 }
 export function getClient() {
   // Las claves de usuario (sk-ant-usr…) no van atadas a un workspace: hay que indicarlo en cada petición.
