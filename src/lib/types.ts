@@ -7,6 +7,8 @@ export interface Fact {
   year?: number | null;
   detail?: string;
   visible: boolean;
+  /** Curiosidad que invita a acercarse; la elige Claude en el onboarding. */
+  fun?: boolean;
   source?: "usuario" | "claude" | "dataset" | "sintetico";
 }
 
@@ -20,6 +22,8 @@ export interface Attendee {
   demoMe?: boolean;
   /** Solo en el servidor: datos profesionales para el buscador. Nunca se envían al cliente. */
   work?: Record<string, string>;
+  /** Permisos aceptados en el onboarding. Tampoco se envían a otros asistentes. */
+  consent?: { coincide: true; luma: boolean; at: string };
 }
 
 export interface EventInfo {
@@ -38,5 +42,5 @@ export const CATEGORIES: Record<Category, { emoji: string; title: string; verb: 
   viaje: { emoji: "✈️", title: "Viajes", verb: "Viajó a" },
   hobby: { emoji: "🎯", title: "Aficiones", verb: "Le gusta" },
   estudios: { emoji: "🎓", title: "Estudios", verb: "" },
-  otro: { emoji: "✨", title: "Otros", verb: "" },
+  otro: { emoji: "✨", title: "Curiosidades", verb: "" },
 };

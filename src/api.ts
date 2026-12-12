@@ -10,7 +10,7 @@ export const api = {
   event: (code: string) => fetch(`/api/events/${code}`).then((r) => j<{ event: EventInfo; attendees: Attendee[] }>(r)),
   createEvent: (body: Partial<EventInfo>) =>
     fetch("/api/events", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => j<EventInfo>(r)),
-  saveMe: (code: string, id: string | undefined, body: { name: string; photo: string; facts: Fact[] }) =>
+  saveMe: (code: string, id: string | undefined, body: { name: string; photo: string; facts: Fact[]; consent?: Attendee["consent"] }) =>
     fetch(`/api/events/${code}/attendees${id ? "/" + id : ""}`, {
       method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
     }).then((r) => j<Attendee>(r)),
@@ -20,6 +20,10 @@ export const api = {
   ask: (code: string, meId: string, history: { role: "user" | "assistant"; content: string }[]) =>
     fetch(`/api/events/${code}/ask`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ meId, history }) })
       .then((r) => j<{ reply: string; people: { id: string; reason: string }[]; via: string }>(r)),
+  onboard: (code: string, body: { name: string; history: { role: "user" | "assistant"; content: string }[]; facts: Fact[] }) =>
+    fetch(`/api/events/${code}/onboard`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then((r) => j<{ reply: string; facts: Fact[]; done: boolean; via: string }>(r)),
+  restoreDemoMe: (code: string) => fetch(`/api/events/${code}/restore-demo-me`, { method: "POST" }).then((r) => j<Attendee>(r)),
   icebreaker: (otherName: string, shared: string[]) =>
     fetch("/api/icebreaker", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ otherName, shared }) })
       .then((r) => j<{ opener: string; via: string }>(r)),

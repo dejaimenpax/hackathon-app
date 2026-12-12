@@ -19,7 +19,7 @@ const SUGGESTIONS = [
 ];
 
 /** Texto que aparece palabra a palabra. */
-function Typewriter({ text, animate, onDone }: { text: string; animate: boolean; onDone?: () => void }) {
+export function Typewriter({ text, animate, onDone }: { text: string; animate: boolean; onDone?: () => void }) {
   const words = text.split(" ");
   const [n, setN] = useState(animate ? 0 : words.length);
   useEffect(() => {

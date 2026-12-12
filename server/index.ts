@@ -7,6 +7,7 @@ import { randomUUID } from "node:crypto";
 import type { Attendee, EventInfo, Fact } from "../src/lib/types.ts";
 import { claudeEnabled, extractFacts, icebreaker } from "./claude.ts";
 import { ask, type AskTurn } from "./ask.ts";
+import { onboard, type OnboardTurn } from "./onboard.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SEED = path.join(here, "data", "seed.json");
@@ -31,7 +32,7 @@ let db = load();
 const save = () => fs.writeFileSync(DB, JSON.stringify(db, null, 2));
 
 // Nunca enviamos facts ocultos a otros asistentes.
-const publicView = ({ work: _w, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
+const publicView = ({ work: _w, consent: _c, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
 
 const app = express();
 app.use(express.json({ limit: "4mb" }));
@@ -60,11 +61,11 @@ app.post("/api/events", (req, res) => {
 app.put("/api/events/:code/attendees{/:id}", (req, res) => {
   const ev = db.events[req.params.code];
   if (!ev) return res.status(404).json({ error: "Evento no encontrado" });
-  const { name, photo, facts } = req.body as { name: string; photo: string; facts: Fact[] };
+  const { name, photo, facts, consent } = req.body as { name: string; photo: string; facts: Fact[]; consent?: Attendee["consent"] };
   if (!name?.trim()) return res.status(400).json({ error: "Falta el nombre" });
   const id = req.params.id ?? randomUUID();
-  const me: Attendee = { id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [] };
   const i = db.attendees.findIndex((a) => a.id === id && a.eventCode === ev.code);
+  const me: Attendee = { ...db.attendees[i], id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }) };
   if (i >= 0) db.attendees[i] = me; else db.attendees.push(me);
   save();
   res.json(me);
@@ -102,6 +103,30 @@ app.post("/api/events/:code/ask", async (req, res) => {
     console.error(e);
     res.status(500).json({ error: "No he podido buscar ahora mismo" });
   }
+});
+
+// Un turno del onboarding por chat. No guarda nada: el perfil se guarda cuando la persona lo confirma.
+app.post("/api/events/:code/onboard", async (req, res) => {
+  const { name, history, facts } = req.body as { name?: string; history?: OnboardTurn[]; facts?: Fact[] };
+  if (!name || history?.at(-1)?.role !== "user" || !history.at(-1)?.content.trim()) return res.status(400).json({ error: "Falta tu respuesta" });
+  const known = new Set(db.attendees.filter((a) => a.eventCode === req.params.code && !a.demoMe).flatMap((a) => a.facts.filter((f) => f.visible).map((f) => f.label)));
+  try {
+    res.json(await onboard(name, history.slice(-24), facts ?? [], [...known]));
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "No he podido responder. Inténtalo otra vez." });
+  }
+});
+
+// Devuelve el perfil de demo a como venía, sin tocar al resto de la sala.
+app.post("/api/events/:code/restore-demo-me", (req, res) => {
+  const seed = JSON.parse(fs.readFileSync(SEED, "utf8")) as Db;
+  const orig = seed.attendees.find((a) => a.demoMe && a.eventCode === req.params.code);
+  const i = db.attendees.findIndex((a) => a.id === orig?.id);
+  if (!orig || i < 0) return res.status(404).json({ error: "Este evento no tiene perfil de demo" });
+  db.attendees[i] = orig;
+  save();
+  res.json(publicView(orig));
 });
 
 app.post("/api/reset-demo", (_req, res) => {

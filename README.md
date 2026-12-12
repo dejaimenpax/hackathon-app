@@ -37,3 +37,11 @@ La demo entra directamente con el perfil del presentador (`DEMO_ME` en `scripts/
 - `#/luma/organizador`: pantalla donde el organizador lo activa, elige dónde aparece y ve datos agregados de la sala.
 
 Es una maqueta: no está conectada a Luma. La activación y el correo están simulados; los datos de la sala salen de la demo. El estado del plug-in se guarda en `localStorage`.
+
+### Onboarding por chat (`#/luma/onboarding`)
+
+Permiso para compartir datos, charla con Claude (texto o voz) y resumen que la persona revisa antes de guardar. En cada turno, `POST /api/events/:code/onboard` devuelve la respuesta, el perfil completo actualizado, los fun facts y `done` cuando Claude decide terminar (máximo 8 respuestas).
+
+- La voz la transcribe el navegador (Chrome o Safari, en localhost o https). Claude recibe solo el texto.
+- Guardar sustituye el perfil de demo. Para recuperarlo: enlace "restaurar el perfil de demo" al final de la pantalla de permiso.
+- El nombre viene del perfil de demo; no se lee nada real de Luma ni de LinkedIn.

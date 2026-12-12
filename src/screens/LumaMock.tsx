@@ -7,7 +7,7 @@ import { CLOSE_MSG, getPlugin, setPlugin, type PluginState } from "../lib/plugin
 import { Avatar, CatIcon, Logo, Switch } from "../components/ui";
 
 // Maqueta de demo: recrea una página de evento de Luma para enseñar dónde iría Coincide.
-const CODE = "nova-claude";
+export const CODE = "nova-claude";
 const TITLE = "Claude Community × Nova Hackathon — Reinventing Networking";
 const COVER = "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=2,background=white,quality=75,width=400,height=400/uploads/om/d1e0c386-8918-42c6-8a78-e70ee73f9ddf.png";
 
@@ -34,12 +34,13 @@ function Cover() {
     : <img className="lu-cover" src={COVER} alt="Portada del evento" onError={() => setBroken(true)} />;
 }
 
-function Frame({ view, children }: { view: "guest" | "host"; children: ReactNode }) {
+export function Frame({ view, children }: { view: "onboarding" | "guest" | "host"; children: ReactNode }) {
   return (
     <div className={`lu lu-${view}`}>
       <header className="lu-nav"><span className="lu-logo">luma</span>
       <nav className="lu-demo" aria-label="Vista de la maqueta">
         <span>Maqueta</span>
+        <a href="#/luma/onboarding" className={view === "onboarding" ? "on" : ""}>Onboarding</a>
         <a href="#/luma" className={view === "guest" ? "on" : ""}>Asistente</a>
         <a href="#/luma/organizador" className={view === "host" ? "on" : ""}>Organizador</a>
       </nav>
@@ -141,7 +142,7 @@ function CoincideBlock({ attendees, me, error, onOpen }: { attendees: Attendee[]
           <>
             <h3>Descubre con quién tienes algo en común</h3>
             <p>Cuenta dónde has vivido, a qué eventos has ido o qué te gusta. Te enseñamos quién coincide contigo.</p>
-            <button className="lu-btn" onClick={() => onOpen()}>{me ? "Ver quién viene" : "Empezar"}</button>
+            {me ? <button className="lu-btn" onClick={() => onOpen()}>Ver quién viene</button> : <a className="lu-btn" href="#/luma/onboarding">Empezar</a>}
           </>
         )}
       </div>
@@ -268,7 +269,7 @@ export function LumaHost() {
                   <small>Vista previa del correo</small>
                   <b>Tu plaza está confirmada</b>
                   <p>Antes de venir, cuenta tres cosas tuyas y te diremos con quién coincides en la sala.</p>
-                  <a className="lu-btn" href={`#/e/${CODE}`}>Crear mi perfil</a>
+                  <a className="lu-btn" href="#/luma/onboarding">Crear mi perfil</a>
                 </div>
               )}
             </section>

@@ -198,3 +198,4 @@ textarea.big:focus, .group:focus-within { border-color: var(--line2); }
 .ask-send { width: 44px; height: 44px; border-radius: 50%; background: var(--line2); color: #fff; display: grid; place-items: center; flex: none; transition: background .2s, transform .2s var(--ease); }
 .ask-send.on { background: var(--ink); }
 .ask-send.on:active { transform: scale(.92); }
+.fun-tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: #a43d1c; font-size: 12px; font-weight: 500; vertical-align: 1px; }
