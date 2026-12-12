@@ -1,15 +1,16 @@
 import { Avatar } from "../components/ui";
+import { Before, useVisit } from "./Before";
 import { COVER, HOSTS, TITLE } from "./hosts";
-import { About, By, Cover, Frame, useEmbed } from "./shared";
+import { About, By, Cover, Frame, HostReminder, useEmbed } from "./shared";
 
 const host = HOSTS.eventbrite;
 
 // Eventbrite: la entrada manda, así que Coincide va como una sección más de la ficha, con tarjetas.
 export function EventbriteEvent() {
   const c = useEmbed(host);
+  const v = useVisit();
   return (
-    <Frame host={host} view="guest" api={c.m}>
-      <header className="eb-nav"><span className="wm wm-eventbrite">eventbrite</span></header>
+    <Frame host={host} view="guest">
       <main className="eb-page">
         <div className="eb-hero"><div style={{ backgroundImage: `url("${COVER}")` }} /><Cover /></div>
         <div className="eb-cols">
@@ -17,7 +18,7 @@ export function EventbriteEvent() {
             <time>viernes, 11 de diciembre</time>
             <h1>{TITLE}</h1>
             <div className="eb-org"><span className="lu-dot" /><span>Por <b>Claude Community Events</b></span></div>
-            {c.show && <Block {...c} />}
+            {c.show && (v ? <Before host={host} v={v} /> : <Block {...c} />)}
             <h2>Fecha y hora</h2>
             <p>vie, 11 dic 2026 18:00 - dom, 13 dic 2026 18:00 CET</p>
             <h2>Ubicación</h2>
@@ -25,10 +26,10 @@ export function EventbriteEvent() {
             <About />
           </div>
           <aside className="eb-ticket">
-            <small>Tu pedido</small>
-            <b>1 entrada, gratis</b>
+            <small>{v && !v.joined ? "Entrada general" : "Tu pedido"}</small>
+            <b>{v && !v.joined ? "Gratis" : "1 entrada, gratis"}</b>
             <p>vie, 11 dic · 18:00</p>
-            <span>Tienes plaza para este evento</span>
+            {v && !v.joined ? <button className="eb-btn" onClick={v.join}>Conseguir entrada</button> : <span>Tienes plaza para este evento</span>}
           </aside>
         </div>
       </main>
@@ -43,6 +44,7 @@ function Block({ m, open }: Pick<ReturnType<typeof useEmbed>, "m" | "open">) {
   return (
     <section className="eb-block">
       <div className="lu-between"><h2>Conoce a quien viene</h2><By /></div>
+      <HostReminder m={m} open={open} />
       {data?.total ? (
         <>
           <p>{data.total === 1 ? "Tienes algo en común con 1 asistente." : `Tienes algo en común con ${data.total} asistentes.`}</p>

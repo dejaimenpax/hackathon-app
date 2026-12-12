@@ -149,7 +149,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
       sub: `Esto es ${event.name}. Aquí no importa tu cargo. Cuéntanos cosas tuyas y te enseñamos quién en la sala tiene algo en común contigo.`,
       body: (
         <div className="group steps">
-          {[["01", "Sin puestos ni empresas", "Nadie ve a qué te dedicas. Así es más fácil acercarse."],
+          {[["01", "Sin cargos", "Nadie ve tu puesto. Así es más fácil acercarse."],
             ["02", "Cosas que has vivido", "El Mutua Madrid Open de 2022, tu Erasmus, tu pueblo, el pádel."],
             ["03", "Tú decides qué se ve", "Cada fact tiene su interruptor."]].map(([e, t, s]) => (
             <div className="row" key={t}><div className="row-emoji">{e}</div><div className="row-main"><div className="row-title">{t}</div><div className="row-sub">{s}</div></div></div>
@@ -172,7 +172,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
           <div className="group">
             <div className="row"><input placeholder="Nombre y apellido" value={name} onChange={(e) => setName(e.target.value)} autoFocus={!existing} /></div>
           </div>
-          <p className="section-footer">Solo tu nombre. Sin cargo ni empresa.</p>
+          <p className="section-footer">Solo tu nombre. Sin cargo.</p>
         </>
       ),
       cta: "Continuar",

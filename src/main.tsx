@@ -3,6 +3,12 @@ import { useEffect, useState } from "react";
 import "./styles.css";
 import { Landing } from "./screens/Landing";
 import { EventScreen } from "./screens/EventScreen";
+import { Profile } from "./screens/Profile";
+import { Debrief } from "./screens/Debrief";
+import { Find } from "./screens/Find";
+import { IncomingApp } from "./components/Incoming";
+import { Scenes } from "./screens/Scenes";
+import { FactsChat } from "./screens/FactsChat";
 import { HOSTS, isHost } from "./hosts/hosts";
 import { LumaEvent } from "./hosts/LumaEvent";
 import { EventbriteEvent } from "./hosts/EventbriteEvent";
@@ -12,7 +18,7 @@ import { Onboarding } from "./hosts/Onboarding";
 
 const EVENT_PAGE = { luma: LumaEvent, eventbrite: EventbriteEvent, meetup: MeetupEvent };
 
-// Router mínimo por hash: #/  ·  #/e/:code  ·  #/{luma|eventbrite|meetup}[/onboarding|/organizador]
+// Router mínimo por hash: #/  ·  #/demo  ·  #/e/:code[/:id|/perfil|/facts|/hablado/:id|/buscar/:id]  ·  #/{luma|eventbrite|meetup}[/onboarding|/organizador|/ver/…]
 function useHash() {
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
@@ -33,8 +39,16 @@ function App() {
     const Page = EVENT_PAGE[hostId];
     return <Page />;
   }
-  const m = route.match(/^\/e\/([\w-]+)(?:\/([\w-]+))?/);
-  return <div className="app">{m ? <EventScreen code={m[1]} person={m[2]} /> : <Landing />}</div>;
+  if (route === "/demo") return <Scenes />;
+  const m = route.match(/^\/e\/([\w-]+)(?:\/([\w-]+))?(?:\/([\w-]+))?/);
+  if (!m) return <div className="app"><Landing /></div>;
+  const [, code, sub, id] = m;
+  return (
+    <div className="app">
+      {sub === "facts" ? <FactsChat code={code} fill={id === "completar"} /> : sub === "perfil" ? <Profile key={id ?? "yo"} code={code} as={id} /> : sub === "buscar" && id ? <Find key={id} code={code} otherId={id} /> : sub === "hablado" && id ? <Debrief key={id} code={code} otherId={id} /> : <EventScreen key={sub} code={code} person={sub} />}
+      {!isHost(embed) && <IncomingApp code={code} skip={sub === "buscar" ? id : undefined} />}
+    </div>
+  );
 }
 
 const embed = new URLSearchParams(location.search).get("embed");

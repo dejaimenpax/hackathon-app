@@ -96,7 +96,8 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
       if (!b.visible || used.has(b.id)) continue;
       if (normalize(b.label) !== ka) continue;
       const bothPlace = PLACE.includes(a.category) && PLACE.includes(b.category);
-      if (!bothPlace && a.category !== b.category) continue;
+      const talk = (a.category === "tema" || b.category === "tema") && [a, b].every((f) => f.category === "tema" || f.category === "hobby");
+      if (!bothPlace && !talk && a.category !== b.category) continue;
 
       let score = 1;
       let text = "";
@@ -113,6 +114,9 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
           score = 3;
           strong = true;
         }
+      } else if (talk) {
+        text = a.category === b.category ? `Los dos hablaríais horas de ${b.label.toLowerCase()}` : `Podéis hablar de ${b.label.toLowerCase()}`;
+        score = 2;
       } else if (a.category === "evento") {
         if (a.year && b.year && a.year === b.year) {
           text = `Los dos estuvisteis ${art(b.label, "en")} ${b.year}`;
@@ -131,6 +135,10 @@ export function matchFacts(myFacts: Fact[], other: Attendee): Match[] {
       } else if (a.category === "estudios") {
         text = a.year && a.year === b.year ? `Los dos hicisteis ${b.label} en ${b.year}` : `Los dos hicisteis ${b.label}`;
         score = a.year && a.year === b.year ? 3 : 2.5;
+        strong = true;
+      } else if (a.category === "trabajo") {
+        text = `Los dos habéis trabajado en ${b.label}`;
+        score = 2.5;
         strong = true;
       } else {
         text = `Los dos: ${b.label}`;

@@ -1,18 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
-import { api } from "../api";
+import { useEffect, useState } from "react";
 import { Logo, Switch } from "../components/ui";
-import { matchFacts } from "../lib/match";
 import { getPlugin, setPlugin, type PluginState } from "../lib/plugin";
-import type { Attendee } from "../lib/types";
 import { CODE, TITLE, type Host } from "./hosts";
+import { Results } from "./Results";
 import { Frame } from "./shared";
 
 const SYNC = ["Leyendo la lista de invitados", "Escuchando nuevas inscripciones", "Publicando el bloque en tu evento"];
 
 export function Organizer({ host }: { host: Host }) {
-  const [attendees, setAttendees] = useState<Attendee[]>([]);
-  const [error, setError] = useState(false);
-  useEffect(() => { api.event(CODE).then((r) => setAttendees(r.attendees)).catch(() => setError(true)); }, []);
+  const [tab, setTab] = useState<"results" | "settings">("results");
   const [plugin, set] = useState<PluginState>(() => getPlugin(host.id));
   const [step, setStep] = useState(-1);
   const [copied, setCopied] = useState(false);
@@ -28,29 +24,10 @@ export function Organizer({ host }: { host: Host }) {
     return () => clearTimeout(t);
   }, [step]);
 
-  const room = useMemo(() => {
-    let pairs = 0;
-    const withMatch = new Set<string>();
-    const topics = new Map<string, Set<string>>();
-    attendees.forEach((a, i) => attendees.slice(i + 1).forEach((b) => {
-      const ms = matchFacts(a.facts, b);
-      if (!ms.length) return;
-      pairs++; withMatch.add(a.id).add(b.id);
-      ms.forEach((m) => {
-        const k = m.theirs.label;
-        if (!topics.has(k)) topics.set(k, new Set());
-        topics.get(k)!.add(a.id).add(b.id);
-      });
-    }));
-    const top = [...topics].map(([label, ids]) => ({ label, n: ids.size })).sort((x, y) => y.n - x.n).slice(0, 5);
-    return { pairs, withMatch: withMatch.size, top };
-  }, [attendees]);
-
   const copy = () => navigator.clipboard.writeText(link).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); }).catch(() => {});
 
   return (
     <Frame host={host} view="host">
-      <header className="lu-nav"><span className={`wm wm-${host.id}`}>{host.wordmark}</span></header>
       <main className="lu-host">
         <h1>{TITLE}</h1>
         <div className="lu-tabs">
@@ -70,28 +47,14 @@ export function Organizer({ host }: { host: Host }) {
           </section>
         ) : (
           <>
-            <section className="lu-section">
-              <div className="lu-between"><h2>Tu sala</h2><a href={`#/${host.id}`}>Ver en la página del evento</a></div>
-              {error ? <p>No se han podido cargar los datos. Recarga la página.</p> : (
-                <>
-                  <div className="lu-stats">
-                    <div><b>{attendees.length}</b><span>asistentes en Coincide</span></div>
-                    <div><b>{room.withMatch}</b><span>tienen algo en común con alguien</span></div>
-                    <div><b>{room.pairs}</b><span>parejas con tema de conversación</span></div>
-                  </div>
-                  {room.top.length > 0 && (
-                    <div className="lu-card lu-top">
-                      <div className="lu-card-head">Lo que más une a tu sala</div>
-                      {room.top.map((t) => (
-                        <div key={t.label}><span>{t.label}</span><i><u style={{ width: `${(t.n / room.top[0].n) * 100}%` }} /></i><b>{t.n}</b></div>
-                      ))}
-                    </div>
-                  )}
-                  <p className="lu-note">Solo ves datos agregados. Cada asistente elige qué comparte y con quién coincide lo ve él, no tú.</p>
-                </>
-              )}
-            </section>
-
+            <div className="lu-between or-top">
+              <div className="or-seg" role="group" aria-label="Sección">
+                <button aria-pressed={tab === "results"} className={tab === "results" ? "on" : ""} onClick={() => setTab("results")}>Resultados</button>
+                <button aria-pressed={tab === "settings"} className={tab === "settings" ? "on" : ""} onClick={() => setTab("settings")}>Ajustes</button>
+              </div>
+              <a href={`#/${host.id}`}>Ver en la página del evento</a>
+            </div>
+            {tab === "results" ? <Results /> : <>
             <section className="lu-section">
               <h2>Dónde aparece</h2>
               <div className="lu-card lu-settings">
@@ -115,6 +78,7 @@ export function Organizer({ host }: { host: Host }) {
               <div className="lu-link"><code>{link}</code><button onClick={copy}>{copied ? "Copiado" : "Copiar"}</button></div>
               <button className="lu-off" onClick={() => update({ active: false })}>Desactivar Coincide en este evento</button>
             </section>
+            </>}
           </>
         )}
       </main>

@@ -17,7 +17,8 @@ export function Landing() {
         <div className="tag">Evento de demo</div>
         <h2>Claude x Nova Hackathon</h2>
         <p>11–13 dic · Oficina de Nova, Madrid</p>
-        <a href="#/luma" className="btn">Verlo en Luma</a>
+        <a href="#/demo" className="btn">Elegir un escenario</a>
+        <a href="#/luma" className="btn secondary" style={{ marginTop: 10 }}>Verlo en Luma</a>
         <a href="#/eventbrite" className="btn secondary" style={{ marginTop: 10 }}>Verlo en Eventbrite</a>
         <a href="#/meetup" className="btn secondary" style={{ marginTop: 10 }}>Verlo en Meetup</a>
         <a href="#/luma/organizador" className="btn plain">Activarlo como organizador</a>

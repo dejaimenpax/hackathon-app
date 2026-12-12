@@ -14,7 +14,7 @@ function getClient() {
   return client;
 }
 
-const CATS = ["evento", "origen", "vivido", "viaje", "hobby", "estudios", "otro"] as const;
+const CATS = ["evento", "origen", "vivido", "viaje", "hobby", "estudios", "trabajo", "tema", "otro"] as const;
 
 const ExtractSchema = z.object({
   facts: z.array(
@@ -29,11 +29,11 @@ const ExtractSchema = z.object({
 const EXTRACT_SYSTEM = `Eres el asistente de onboarding de Coincide, una app para eventos profesionales que ayuda a la gente a encontrarse por cosas personales que tienen en común (no por su puesto de trabajo).
 
 Del texto de la persona, saca "facts": hechos concretos y personales que puedan coincidir con los de otra persona. Reglas:
-- Categorías: evento (un evento concreto al que fue: torneo, festival, congreso, maratón...), origen (de dónde es), vivido (ciudad o país donde vivió), viaje (sitio que visitó), hobby (afición o deporte), estudios (Erasmus, intercambio, colegio o programa concreto), otro.
+- Categorías: evento (un evento concreto al que fue: torneo, festival, congreso, maratón...), origen (de dónde es), vivido (ciudad o país donde vivió), viaje (sitio que visitó), hobby (afición o deporte), estudios (Erasmus, intercambio, colegio o programa concreto), trabajo (empresa u organización donde trabaja o ha trabajado, nunca el puesto), tema (algo de lo que le encanta hablar y no practica como afición), otro.
 - label corto y canónico, en español, con mayúscula inicial y sin año: "Mutua Madrid Open", "Londres", "Pádel", "Erasmus en Bolonia".
 - year solo si la persona lo dice o se deduce sin duda; si no, null.
 - Si un fact equivale a uno de la lista de facts que ya existen en el evento, usa exactamente ese label para que coincidan.
-- No incluyas el puesto, la empresa, el sueldo ni si busca trabajo. Nada que la persona no haya dicho.
+- No incluyas el puesto, el sueldo ni si busca trabajo. Nada que la persona no haya dicho.
 - Máximo 10 facts.`;
 
 export async function extractFacts(text: string, known: string[]) {

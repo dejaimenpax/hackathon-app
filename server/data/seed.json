@@ -1589,11 +1589,11 @@
         {
           "id": "R183-0",
           "category": "evento",
-          "label": "Mutua Madrid Open",
-          "year": 2022,
+          "label": "Primavera Sound",
+          "year": 2024,
           "visible": true,
           "source": "sintetico",
-          "detail": "Vio ganar a Alcaraz desde la grada alta"
+          "detail": "Fue sola y acabó con un grupo de Valencia"
         },
         {
           "id": "R183-1",
@@ -2070,57 +2070,56 @@
         {
           "id": "me-0",
           "category": "evento",
-          "label": "Mutua Madrid Open",
-          "year": 2022,
+          "label": "Primavera Sound",
+          "year": 2024,
           "visible": true,
-          "source": "usuario",
-          "detail": "La final, Alcaraz contra Zverev"
+          "source": "usuario"
         },
         {
           "id": "me-1",
           "category": "evento",
-          "label": "Mad Cool",
-          "year": 2023,
-          "visible": true,
-          "source": "usuario"
-        },
-        {
-          "id": "me-2",
-          "category": "hobby",
-          "label": "Pádel",
-          "year": null,
-          "visible": true,
-          "source": "usuario"
-        },
-        {
-          "id": "me-3",
-          "category": "vivido",
-          "label": "Londres",
+          "label": "Final de la Champions en Madrid",
           "year": 2019,
           "visible": true,
           "source": "usuario"
         },
         {
+          "id": "me-2",
+          "category": "evento",
+          "label": "Sanfermines",
+          "year": 2022,
+          "visible": true,
+          "source": "usuario"
+        },
+        {
+          "id": "me-3",
+          "category": "hobby",
+          "label": "Escalada",
+          "year": null,
+          "visible": true,
+          "source": "usuario"
+        },
+        {
           "id": "me-4",
-          "category": "estudios",
-          "label": "Erasmus en Bolonia",
-          "year": 2016,
+          "category": "hobby",
+          "label": "Surf",
+          "year": null,
           "visible": true,
           "source": "usuario"
         },
         {
           "id": "me-5",
-          "category": "viaje",
-          "label": "Japón",
-          "year": 2024,
+          "category": "vivido",
+          "label": "Barcelona",
+          "year": 2025,
           "visible": true,
           "source": "usuario"
         },
         {
           "id": "me-6",
           "category": "viaje",
-          "label": "Camino de Santiago",
-          "year": 2021,
+          "label": "Argentina",
+          "year": 2023,
           "visible": true,
           "source": "usuario"
         }

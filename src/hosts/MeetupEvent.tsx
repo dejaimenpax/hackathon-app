@@ -1,15 +1,16 @@
 import { Avatar } from "../components/ui";
+import { Before, useVisit } from "./Before";
 import { HOSTS, TITLE } from "./hosts";
-import { About, By, Cover, Frame, useEmbed } from "./shared";
+import { About, By, Cover, Frame, HostReminder, useEmbed } from "./shared";
 
 const host = HOSTS.meetup;
 
 // Meetup: la gente ya mira la lista de asistentes, así que Coincide la ordena por lo que tenéis en común.
 export function MeetupEvent() {
   const c = useEmbed(host);
+  const v = useVisit();
   return (
-    <Frame host={host} view="guest" api={c.m}>
-      <header className="mu-nav"><span className="wm wm-meetup">meetup</span></header>
+    <Frame host={host} view="guest">
       <main className="mu-page">
         <div className="mu-title">
           <h1>{TITLE}</h1>
@@ -23,11 +24,11 @@ export function MeetupEvent() {
           </div>
         </aside>
         <div className="mu-main">
-          {c.show && <Block {...c} />}
+          {c.show && (v ? <Before host={host} v={v} /> : <Block {...c} />)}
           <About />
         </div>
       </main>
-      <div className="mu-bar"><div><b>Vas a ir</b><span>vie, 11 dic · 18:00</span></div><i>Gratis</i></div>
+      <div className="mu-bar"><div><b>{v && !v.joined ? "Gratis" : "Vas a ir"}</b><span>vie, 11 dic · 18:00</span></div>{v && !v.joined ? <button className="mu-btn" onClick={v.join}>Asistir</button> : <i>Gratis</i>}</div>
       {c.panel}
     </Frame>
   );
@@ -39,6 +40,7 @@ function Block({ m, open }: Pick<ReturnType<typeof useEmbed>, "m" | "open">) {
   return (
     <section className="mu-block">
       <div className="lu-between"><h2>Asistentes con los que coincides{data?.total ? ` (${data.total})` : ""}</h2><By /></div>
+      <HostReminder m={m} open={open} />
       {data?.total ? (
         <>
           <ul>

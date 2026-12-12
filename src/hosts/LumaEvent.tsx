@@ -1,15 +1,16 @@
 import { Avatar, CatIcon } from "../components/ui";
+import { Before, useVisit } from "./Before";
 import { HOSTS, TITLE } from "./hosts";
-import { About, By, Cover, Frame, useEmbed } from "./shared";
+import { About, By, Cover, Frame, HostReminder, useEmbed } from "./shared";
 
 const host = HOSTS.luma;
 
 export function LumaEvent() {
   const c = useEmbed(host);
+  const v = useVisit();
   const me = c.m.status === "ready" ? c.m.data.attendee : null;
   return (
-    <Frame host={host} view="guest" api={c.m}>
-      <header className="lu-nav"><span className="wm wm-luma">luma</span></header>
+    <Frame host={host} view="guest">
       <main className="lu-page">
         <div className="lu-cover-wrap"><Cover /></div>
         <div className="lu-main">
@@ -25,13 +26,13 @@ export function LumaEvent() {
             <div><strong>C/ de Aranjuez, 2</strong><span>Madrid, Comunidad de Madrid</span></div>
           </div>
           <section className="lu-card">
-            <div className="lu-card-head">Tu inscripción</div>
-            <div className="lu-card-body">
+            <div className="lu-card-head">{v && !v.joined ? "Inscripción" : "Tu inscripción"}</div>
+            {v && !v.joined ? <div className="lu-card-body"><h3>¿Te vienes?</h3><p>Es gratis. El evento termina el 13 de diciembre a las 18:00.</p><button className="lu-btn" onClick={v.join}>Apuntarme</button></div> : <div className="lu-card-body">
               <div className="lu-in">{me && <Avatar src={me.photo} name={me.name} size={36} />}<h3>Estás dentro</h3></div>
               <p>Tu plaza está confirmada. El evento termina el 13 de diciembre a las 18:00.</p>
-            </div>
+            </div>}
           </section>
-          {c.show && <Block {...c} />}
+          {c.show && (v ? <Before host={host} v={v} /> : <Block {...c} />)}
           <About />
         </div>
         <aside className="lu-side">
@@ -54,6 +55,7 @@ function Block({ m, open }: Pick<ReturnType<typeof useEmbed>, "m" | "open">) {
     <section className="lu-card">
       <div className="lu-card-head lu-between"><span>Con quién coincides</span><By /></div>
       <div className="lu-card-body">
+        <HostReminder m={m} open={open} />
         {data?.total ? (
           <>
             <h3>{data.total === 1 ? "1 persona tiene" : `${data.total} personas tienen`} algo en común contigo</h3>

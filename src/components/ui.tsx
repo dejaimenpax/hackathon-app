@@ -48,6 +48,8 @@ const ICONS: Record<Category, ReactNode> = {
   viaje: <><path d="M3 14l18-7-6 13-3-5-9-1Z" /><path d="M12 15l9-8" /></>,
   hobby: <><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></>,
   estudios: <><path d="M2 9l10-5 10 5-10 5-10-5Z" /><path d="M6 11v5c3 2.5 9 2.5 12 0v-5" /></>,
+  trabajo: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V4h6v3M3 13h18" /></>,
+  tema: <path d="M4 5h16v11H11l-5 4v-4H4z" />,
   otro: <><circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="8" /></>,
 };
 

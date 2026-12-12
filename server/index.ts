@@ -5,10 +5,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { rankAttendees } from "../src/lib/match.ts";
-import type { Attendee, EventInfo, Fact } from "../src/lib/types.ts";
+import type { Attendee, EventInfo, Fact, Meeting, Search } from "../src/lib/types.ts";
 import { claudeEnabled, extractFacts, icebreaker } from "./claude.ts";
 import { ask, type AskTurn } from "./ask.ts";
 import { onboard, type OnboardTurn } from "./onboard.ts";
+import { findRoutes } from "./find.ts";
+import { insightRoutes } from "./insights.ts";
+import { metIds, peopleRoutes } from "./people.ts";
+import { previewRoutes } from "./preview.ts";
+import { sceneRoutes, type Saved } from "./scenes.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SEED = path.join(here, "data", "seed.json");
@@ -17,6 +22,9 @@ const DB = path.join(here, "data", "db.json");
 interface Db {
   events: Record<string, EventInfo>;
   attendees: Attendee[];
+  meetings?: Meeting[];
+  searches?: Search[];
+  saved?: Record<string, Saved>;
 }
 
 function load(): Db {
@@ -33,10 +41,18 @@ let db = load();
 const save = () => fs.writeFileSync(DB, JSON.stringify(db, null, 2));
 
 // Nunca enviamos facts ocultos a otros asistentes.
-const publicView = ({ work: _w, consent: _c, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
+const publicView = ({ work: _w, consent: _c, pin: _p, ...a }: Attendee): Attendee => ({ ...a, facts: a.facts.filter((f) => f.visible) });
+
+const seedMe = (code: string) => (JSON.parse(fs.readFileSync(SEED, "utf8")) as Db).attendees.find((a) => a.demoMe && a.eventCode === code);
 
 const app = express();
 app.use(express.json({ limit: "4mb" }));
+
+app.use("/api/events", peopleRoutes(() => db, save));
+app.use("/api/events", findRoutes(() => db, save));
+app.use("/api/events", insightRoutes(() => db));
+app.use("/api/events", previewRoutes(() => db));
+app.use("/api/events", sceneRoutes(() => db, save, seedMe, publicView));
 
 app.get("/api/health", (_req, res) => res.json({ ok: true, claude: claudeEnabled() }));
 
@@ -53,12 +69,14 @@ app.get("/api/events/:code/matches/:id", (req, res) => {
   const all = db.attendees.filter((a) => a.eventCode === req.params.code);
   const me = all.find((a) => a.id === req.params.id);
   if (!ev || !me) return res.status(404).json({ error: "No te encuentro en este evento" });
+  const met = metIds(db, ev.code, me.id);
   const people = rankAttendees(me.facts, all.filter((a) => a.id !== me.id).map(publicView))
     .filter((r) => r.matches.length)
     .map(({ attendee: a, matches }) => ({
-      id: a.id, name: a.name, photo: a.photo,
+      id: a.id, name: a.name, photo: a.photo, talked: met.has(a.id),
       common: matches.map((m) => ({ text: m.text, category: m.theirs.category, detail: m.theirs.detail })),
-    }));
+    }))
+    .sort((a, b) => Number(a.talked) - Number(b.talked)); // primero, con quien aún no has hablado
   res.json({ event: { code: ev.code, name: ev.name }, attendee: { id: me.id, name: me.name, photo: me.photo }, total: people.length, people });
 });
 
@@ -77,11 +95,11 @@ app.post("/api/events", (req, res) => {
 app.put("/api/events/:code/attendees{/:id}", (req, res) => {
   const ev = db.events[req.params.code];
   if (!ev) return res.status(404).json({ error: "Evento no encontrado" });
-  const { name, photo, facts, consent } = req.body as { name: string; photo: string; facts: Fact[]; consent?: Attendee["consent"] };
+  const { name, photo, facts, consent, noFind } = req.body as { name: string; photo: string; facts: Fact[]; noFind?: boolean; consent?: Attendee["consent"] };
   if (!name?.trim()) return res.status(400).json({ error: "Falta el nombre" });
   const id = req.params.id ?? randomUUID();
   const i = db.attendees.findIndex((a) => a.id === id && a.eventCode === ev.code);
-  const me: Attendee = { ...db.attendees[i], id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }) };
+  const me: Attendee = { ...db.attendees[i], id, eventCode: ev.code, name: name.trim(), photo: photo ?? "", facts: facts ?? [], ...(consent && { consent }), ...(typeof noFind === "boolean" && { noFind }) };
   if (i >= 0) db.attendees[i] = me; else db.attendees.push(me);
   save();
   res.json(me);
@@ -127,7 +145,7 @@ app.post("/api/events/:code/onboard", async (req, res) => {
   if (!name || history?.at(-1)?.role !== "user" || !history.at(-1)?.content.trim()) return res.status(400).json({ error: "Falta tu respuesta" });
   const known = new Set(db.attendees.filter((a) => a.eventCode === req.params.code && !a.demoMe).flatMap((a) => a.facts.filter((f) => f.visible).map((f) => f.label)));
   try {
-    res.json(await onboard(name, history.slice(-24), facts ?? [], [...known]));
+    res.json(await onboard(name, history.slice(-24), facts ?? [], [...known], req.body.edit === "fill" ? "fill" : req.body.edit === true, Array.isArray(req.body.skipped) ? req.body.skipped : [], Array.isArray(req.body.off) ? req.body.off : []));
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: "No he podido responder. Inténtalo otra vez." });
@@ -136,8 +154,7 @@ app.post("/api/events/:code/onboard", async (req, res) => {
 
 // Devuelve el perfil de demo a como venía, sin tocar al resto de la sala.
 app.post("/api/events/:code/restore-demo-me", (req, res) => {
-  const seed = JSON.parse(fs.readFileSync(SEED, "utf8")) as Db;
-  const orig = seed.attendees.find((a) => a.demoMe && a.eventCode === req.params.code);
+  const orig = seedMe(req.params.code);
   const i = db.attendees.findIndex((a) => a.id === orig?.id);
   if (!orig || i < 0) return res.status(404).json({ error: "Este evento no tiene perfil de demo" });
   db.attendees[i] = orig;

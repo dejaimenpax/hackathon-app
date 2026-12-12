@@ -1,11 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, local } from "../api";
 import { rankAttendees, type Match } from "../lib/match";
-import { CATEGORIES, type Attendee, type Category, type EventInfo } from "../lib/types";
-import { Avatar, CatIcon, Chevron, Logo, Nav, Sheet, Venn, useToast } from "../components/ui";
+import { CATEGORIES, type Attendee, type Category, type EventInfo, type Finding, type PeopleResponse, type Talked } from "../lib/types";
+import { Avatar, CatIcon, Logo, Nav, Sheet, Venn, useToast } from "../components/ui";
 import { Onboarding } from "./Onboarding";
 import { AskSheet, type ChatMsg } from "../components/AskSheet";
 import { matchFacts as mf } from "../lib/match";
+import { dayName, dayOf } from "../lib/day";
+import { FindNotices, useFind } from "../components/Find";
+import { Meet } from "../components/Meet";
+import { Points } from "../components/Points";
+import { Reminders, TalkNote } from "../components/Talked";
 import { CLOSE_MSG, getPlugin } from "../lib/plugin";
 
 // Dentro de otra plataforma, salir significa cerrar el panel, no ir a la portada de Coincide.
@@ -18,11 +23,10 @@ export function EventScreen({ code, person }: { code: string; person?: string })
   const [attendees, setAttendees] = useState<Attendee[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [me, setMe] = useState<Attendee | null>(() => local.getMe(code));
-  const [editing, setEditing] = useState(false);
+  const [people, setPeople] = useState<PeopleResponse | null>(null);
   const [tab, setTab] = useState<"match" | "all">("match");
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<{ a: Attendee; matches: Match[] } | null>(null);
-  const [menu, setMenu] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
   const [chat, setChat] = useState<ChatMsg[]>([]);
 
@@ -33,7 +37,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       // Modo demo: si el evento trae un perfil de presentador, entramos directamente con él.
       setMe((cur) => {
         const found = cur && r.attendees.find((a) => a.id === cur.id);
-        if (found) return found;
+        if (found) return local.sync(code, found);
         if (cur) local.clearMe(code); // perfil viejo que ya no está en el servidor
         const demo = r.attendees.find((a) => a.demoMe);
         if (demo && (!local.loggedOut(code) || cur)) { local.setMe(code, demo); return demo; }
@@ -46,6 +50,11 @@ export function EventScreen({ code, person }: { code: string; person?: string })
     const t = setInterval(load, 15000); // la sala se llena en directo
     return () => clearInterval(t);
   }, [load]);
+
+  const meId = me?.id;
+  useEffect(() => { if (meId) api.people(code, meId).then(setPeople).catch(() => {}); }, [code, meId, attendees]);
+  const [finding] = useFind(code, meId);
+  const talked = (id: string) => people?.people.find((p) => p.id === id);
 
   // Enlace directo a una persona (#/e/:code/:id), p. ej. desde el bloque de otra plataforma.
   const pending = useRef(person);
@@ -64,14 +73,14 @@ export function EventScreen({ code, person }: { code: string; person?: string })
   if (error) return <p className="subtitle center" style={{ marginTop: 80 }}>{error}. <a href="#/">Volver</a></p>;
   if (!event) return <div style={{ display: "grid", placeItems: "center", height: "60vh", color: "var(--label2)" }}><span className="spinner" /></div>;
 
-  if (!me || editing)
+  if (!me)
     return (
       <Onboarding
         event={event}
         attendees={others}
-        existing={editing ? me : null}
-        onCancel={editing ? () => setEditing(false) : leave}
-        onDone={(saved) => { local.setMe(code, saved); setMe(saved); setEditing(false); load(); }}
+        existing={null}
+        onCancel={leave}
+        onDone={(saved) => { local.setMe(code, saved); setMe(saved); load(); }}
       />
     );
 
@@ -82,12 +91,14 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       <Nav
         left={embedded ? null : <a className="brand" href="#/" style={{ textDecoration: "none", color: "inherit" }}><Logo size={30} /></a>}
         title={event.name}
-        right={<button onClick={() => setMenu(true)} aria-label="Mi perfil" style={{ display: "inline-block" }}><Avatar src={me.photo} name={me.name} size={34} /></button>}
+        right={<a className="me-link" href={`#/e/${code}/perfil`} aria-label="Tu perfil">{people && <span><Points id={`${code}/${me.id}`} value={people.points} hold={!!open} /> puntos</span>}<Avatar src={me.photo} name={me.name} size={34} /></a>}
       />
       <div className="eyebrow">{[event.date, event.venue].filter(Boolean).join(" · ")}</div>
       <div className="large-title">{event.name}</div>
       <div style={{ height: 14 }} />
 
+      {people && <Reminders code={code} meId={me.id} items={people.reminders} onChange={setPeople} />}
+      <FindNotices code={code} list={finding} />
       <div className="hero-card pop">
         <Venn />
         <div className="tag">Hola, {me.name.split(" ")[0]}</div>
@@ -115,7 +126,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
             <div style={{ flex: 1, minWidth: 0 }}>
               <div className="person-name">
                 {a.name}
-                {matches.length > 0 && <span className="person-count">{matches.length} EN COMÚN</span>}
+                {talked(a.id) ? <span className="person-count">HABLADO</span> : matches.length > 0 && <span className="person-count">{matches.length} EN COMÚN</span>}
               </div>
               {matches.slice(0, 3).map((m) => (
                 <div key={m.theirs.id} className={`match-line ${m.strong ? "strong" : ""}`}>
@@ -133,7 +144,7 @@ export function EventScreen({ code, person }: { code: string; person?: string })
       </div>
 
       <div style={{ height: 90 }} />
-      {chatOn() && !askOpen && !open && !menu && (
+      {chatOn() && !askOpen && !open && (
         <button className="fab" onClick={() => setAskOpen(true)}>
           <Logo size={24} stroke="#fff" accent="#fff" /> Pregúntale a Coincide
         </button>
@@ -142,26 +153,12 @@ export function EventScreen({ code, person }: { code: string; person?: string })
         <AskSheet code={code} me={me} attendees={others} msgs={chat} setMsgs={setChat}
           onOpenPerson={(a) => setOpen({ a, matches: mf(me.facts, a) })} onClose={() => setAskOpen(false)} />
       )}
-      {open && <PersonSheet a={open.a} matches={open.matches} onClose={() => setOpen(null)} />}
-      {menu && (
-        <Sheet onClose={() => setMenu(false)}>
-          <div className="center" style={{ padding: "20px 20px 4px" }}>
-            <div style={{ display: "inline-block" }}><Avatar src={me.photo} name={me.name} size={88} /></div>
-            <div className="sheet-name" style={{ fontSize: 26 }}>{me.name}</div>
-            <div className="row-sub">{me.facts.filter((f) => f.visible).length} facts visibles · {me.facts.filter((f) => !f.visible).length} ocultos</div>
-          </div>
-          <FactsList facts={me.facts.filter((f) => f.visible)} />
-          <div style={{ padding: "20px 20px 0", display: "grid", gap: 10 }}>
-            <button className="btn" onClick={() => { setMenu(false); setEditing(true); }}>Editar mis facts</button>
-            <button className="btn plain" onClick={() => { local.clearMe(code); setMe(null); setMenu(false); }}>Salir de este dispositivo</button>
-          </div>
-        </Sheet>
-      )}
+      {open && <PersonSheet code={code} me={me} points={people?.points ?? 0} a={open.a} matches={open.matches} talked={talked(open.a.id)} finding={finding.find((f) => f.person.id === open.a.id)} onPeople={setPeople} onClose={() => setOpen(null)} />}
     </>
   );
 }
 
-function FactsList({ facts, exclude }: { facts: Attendee["facts"]; exclude?: Set<string> }) {
+export function FactsList({ facts, exclude }: { facts: Attendee["facts"]; exclude?: Set<string> }) {
   const rest = facts.filter((f) => !exclude?.has(f.id));
   const cats = (Object.keys(CATEGORIES) as Category[]).filter((c) => rest.some((f) => f.category === c));
   return (
@@ -180,12 +177,20 @@ function FactsList({ facts, exclude }: { facts: Attendee["facts"]; exclude?: Set
   );
 }
 
-function PersonSheet({ a, matches, onClose }: { a: Attendee; matches: Match[]; onClose: () => void }) {
+function PersonSheet({ code, me, points, a, matches, talked, finding, onPeople, onClose }: {
+  code: string; me: Attendee; points: number; a: Attendee; matches: Match[]; talked?: Talked; finding?: Finding; onPeople: (r: PeopleResponse) => void; onClose: () => void;
+}) {
+  const [asking, setAsking] = useState(false);
   const [opener, setOpener] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useToast();
   const first = a.name.split(" ")[0];
 
+  async function search() {
+    setLoading(true);
+    try { await api.findStart(code, me.id, a.id); location.hash = `/e/${code}/buscar/${a.id}`; }
+    catch (e) { setToast((e as Error).message); setLoading(false); }
+  }
   async function getOpener() {
     setLoading(true);
     try {
@@ -198,6 +203,8 @@ function PersonSheet({ a, matches, onClose }: { a: Attendee; matches: Match[]; o
     }
   }
 
+  if (asking) return <Sheet onClose={onClose}><Meet code={code} me={me} other={a} points={points} onPeople={onPeople} onClose={() => setAsking(false)} /></Sheet>;
+
   return (
     <Sheet onClose={onClose}>
       <div className="center" style={{ padding: "22px 20px 4px" }}>
@@ -205,8 +212,19 @@ function PersonSheet({ a, matches, onClose }: { a: Attendee; matches: Match[]; o
           <Avatar src={a.photo} name={a.name} size={128} />
         </div>
         <div className="sheet-name">{a.name}</div>
-        <div className="row-sub">Busca su cara en la sala</div>
+        <div className="row-sub">{talked ? `Hablasteis ${dayName(dayOf(talked.at)).replace(/^(\d)/, "el $1")}` : "Busca su cara en la sala"}</div>
       </div>
+
+      {talked ? (
+        <div className="sheet-note"><TalkNote code={code} meId={me.id} p={talked} onChange={onPeople} /></div>
+      ) : (
+        <div className="find-cta">
+          {finding && finding.status !== "expired" ? <a className="btn" href={`#/e/${code}/buscar/${a.id}`}>{finding.status === "accepted" ? `Encontrar a ${first}` : finding.sent ? `Esperando a ${first}` : `${first} te está buscando`}</a>
+            : matches.length > 0 && !a.noFind && <><button className="btn" disabled={loading} onClick={search}>Buscar a {first}</button><p>Le llega un aviso. Si acepta, os decís dónde estáis.</p></>}
+          {a.noFind && <p>{first} prefiere que no le busquen. Si os cruzáis, salúdale.</p>}
+          <button className="btn secondary" onClick={() => setAsking(true)}>Ya hemos hablado</button>
+        </div>
+      )}
 
       {matches.length > 0 && (
         <>
