@@ -85,7 +85,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
   const [phase, setPhase] = useState<Phase>(existing ? "review" : "consent");
   const [name, setName] = useState(existing?.name ?? "");
   const [photo, setPhoto] = useState(existing?.photo ?? "");
-  const [consent, setConsent] = useState<Consent>({ linkedin: true, luma: true, chat: true, personal: true, messages: true, ...existing?.consent });
+  const [consent, setConsent] = useState<Consent>({ linkedin: true, luma: true, chat: true, personal: true, messages: true, mapName: false, ...existing?.consent });
   const [url, setUrl] = useState("");
   const [pro, setPro] = useState<Pro | null>(existing?.pro ?? null);
   const [importing, setImporting] = useState(false);
@@ -236,6 +236,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
       { k: "chat", icon: "chat", title: "Tus respuestas a Coincide", sub: "Qué buscas, en qué puedes ayudar y a qué empresas quieres llegar. Por texto o por voz." },
       { k: "personal", icon: "heart", title: "Cosas personales en común", sub: "Sitios, eventos y aficiones, para tener de qué hablar al saludar." },
       { k: "messages", icon: "msg", title: "Recibir mensajes", sub: "Para quedar en la sala. Solo te pueden escribir quien Coincide te recomienda o quien ya has saludado." },
+      { k: "mapName", icon: "people", title: "Aparecer con mi nombre en el mapa de la sala", sub: "El organizador ve un mapa de la sala sin nombres. Si lo activas, verá el tuyo al pasar por tu punto. Nunca ve tus notas ni tus mensajes." },
     ];
     return (
       <>
@@ -490,6 +491,14 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
             <Switch on={consent.messages} onChange={(v) => setConsent((c) => ({ ...c, messages: v }))} label="Recibir mensajes" />
           </div>
           <p className="off-note">{consent.messages ? "Te pueden escribir quien Coincide te recomienda y quien ya has saludado, para quedar en la sala." : "Apagado: nadie te puede escribir y tú tampoco puedes escribir."}</p>
+        </section>
+
+        <section className="review-block">
+          <div className="review-head">
+            <span><Glyph name="people" size={15} /> Tu nombre en el mapa de la sala</span>
+            <Switch on={consent.mapName} onChange={(v) => setConsent((c) => ({ ...c, mapName: v }))} label="Aparecer con mi nombre en el mapa de la sala" />
+          </div>
+          <p className="off-note">{consent.mapName ? "El organizador verá tu nombre al pasar por tu punto en el mapa. Nunca ve tus notas ni tus mensajes." : "Apagado: en el mapa del organizador eres un punto sin nombre."}</p>
         </section>
       </div>
       <div className="pad-cta" />

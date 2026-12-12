@@ -9,7 +9,7 @@
   1-2 eventos (con año) y a veces una afición, de forma determinista por id.
 - Perfil profesional ("pro", lo que daría LinkedIn) y lo que busca y ofrece ("intent", lo que
   saldría de la conversación): campos del kit tal cual (respuestas + historial laboral).
-- Consentimientos, pistas para encontrar a la persona y códigos de encuentro: sintéticos.
+- Consentimientos (incluido aparecer con nombre en el mapa de la sala, solo MAP_NAME), pistas para encontrar a la persona y códigos de encuentro: sintéticos.
 - Relaciones (quién conoce a quién) y empresas: del kit, solo las que tocan a la sala.
 - Incluye el perfil de demo (DEMO_ME, Natalia V. = R017), que no entra solo: se carga desde #/demo.
 
@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nova_facts import CURATED, DEMO_ME, EXTRA_ROSTER, HINTS, NOVA_FACTS, PHOTOS  # noqa: E402
 
-SEED_VERSION = 6
+SEED_VERSION = 7
 KIT = Path(sys.argv[1] if len(sys.argv) > 1 else "../kit_hackathon_networking")
 OUT = Path(__file__).resolve().parent.parent / "server" / "data" / "seed.json"
 CODE = "nova-claude"
@@ -54,6 +54,9 @@ AFICIONES = [("Running", 4), ("Escalada", 3), ("Surf", 2), ("Yoga", 3),
              ("Montañismo", 3), ("Ajedrez", 2), ("Fotografía analógica", 2), ("Cerámica", 1)]
 # Gente clave en el recorrido de la demo: comparten todo (para que el ejemplo se vea entero).
 ALWAYS_SHARE = {"R037", "R171", "R096", "R111", "R183", "R132", "R023", "R018", "R092"}
+# "Aparecer con mi nombre en el mapa de la sala" (organizador): apagado por defecto. Lo activan solo
+# unos pocos de los que lo comparten todo (y la persona de demo), para enseñar los dos casos.
+MAP_NAME = {"R037", "R171", "R096", "R183", "R023"}
 
 
 def weighted(rng, items, k):
@@ -104,9 +107,10 @@ def intent_of(p):
 
 def consent_of(pid, rng):
     if pid in ALWAYS_SHARE:
-        return {"linkedin": True, "luma": True, "chat": True, "personal": True, "messages": True}
+        return {"linkedin": True, "luma": True, "chat": True, "personal": True, "messages": True,
+                "mapName": pid in MAP_NAME}
     return {"linkedin": rng.random() > 0.15, "luma": rng.random() > 0.1,
-            "chat": rng.random() > 0.06, "personal": rng.random() > 0.08, "messages": True}
+            "chat": rng.random() > 0.06, "personal": rng.random() > 0.08, "messages": True, "mapName": False}
 
 
 attendees = []
@@ -152,7 +156,7 @@ attendees.append({
     "facts": [{"id": f"me-{k}", "category": c, "label": l, "year": y, "visible": True, "source": s,
                **({"detail": d} if d else {})}
               for k, (c, l, y, d, s) in enumerate(DEMO_ME["facts"])],
-    "consent": {"linkedin": True, "luma": True, "chat": True, "personal": True, "messages": True},
+    "consent": {"linkedin": True, "luma": True, "chat": True, "personal": True, "messages": True, "mapName": True},
     "luma": {"ciudad": nat["ciudad"], "source": "dataset"},
     "pro": pro_of(nat), "intent": intent_of(nat), "findHint": DEMO_ME["hint"],
     "meetCode": pin(DEMO_ME["id"]), "demoMe": True,
@@ -186,6 +190,8 @@ OUT.write_text(json.dumps({
     "relations": rels,
     "names": names,
     "companies": companies,
+    # Encuentros: vacíos aquí. Los simulados para el mapa de la sala los añade el servidor al cargar
+    # (server/sala.ts, con el motor de encaje), marcados con simulated: true.
     "meetings": [],
     "cache": {},
 }, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -36,6 +36,7 @@ const CONSENT: { k: keyof Consent; icon: GlyphName; title: string; sub: (me: Att
   { k: "personal", icon: "heart", title: "Cosas personales", sub: (me) => `Sitios, eventos y aficiones (${me.facts.filter((f) => f.visible).length}), para tener de qué hablar.` },
   { k: "luma", icon: "ticket", title: "Tu ciudad (Luma)", sub: (me) => me.luma?.ciudad ?? "De tu inscripción en Luma." },
   { k: "messages", icon: "msg", title: "Recibir mensajes", sub: () => "Solo de quien Coincide te recomienda o de quien ya has saludado." },
+  { k: "mapName", icon: "people", title: "Tu nombre en el mapa de la sala", sub: (me) => `${me.consent?.mapName ? "El organizador ve tu nombre al pasar por tu punto" : "El organizador te ve como un punto sin nombre"}. Nunca ve tus notas ni tus mensajes.` },
 ];
 
 export function ProfileScreen({ code }: { code: string }) {
@@ -67,7 +68,7 @@ export function ProfileScreen({ code }: { code: string }) {
         onDone={(saved) => { local.setMe(code, saved); setMe(saved); setEditing(false); }} />
     );
 
-  const consent: Consent = { linkedin: true, luma: true, chat: true, personal: true, messages: true, ...me.consent };
+  const consent: Consent = { linkedin: true, luma: true, chat: true, personal: true, messages: true, mapName: false, ...me.consent };
   async function toggle(k: keyof Consent, v: boolean) {
     if (!me) return;
     setSaving(k);

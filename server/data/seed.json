@@ -1,5 +1,5 @@
 {
- "seedVersion": 6,
+ "seedVersion": 7,
  "events": {
   "nova-claude": {
    "code": "nova-claude",
@@ -47,7 +47,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -169,7 +171,9 @@
     "linkedin": true,
     "luma": true,
     "chat": false,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -278,7 +282,9 @@
     "linkedin": true,
     "luma": false,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -424,7 +430,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -546,7 +554,9 @@
     "linkedin": true,
     "luma": false,
     "chat": true,
-    "personal": false
+    "personal": false,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -689,7 +699,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -817,7 +829,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": true
    },
    "luma": {
     "ciudad": "Madrid",
@@ -953,7 +967,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -1063,7 +1079,9 @@
     "linkedin": true,
     "luma": false,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -1169,7 +1187,9 @@
     "linkedin": false,
     "luma": false,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -1276,7 +1296,9 @@
     "linkedin": false,
     "luma": false,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -1426,7 +1448,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": true
    },
    "luma": {
     "ciudad": "Madrid",
@@ -1549,7 +1573,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -1668,7 +1694,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -1774,7 +1802,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -1905,7 +1935,9 @@
     "linkedin": true,
     "luma": false,
     "chat": false,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -2020,7 +2052,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -2134,7 +2168,9 @@
     "linkedin": true,
     "luma": true,
     "chat": false,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -2271,7 +2307,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -2387,7 +2425,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -2494,7 +2534,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": false
+    "personal": false,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -2631,7 +2673,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -2745,7 +2789,9 @@
     "linkedin": false,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -2882,7 +2928,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": true
    },
    "luma": {
     "ciudad": "Madrid",
@@ -2990,7 +3038,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -3120,7 +3170,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -3255,7 +3307,9 @@
     "linkedin": false,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -3394,7 +3448,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -3516,7 +3572,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -3649,7 +3707,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Barcelona",
@@ -3763,7 +3823,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Zaragoza",
@@ -3900,7 +3962,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Valencia",
@@ -4065,7 +4129,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": true
    },
    "luma": {
     "ciudad": "Barcelona",
@@ -4211,7 +4277,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Palma",
@@ -4334,7 +4402,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Málaga",
@@ -4469,7 +4539,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Valencia",
@@ -4601,7 +4673,9 @@
     "linkedin": true,
     "luma": true,
     "chat": false,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Barcelona",
@@ -4726,7 +4800,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": false
+    "personal": false,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Barcelona",
@@ -4856,7 +4932,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": false
+    "personal": false,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Valencia",
@@ -5011,7 +5089,9 @@
     "linkedin": true,
     "luma": false,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Málaga",
@@ -5138,7 +5218,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": true
    },
    "luma": {
     "ciudad": "Barcelona",
@@ -5229,7 +5311,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "A Coruña",
@@ -5353,7 +5437,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Barcelona",
@@ -5456,7 +5542,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Barcelona",
@@ -5567,7 +5655,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Barcelona",
@@ -5661,7 +5751,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": false
+    "personal": false,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Barcelona",
@@ -5775,7 +5867,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Madrid",
@@ -5898,7 +5992,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": false
    },
    "luma": {
     "ciudad": "Barcelona",
@@ -6057,7 +6153,9 @@
     "linkedin": true,
     "luma": true,
     "chat": true,
-    "personal": true
+    "personal": true,
+    "messages": true,
+    "mapName": true
    },
    "luma": {
     "ciudad": "Barcelona",

@@ -10,12 +10,12 @@ import { personaReply, type Line, type Persona, type Reply } from "./chat.ts";
 import { ask, type AskTurn } from "./ask.ts";
 import { extractNote, FOLLOW_VERSION, FUTURE_EVENTS, goesTo, writeFollowup, type Commitment, type FollowInput, type Followup, type NoteExtract } from "./after.ts";
 import { buildCtx, isMatch, norm, pair, rank, type Relation } from "./encaje.ts";
+import { buildMap, simulateMeetings, type Meeting } from "./sala.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SEED = path.join(here, "data", "seed.json");
 const DB = path.join(here, "data", "db.json");
 
-interface Meeting { a: string; b: string; at: string; eventCode: string }
 /** Nota privada tras un encuentro: solo la ve quien la escribió (author). */
 interface Note { eventCode: string; author: string; other: string; text: string; resumen: string; temas: string[]; compromisos: Commitment[]; via: "claude" | "reglas"; at: string }
 /** Seguimiento enviado: por el chat de Coincide (real) o por LinkedIn o email (simulado en la demo). */
@@ -54,11 +54,13 @@ interface Db {
 }
 
 function load(): Db {
-  // Si los datos de demo cambian (seedVersion), la base local se regenera desde seed.json.
+  // Si los datos de demo cambian (seedVersion), la base local se regenera desde seed.json,
+  // pero conserva los textos de Claude ya generados (no se vuelven a pagar).
   const seed = JSON.parse(fs.readFileSync(SEED, "utf8"));
   if (fs.existsSync(DB)) {
     const cur = JSON.parse(fs.readFileSync(DB, "utf8"));
     if (cur.seedVersion === seed.seedVersion) return cur;
+    for (const k of ["cache", "chatCache", "noteCache", "followCache"] as const) if (cur[k]) seed[k] = { ...seed[k], ...cur[k] };
   }
   fs.writeFileSync(DB, JSON.stringify(seed));
   return seed;
@@ -70,9 +72,20 @@ db.chatCache ??= {};
 const initAfter = () => { db.notes ??= []; db.followSent ??= []; db.ratings ??= []; db.reminders ??= []; db.noteCache ??= {}; db.followCache ??= {}; };
 initAfter();
 const save = () => fs.writeFileSync(DB, JSON.stringify(db));
+const ctx = () => buildCtx(db.relations, db.names, db.companies, db.attendees);
+/** Encuentros simulados entre invitados del seed (para el mapa de la sala). Forman parte del estado inicial de la demo. */
+function seedSimulated() {
+  if (db.meetings.some((m) => m.simulated)) return;
+  for (const code of Object.keys(db.events)) {
+    const people = db.attendees.filter((a) => a.eventCode === code);
+    if (people.some((a) => a.seed)) db.meetings.unshift(...simulateMeetings(people, ctx(), code));
+  }
+  save();
+}
+seedSimulated();
 const companyList = () => Object.entries(db.companies).map(([id, c]) => ({ id, nombre: c.nombre }));
 
-const ALL: Consent = { linkedin: true, luma: true, chat: true, personal: true, messages: true };
+const ALL: Consent = { linkedin: true, luma: true, chat: true, personal: true, messages: true, mapName: false };
 /** Recibir mensajes está activo salvo que la persona lo apague (los perfiles antiguos no lo traen). */
 const consentOf = (a: Attendee): Consent => ({ ...ALL, ...a.consent });
 
@@ -96,8 +109,9 @@ const pointsOf = (id: string) => db.meetings.filter((m) => m.a === id || m.b ===
 const metWith = (id: string) => new Set(db.meetings.flatMap((m) => (m.a === id ? [m.b] : m.b === id ? [m.a] : [])));
 /** La sala: quien ha hecho el onboarding. El perfil de demo solo aparece si es el tuyo. */
 const room = (code: string, meId?: string) => db.attendees.filter((a) => a.eventCode === code && (!a.demoMe || a.id === meId));
+/** La sala que ve el organizador: la persona de demo cuenta en cuanto tiene algún encuentro (es quien presenta). */
+const hostRoom = (code: string) => db.attendees.filter((a) => a.eventCode === code && (!a.demoMe || db.meetings.some((m) => m.eventCode === code && (m.a === a.id || m.b === a.id))));
 const pin = () => String(Math.floor(1000 + Math.random() * 9000));
-const ctx = () => buildCtx(db.relations, db.names, db.companies, db.attendees);
 
 const app = express();
 app.use(express.json({ limit: "4mb" }));
@@ -245,7 +259,7 @@ app.post("/api/events/:code/meet", (req, res) => {
 /** Métricas del organizador: todo calculado sobre la sala y siempre con su denominador. */
 app.get("/api/events/:code/stats", (req, res) => {
   const code = req.params.code;
-  const people = room(code);
+  const people = hostRoom(code);
   const n = people.length;
   const guests = db.guests[code]?.length ?? 0;
   const c = ctx();
@@ -259,6 +273,7 @@ app.get("/api/events/:code/stats", (req, res) => {
   }
   const proposed = [...pairs.values()];
   const meetings = db.meetings.filter((m) => m.eventCode === code);
+  const live = meetings.filter((m) => !m.simulated);
   const chat = people.filter((a) => consentOf(a).chat && a.intent);
   const count = (lists: string[][]) => {
     const m = new Map<string, number>();
@@ -274,8 +289,11 @@ app.get("/api/events/:code/stats", (req, res) => {
     proposedBoth: proposed.filter((p) => p.pro && p.personal).length,
     proposedPro: proposed.filter((p) => p.pro).length,
     proposedPersonal: proposed.filter((p) => p.personal).length,
+    // Encuentros: los confirmados en directo y los simulados del seed (marcados). "Después del evento" solo usa los de directo.
     meetings: meetings.length,
+    meetingsSimulated: meetings.length - live.length,
     peopleMet: new Set(meetings.flatMap((m) => [m.a, m.b])).size,
+    live: { meetings: live.length, peopleMet: new Set(live.flatMap((m) => [m.a, m.b])).size },
     chatShared: chat.length,
     seeking: count(chat.map((a) => (a.intent as Intent).objetivos)).slice(0, 6),
     offering: count(chat.map((a) => (a.intent as Intent).puedeAyudar)).slice(0, 6),
@@ -284,7 +302,7 @@ app.get("/api/events/:code/stats", (req, res) => {
     conversations: new Set(msgsIn(code).map((m) => pairKey(m.from, m.to))).size,
     peopleWriting: new Set(msgsIn(code).map((m) => m.from)).size,
     // Después del evento: solo recuentos. Nunca el texto de las notas ni de los mensajes.
-    after: afterStats(code, meetings.length),
+    after: afterStats(code, live.length),
   });
 });
 
@@ -305,6 +323,16 @@ function afterStats(code: string, meetings: number) {
     ratings: { n: ratings.length, possible: meetings * 2, si: by("si"), algo: by("algo"), no: by("no") },
   };
 }
+
+/** La sala, antes y ahora: mapa de relaciones para el organizador. Sin ids reales, sin nombres salvo permiso, sin notas ni mensajes. */
+app.get("/api/events/:code/map", (req, res) => {
+  const code = req.params.code;
+  if (!db.events[code]) return res.status(404).json({ error: "Evento no encontrado" });
+  res.json(buildMap({
+    people: hostRoom(code), guests: db.guests[code] ?? [], relations: db.relations, consentOf,
+    meetings: db.meetings.filter((m) => m.eventCode === code),
+  }));
+});
 
 app.post("/api/events/:code/ask", async (req, res) => {
   const { meId, history } = req.body as { meId: string; history: AskTurn[] };
@@ -333,6 +361,7 @@ app.post("/api/reset-demo", (_req, res) => {
   db.noteCache = { ...noteCache }; db.followCache = { ...followCache };
   typing.clear();
   epoch++;
+  seedSimulated(); // los encuentros simulados del mapa de la sala son parte del estado inicial
   save();
   res.json({ ok: true });
 });

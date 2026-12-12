@@ -25,6 +25,8 @@ export interface Consent {
   personal: boolean;
   /** Recibir mensajes de quien Coincide te recomienda o de quien ya has saludado. */
   messages: boolean;
+  /** Aparecer con mi nombre en el mapa de la sala del organizador. Apagado por defecto. */
+  mapName: boolean;
 }
 
 /** Mensaje 1 a 1 entre invitados de un evento. */
