@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coincide · Brand kit</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+<link rel="icon" href="logo/favicon.svg" />
+<style>
+  :root {
+    --bg: #ffffff; --ink: #1B2A6B; --ink2: #6b6b6b; --ink3: #a3a3a3;
+    --line: #eeeeee; --line2: #dedede; --fill: #f5f5f5;
+    --accent: #0B7285; --accent-ink: #085663; --accent-soft: rgba(11, 114, 133, 0.08);
+    --sans: "General Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  body { font-size: 16px; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 48px; }
+  ::selection { background: var(--accent-soft); }
+
+  /* Barra */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; letter-spacing: -0.6px; }
+  .toc { display: flex; gap: 22px; font-size: 14px; color: var(--ink2); }
+  .toc a { text-decoration: none; }
+  .toc a:hover { color: var(--ink); }
+
+  /* Portada */
+  .hero { padding: 112px 0 96px; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+  .hero h1 { font-size: 88px; line-height: .98; letter-spacing: -3.6px; font-weight: 600; margin: 18px 0 22px; max-width: 760px; }
+  .hero h1 em, h2 em { font-style: normal; color: var(--accent); }
+  .hero p { font-size: 19px; color: var(--ink2); max-width: 560px; margin: 0; }
+  .hero .venn { position: absolute; right: -80px; top: 60px; width: 520px; opacity: .9; pointer-events: none; }
+  .hero .meta { display: flex; gap: 40px; margin-top: 56px; font-size: 14px; color: var(--ink2); }
+  .hero .meta b { display: block; color: var(--ink); font-weight: 500; }
+
+  /* Secciones */
+  section { padding: 96px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { display: grid; grid-template-columns: 240px 1fr; gap: 48px; margin-bottom: 56px; }
+  .sec-num { font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; padding-top: 14px; }
+  h2 { font-size: 52px; line-height: 1.02; letter-spacing: -2px; font-weight: 600; margin: 0 0 16px; }
+  .lead { font-size: 18px; color: var(--ink2); max-width: 620px; margin: 0; }
+  h3 { font-size: 20px; letter-spacing: -0.4px; font-weight: 600; margin: 0 0 6px; }
+  .note { font-size: 14px; color: var(--ink2); margin: 0; line-height: 1.5; }
+  .grid { display: grid; gap: 20px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+  .card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+  .card .stage { display: grid; place-items: center; height: 240px; background: #fff; position: relative; }
+  .card .stage.ink { background: var(--ink); } .card .stage.fill { background: var(--fill); } .card .stage.acc { background: var(--accent); }
+  .card .cap { padding: 16px 18px 18px; border-top: 1px solid var(--line); }
+  .cap .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .dl { font-size: 13px; color: var(--ink2); text-decoration: none; border-bottom: 1px solid var(--line2); }
+  .dl:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* Concepto */
+  .concept { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+  .concept svg { width: 100%; height: auto; }
+  .concept .labels { display: grid; gap: 28px; }
+  .concept .labels div { padding-left: 18px; border-left: 1px solid var(--line2); }
+  .concept .labels div.on { border-left: 2px solid var(--accent); }
+
+  /* Logo construcción */
+  .clear { position: relative; }
+  .clear svg { width: 100%; height: auto; }
+  .dont .stage { height: 180px; }
+  .dont .cap h3 { font-size: 15px; letter-spacing: -0.2px; }
+  .x { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line2); display: grid; place-items: center; color: var(--ink2); background: #fff; }
+
+  /* Paleta */
+  .sw { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  .sw .chip { height: 168px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+  .sw .chip span { font-size: 12px; font-weight: 500; }
+  .sw .info { padding: 14px 18px 18px; border-top: 1px solid var(--line); }
+  .sw .info b { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
+  .sw .info code { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--ink2); margin-top: 4px; }
+  .ratio { display: grid; grid-template-columns: 82fr 12fr 6fr; height: 56px; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); margin: 40px 0 12px; }
+  .ratio div { display: grid; place-items: center; font-size: 12px; font-weight: 500; }
+  .grays { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 20px; }
+  .grays .g { height: 72px; border-radius: 12px; border: 1px solid var(--line); }
+  .grays p { font-size: 12px; margin: 8px 0 0; color: var(--ink2); }
+  .grays p b { color: var(--ink); font-weight: 500; display: block; }
+
+  /* Tipografía */
+  .specimen { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .big-aa { font-size: 220px; line-height: .85; letter-spacing: -10px; font-weight: 600; margin: 0; }
+  .weights { display: grid; gap: 10px; font-size: 28px; letter-spacing: -0.8px; }
+  .scale { margin-top: 48px; border-top: 1px solid var(--line); }
+  .scale .r { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .scale .r .k { font-size: 13px; color: var(--ink2); }
+  .scale .r .k b { display: block; color: var(--ink); font-weight: 500; font-size: 14px; }
+
+  /* Voz */
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .principles .p { padding-top: 20px; border-top: 2px solid var(--ink); }
+  .principles .p:first-child { border-top-color: var(--accent); }
+  .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; }
+  .dodont .col { border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .dodont .col h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .dodont .col h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); display: inline-block; }
+  .dodont .col.no h3 i { background: none; border: 1.5px solid var(--ink3); }
+  .dodont ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .dodont li { font-size: 17px; letter-spacing: -0.2px; line-height: 1.4; }
+  .dodont .no li { color: var(--ink2); }
+  .dodont .no li s { text-decoration-color: var(--ink3); }
+  .dodont li small { display: block; font-size: 13px; color: var(--ink2); margin-top: 2px; text-decoration: none; }
+  .words { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .words span { padding: 7px 14px; border-radius: 999px; background: var(--fill); font-size: 14px; }
+  .words.no span { background: none; border: 1px solid var(--line2); color: var(--ink2); text-decoration: line-through; text-decoration-color: var(--ink3); }
+
+  /* Componentes (réplica de src/styles.css) */
+  .comp { border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  .comp .label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); margin-bottom: 18px; display: flex; justify-content: space-between; }
+  .comp .label code { font-family: ui-monospace, Menlo, monospace; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 500; letter-spacing: .01em; border: 0; font-family: inherit; }
+  .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line2); }
+  .btn.accent { background: var(--accent); }
+  .btn + .btn { margin-top: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chipx { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: var(--fill); font-size: 14px; }
+  .chipx.on { background: var(--ink); color: #fff; }
+  .fun-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 500; }
+  .person { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .person:last-child { border-bottom: 0; padding-bottom: 0; }
+  .person:first-of-type { padding-top: 0; }
+  .av { width: 52px; height: 52px; border-radius: 50%; background: var(--fill); border: 1px solid var(--line2); display: grid; place-items: center; font-weight: 600; letter-spacing: -0.5px; flex: none; }
+  .pname { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .pcount { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--accent-ink); }
+  .mline { font-size: 14px; line-height: 1.4; margin-top: 8px; display: flex; gap: 8px; }
+  .mline svg { flex: none; margin-top: 2px; color: var(--ink2); }
+  .mline.strong { font-weight: 500; } .mline.strong svg { color: var(--accent); }
+  .opener { padding: 4px 0 4px 18px; border-left: 2px solid var(--accent); font-size: 20px; font-weight: 500; letter-spacing: -0.4px; line-height: 1.35; }
+  .switchrow { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .switchrow:last-child { border-bottom: 0; }
+  .switchrow small { display: block; font-size: 13px; color: var(--ink2); }
+  .sw-t { width: 46px; height: 28px; border-radius: 999px; background: var(--line2); position: relative; flex: none; }
+  .sw-t::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .sw-t.on { background: var(--ink); } .sw-t.on::after { transform: translateX(18px); }
+  .hero-card { position: relative; overflow: hidden; border-radius: 24px; padding: 24px; background: var(--fill); }
+  .hero-card .vv { position: absolute; right: -50px; top: -40px; opacity: .55; color: var(--ink3); }
+  .hero-card h4 { position: relative; margin: 10px 0 8px; font-weight: 600; font-size: 28px; line-height: 1.05; letter-spacing: -1.1px; }
+  .hero-card p { position: relative; margin: 0 0 22px; color: var(--ink2); font-size: 14px; }
+  .fab { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.12); }
+  .tokens { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 40px; }
+  .tokens th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); padding: 0 0 10px; border-bottom: 1px solid var(--line2); }
+  .tokens td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tokens code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+
+  /* Descargas */
+  .files { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .files .f { border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .files ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+  .files a { text-decoration: none; border-bottom: 1px solid var(--line2); }
+  .files a:hover { border-color: var(--ink); }
+  .pngbtn { margin-top: 16px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line2); background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+  .pngbtn:hover { border-color: var(--ink); }
+  footer { padding: 48px 0 64px; font-size: 13px; color: var(--ink2); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 24px; }
+    .hero h1 { font-size: 56px; letter-spacing: -2.2px; } .hero .venn { display: none; }
+    .sec-head, .concept, .specimen, .dodont { grid-template-columns: 1fr; }
+    .g3, .g4, .principles, .files { grid-template-columns: 1fr 1fr; } .grays { grid-template-columns: repeat(3, 1fr); }
+    .toc { display: none; } h2 { font-size: 40px; }
+  }
+  @media print { .top { position: static; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="mk-c"><circle cx="14" cy="14" r="11" /></clipPath>
+    <symbol id="mark" viewBox="0 0 40 28">
+      <circle cx="26" cy="14" r="11" fill="var(--m-fill, #0B7285)" clip-path="url(#mk-c)" />
+      <circle cx="14" cy="14" r="11" fill="none" stroke="var(--m-stroke, #1B2A6B)" stroke-width="var(--m-sw, 1.6)" />
+      <circle cx="26" cy="14" r="11" fill="none" stroke="var(--m-stroke, #1B2A6B)" stroke-width="var(--m-sw, 1.6)" />
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand"><svg width="32" height="22"><use href="#mark" /></svg>Coincide</span>
+    <nav class="toc">
+      <a href="#idea">Idea</a><a href="#logo">Logo</a><a href="#color">Color</a><a href="#tipo">Tipografía</a><a href="#voz">Voz</a><a href="#plataformas">Plataformas</a><a href="#ui">Componentes</a><a href="#descargas">Descargas</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Brand kit · v1 · Diciembre 2026</div>
+    <h1>Lo que tenéis en común, <em>antes de saludar.</em></h1>
+    <p>Cómo se ve, cómo suena y cómo se construye Coincide: el plug-in de Luma que enseña a cada invitado lo que comparte con el resto de la sala.</p>
+    <div class="meta">
+      <div><b>Producto</b>Plug-in para eventos de Luma</div>
+      <div><b>Color</b>Azul noche y turquesa</div>
+      <div><b>Hecho en</b>Claude × Nova Hackathon, Madrid</div>
+    </div>
+  </div>
+  <svg class="venn" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+    <defs><clipPath id="hv"><circle cx="62" cy="60" r="46" /></clipPath></defs>
+    <circle cx="98" cy="60" r="46" fill="#0B7285" clip-path="url(#hv)" />
+    <circle cx="62" cy="60" r="46" stroke="#1B2A6B" stroke-opacity=".18" stroke-width=".6" />
+    <circle cx="98" cy="60" r="46" stroke="#1B2A6B" stroke-opacity=".18" stroke-width=".6" />
+  </svg>
+</div>
+
+<!-- 01 IDEA -->
+<section id="idea">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · Idea</div>
+      <div>
+        <h2>Dos personas. <em>Un motivo</em> para hablar.</h2>
+        <p class="lead">Coincide no enseña cargos ni empresas. Enseña la intersección: el mismo concierto, la misma ciudad, el mismo Erasmus. Toda la marca sale de esa idea, y por eso el color solo aparece donde dos personas se cruzan.</p>
+      </div>
+    </div>
+    <div class="concept">
+      <svg viewBox="0 0 400 260" fill="none">
+        <defs><clipPath id="cc"><circle cx="150" cy="130" r="104" /></clipPath></defs>
+        <circle cx="250" cy="130" r="104" fill="#0B7285" clip-path="url(#cc)" />
+        <circle cx="150" cy="130" r="104" stroke="#1B2A6B" stroke-width="1.5" />
+        <circle cx="250" cy="130" r="104" stroke="#1B2A6B" stroke-width="1.5" />
+        <text x="96" y="135" font-family="General Sans, sans-serif" font-size="15" fill="#6b6b6b" text-anchor="middle">Tú</text>
+        <text x="304" y="135" font-family="General Sans, sans-serif" font-size="15" fill="#6b6b6b" text-anchor="middle">Ella</text>
+        <text x="200" y="135" font-family="General Sans, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Madrid Open</text>
+        <text x="200" y="152" font-family="General Sans, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">2022</text>
+      </svg>
+      <div class="labels">
+        <div><h3>Blanco</h3><p class="note">El espacio de cada persona. Mucho aire, nada que distraiga de las caras y los nombres.</p></div>
+        <div><h3>Azul noche</h3><p class="note">Las líneas que dibujan a cada uno: texto, contornos, botones principales.</p></div>
+        <div class="on"><h3>Turquesa</h3><p class="note">Solo la coincidencia. Si no hay nada en común, no hay turquesa. Es nuestro color propio: ni el naranja de Claude o Luma ni el azul de LinkedIn.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 LOGO -->
+<section id="logo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · Logo</div>
+      <div>
+        <h2>Dos círculos que se cruzan.</h2>
+        <p class="lead">El símbolo es un diagrama de Venn de trazo fino con la intersección rellena en turquesa. Va solo o acompañado del nombre en General Sans Semibold.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="stage"><svg width="300" height="72" viewBox="0 0 200 48" fill="none">
+          <defs><clipPath id="l1"><circle cx="18" cy="24" r="13" /></clipPath></defs>
+          <circle cx="32" cy="24" r="13" fill="#0B7285" clip-path="url(#l1)" />
+          <circle cx="18" cy="24" r="13" stroke="#1B2A6B" stroke-width="1.9" /><circle cx="32" cy="24" r="13" stroke="#1B2A6B" stroke-width="1.9" />
+          <text x="56" y="33.5" font-family="General Sans, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.8" fill="#1B2A6B">Coincide</text>
+        </svg></div>
+        <div class="cap"><div class="row"><h3>Logotipo principal</h3><a class="dl" href="logo/coincide-lockup.svg" download>SVG</a></div><p class="note">Sobre blanco. Es la versión por defecto en todo.</p></div>
+      </div>
+      <div class="card">
+        <div class="stage ink"><svg width="300" height="72" viewBox="0 0 200 48" fill="none">
+          <defs><clipPath id="l2"><circle cx="18" cy="24" r="13" /></clipPath></defs>
+          <circle cx="32" cy="24" r="13" fill="#0B7285" clip-path="url(#l2)" />
+          <circle cx="18" cy="24" r="13" stroke="#fff" stroke-width="1.9" /><circle cx="32" cy="24" r="13" stroke="#fff" stroke-width="1.9" />
+          <text x="56" y="33.5" font-family="General Sans, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.8" fill="#fff">Coincide</text>
+        </svg></div>
+        <div class="cap"><div class="row"><h3>Sobre azul noche</h3><a class="dl" href="logo/coincide-lockup-white.svg" download>SVG</a></div><p class="note">Para slides oscuras y fondos de foto muy contrastados.</p></div>
+      </div>
+    </div>
+
+    <div class="grid g4" style="margin-top:20px">
+      <div class="card"><div class="stage"><svg width="120" height="84"><use href="#mark" /></svg></div>
+        <div class="cap"><div class="row"><h3>Símbolo</h3><a class="dl" href="logo/coincide-mark.svg" download>SVG</a></div><p class="note">Avatar, favicon, sello.</p></div></div>
+      <div class="card"><div class="stage ink"><svg width="120" height="84" style="--m-stroke:#fff"><use href="#mark" /></svg></div>
+        <div class="cap"><div class="row"><h3>Símbolo inverso</h3><a class="dl" href="logo/coincide-mark-white.svg" download>SVG</a></div><p class="note">Trazo blanco, intersección turquesa.</p></div></div>
+      <div class="card"><div class="stage fill"><svg width="120" height="84" style="--m-fill:#1B2A6B"><use href="#mark" /></svg></div>
+        <div class="cap"><div class="row"><h3>Una tinta</h3><a class="dl" href="logo/coincide-mark-ink.svg" download>SVG</a></div><p class="note">Impresión a una tinta, grabado, sellos.</p></div></div>
+      <div class="card"><div class="stage fill">
+          <svg width="96" height="96" viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="14" fill="#1B2A6B" /><defs><clipPath id="ai"><circle cx="26" cy="32" r="11" /></clipPath></defs><circle cx="38" cy="32" r="11" fill="#0B7285" clip-path="url(#ai)" /><circle cx="26" cy="32" r="11" stroke="#fff" stroke-width="1.6" /><circle cx="38" cy="32" r="11" stroke="#fff" stroke-width="1.6" /></svg></div>
+        <div class="cap"><div class="row"><h3>Icono de app</h3><a class="dl" href="logo/coincide-app-icon-ink.svg" download>SVG</a></div><p class="note">También en versión blanca.</p></div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:56px; align-items:start">
+      <div>
+        <h3>Construcción y área de respeto</h3>
+        <p class="note" style="margin-bottom:20px">Dos círculos de radio <b>r</b> separados <b>1,1 r</b>. Alrededor, deja libre al menos <b>un radio</b> por cada lado. El trazo es el 7 % del diámetro en tamaños pequeños y baja al 5 % por encima de 120 px (archivos <code>-fine</code>).</p>
+        <div class="card clear"><svg viewBox="0 0 400 240" fill="none">
+          <rect x="58" y="38" width="284" height="164" stroke="#0B7285" stroke-dasharray="4 4" stroke-width="1" />
+          <line x1="142" y1="120" x2="200" y2="120" stroke="#a3a3a3" stroke-width="1" /><text x="171" y="114" font-family="General Sans, sans-serif" font-size="12" fill="#6b6b6b" text-anchor="middle">r</text>
+          <text x="80" y="62" font-family="General Sans, sans-serif" font-size="12" fill="#0B7285">r</text>
+          <defs><clipPath id="cx"><circle cx="142" cy="120" r="58" /></clipPath></defs>
+          <circle cx="206" cy="120" r="58" fill="#0B7285" fill-opacity=".9" clip-path="url(#cx)" />
+          <circle cx="142" cy="120" r="58" stroke="#1B2A6B" stroke-width="2.5" /><circle cx="206" cy="120" r="58" stroke="#1B2A6B" stroke-width="2.5" />
+          <circle cx="142" cy="120" r="2.5" fill="#1B2A6B" /><circle cx="206" cy="120" r="2.5" fill="#1B2A6B" />
+        </svg></div>
+      </div>
+      <div>
+        <h3>Tamaños mínimos</h3>
+        <p class="note" style="margin-bottom:20px">Por debajo de estos tamaños los círculos se empastan. En pantalla usamos el símbolo a 26–30 px junto al nombre.</p>
+        <div class="card" style="padding:28px; display:flex; gap:40px; align-items:flex-end">
+          <div><svg width="16" height="11"><use href="#mark" /></svg><p class="note" style="margin-top:10px">16 px<br>símbolo</p></div>
+          <div><svg width="30" height="21"><use href="#mark" /></svg><p class="note" style="margin-top:10px">30 px<br>en la app</p></div>
+          <div><span class="brand" style="font-size:16px; gap:7px"><svg width="22" height="15"><use href="#mark" /></svg>Coincide</span><p class="note" style="margin-top:10px">96 px de ancho<br>logotipo</p></div>
+        </div>
+        <h3 style="margin-top:32px">Logo junto a Luma o Nova</h3>
+        <p class="note">Separación mínima de dos radios y un filete vertical de 1 px en <code>--line2</code> entre los dos logos. Coincide nunca va más grande que la marca del evento: somos un invitado en su página.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:56px 0 16px">Lo que no hacemos con el logo</h3>
+    <div class="grid g4 dont">
+      <div class="card"><div class="stage"><span class="x">×</span><svg width="110" height="77" style="--m-fill:#2f6bff"><use href="#mark" /></svg></div><div class="cap"><h3>Cambiar el color</h3><p class="note">La intersección del logo siempre es turquesa o tinta, también dentro de otra plataforma.</p></div></div>
+      <div class="card"><div class="stage"><span class="x">×</span><svg width="110" height="77" viewBox="0 0 40 28" fill="none"><circle cx="14" cy="14" r="11" fill="#0B7285" /><circle cx="26" cy="14" r="11" fill="#1B2A6B" /></svg></div><div class="cap"><h3>Rellenar los círculos</h3><p class="note">Solo se rellena lo que compartís.</p></div></div>
+      <div class="card"><div class="stage"><span class="x">×</span><svg width="150" height="60" style="transform:scaleX(1.5)"><use href="#mark" /></svg></div><div class="cap"><h3>Deformar</h3><p class="note">Escala siempre proporcional.</p></div></div>
+      <div class="card"><div class="stage"><span class="x">×</span><svg width="110" height="77" style="filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))"><use href="#mark" /></svg></div><div class="cap"><h3>Sombras y efectos</h3><p class="note">Nada de sombras, brillos ni degradados.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 COLOR -->
+<section id="color">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · Color</div>
+      <div>
+        <h2>Blanco, azul noche y <em>turquesa.</em></h2>
+        <p class="lead">La paleta es casi monocroma a propósito. El turquesa marca lo que tenéis en común y la acción más importante de la pantalla. Si en una vista hay más de un elemento turquesa grande, sobra uno.</p>
+      </div>
+    </div>
+    <div class="grid g4">
+      <div class="sw"><div class="chip" style="background:#fff"><span>Fondo</span></div><div class="info"><b>Blanco</b><code>#FFFFFF · --bg</code></div></div>
+      <div class="sw"><div class="chip" style="background:#1B2A6B; color:#fff"><span>Texto y trazo</span></div><div class="info"><b>Azul noche</b><code>#1B2A6B · --ink</code></div></div>
+      <div class="sw"><div class="chip" style="background:#0B7285; color:#fff"><span>Coincidencia</span></div><div class="info"><b>Turquesa</b><code>#0B7285 · --accent</code></div></div>
+      <div class="sw"><div class="chip" style="background:#085663; color:#fff"><span>Pulsado y texto sobre suave</span></div><div class="info"><b>Turquesa profundo</b><code>#085663 · --accent-ink</code></div></div>
+    </div>
+    <div class="ratio">
+      <div style="background:#fff">Blanco ~82 %</div>
+      <div style="background:#1B2A6B; color:#fff">Azul noche ~12 %</div>
+      <div style="background:#0B7285; color:#fff">6 %</div>
+    </div>
+    <p class="note">Proporción orientativa en una pantalla típica de la app.</p>
+
+    <h3 style="margin-top:48px">Grises de apoyo</h3>
+    <div class="grays">
+      <div><div class="g" style="background:#6b6b6b"></div><p><b>Tinta 2</b>#6B6B6B · texto secundario</p></div>
+      <div><div class="g" style="background:#a3a3a3"></div><p><b>Tinta 3</b>#A3A3A3 · placeholders</p></div>
+      <div><div class="g" style="background:#dedede"></div><p><b>Línea 2</b>#DEDEDE · bordes de control</p></div>
+      <div><div class="g" style="background:#eeeeee"></div><p><b>Línea</b>#EEEEEE · separadores</p></div>
+      <div><div class="g" style="background:#f5f5f5"></div><p><b>Relleno</b>#F5F5F5 · chips, tarjetas</p></div>
+      <div><div class="g" style="background:rgba(11, 114, 133,.08)"></div><p><b>Acento suave</b>8 % turquesa · etiquetas</p></div>
+    </div>
+
+    <table class="tokens">
+      <tr><th style="width:34%">Combinación</th><th style="width:16%">Contraste</th><th>Uso</th></tr>
+      <tr><td>Azul noche sobre blanco</td><td>13,6 : 1</td><td>Todo el texto principal.</td></tr>
+      <tr><td>Tinta 2 sobre blanco</td><td>5,3 : 1</td><td>Subtítulos, metadatos, pies.</td></tr>
+      <tr><td>Blanco sobre turquesa</td><td>5,6 : 1</td><td>Botones, etiquetas y cualquier tamaño de texto.</td></tr>
+      <tr><td>Turquesa sobre blanco</td><td>5,6 : 1</td><td>Iconos, filetes, titulares y texto de acento.</td></tr>
+      <tr><td>Turquesa profundo sobre blanco</td><td>8,3 : 1</td><td>Estado pulsado y texto sobre el turquesa suave.</td></tr>
+      <tr><td>Tinta 3 sobre blanco</td><td>2,5 : 1</td><td>Solo placeholders e iconos desactivados, nunca texto que haya que leer.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 04 TIPOGRAFÍA -->
+<section id="tipo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · Tipografía</div>
+      <div>
+        <h2>Una sola familia: General Sans.</h2>
+        <p class="lead">Grotesca geométrica de Indian Type Foundry, gratuita para uso comercial en Fontshare. Titulares en Semibold con el tracking apretado; texto en Regular. Sin serifas, sin cursivas: el énfasis va en color, no en estilo.</p>
+      </div>
+    </div>
+    <div class="specimen">
+      <div class="card" style="padding:32px"><p class="big-aa">Aa</p><p class="note" style="margin-top:24px">General Sans · <a href="https://www.fontshare.com/fonts/general-sans">fontshare.com</a><br>Respaldo: -apple-system, Helvetica Neue, Arial</p></div>
+      <div class="card" style="padding:32px; display:flex; flex-direction:column; justify-content:space-between">
+        <div class="weights">
+          <div style="font-weight:400">Regular 400 · Mismo Erasmus</div>
+          <div style="font-weight:500">Medium 500 · Misma ciudad</div>
+          <div style="font-weight:600">Semibold 600 · Mismo concierto</div>
+        </div>
+        <p class="note" style="margin-top:24px">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz · 0123456789 · ¿? ¡! áéíóú</p>
+      </div>
+    </div>
+    <div class="scale">
+      <div class="r"><div class="k"><b>Display</b>38 / 1,02 · 600 · −1,6 px</div><div style="font-size:38px; line-height:1.02; letter-spacing:-1.6px; font-weight:600">Lo que tenéis en común, <span style="color:#0B7285">antes de saludar.</span></div></div>
+      <div class="r"><div class="k"><b>Nombre en ficha</b>32 / 1 · 600 · −1,2 px</div><div style="font-size:32px; line-height:1; letter-spacing:-1.2px; font-weight:600">Lucía Fernández</div></div>
+      <div class="r"><div class="k"><b>Título de tarjeta</b>28 / 1,05 · 600 · −1,1 px</div><div style="font-size:28px; line-height:1.05; letter-spacing:-1.1px; font-weight:600">Claude × Nova Hackathon</div></div>
+      <div class="r"><div class="k"><b>Rompehielos</b>20 / 1,35 · 500 · −0,4 px</div><div style="font-size:20px; line-height:1.35; letter-spacing:-0.4px; font-weight:500">¿Tú también estuviste en el Mutua Madrid Open de 2022?</div></div>
+      <div class="r"><div class="k"><b>Nombre en lista</b>18 / 1,2 · 600 · −0,4 px</div><div style="font-size:18px; line-height:1.2; letter-spacing:-0.4px; font-weight:600">Marcos Ruiz</div></div>
+      <div class="r"><div class="k"><b>Cuerpo</b>16 / 1,5 · 400</div><div style="font-size:16px">Dónde ha vivido, a qué eventos ha ido, sus aficiones. Nada de cargos.</div></div>
+      <div class="r"><div class="k"><b>Secundario</b>13–15 / 1,45 · 400 · Tinta 2</div><div style="font-size:14px; color:#6b6b6b">Cada fact tiene su interruptor.</div></div>
+      <div class="r"><div class="k"><b>Etiqueta</b>11 · 600 · +0,14 em · MAYÚSCULAS</div><div class="eyebrow">Cómo funciona</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 VOZ -->
+<section id="voz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · Voz y tono</div>
+      <div>
+        <h2>Como alguien que te presenta <em>a otra persona.</em></h2>
+        <p class="lead">Coincide habla como el amigo que conoce a todo el mundo en la fiesta: cercano, concreto y breve. Siempre de tú, y de vosotros cuando habla de dos personas.</p>
+      </div>
+    </div>
+    <div class="principles">
+      <div class="p"><h3>Concreto</h3><p class="note">Nombres propios y años, no categorías. “El Mutua Madrid Open de 2022”, no “eventos deportivos”.</p></div>
+      <div class="p"><h3>Personas, no puestos</h3><p class="note">Nunca hablamos de cargo, empresa ni sector en la vista del asistente. Lo que importa es lo que habéis vivido.</p></div>
+      <div class="p"><h3>Breve</h3><p class="note">Una idea por frase. Botones con verbo y en minúscula: “Guardar y ver con quién coincido”.</p></div>
+      <div class="p"><h3>Transparente</h3><p class="note">Decimos qué se comparte y quién lo ve. “Cada fact tiene su interruptor.”</p></div>
+    </div>
+    <div class="dodont">
+      <div class="col">
+        <h3><i></i>Así sí</h3>
+        <ul>
+          <li>Los dos estuvisteis en el Mutua Madrid Open de 2022.<small>Dato concreto, de tú a tú.</small></li>
+          <li>Nadie ve a qué te dedicas. Así es más fácil acercarse.<small>Explica el porqué en una frase.</small></li>
+          <li>Aún nadie coincide contigo. La sala se va llenando.<small>Estados vacíos tranquilos y útiles.</small></li>
+          <li>Escríbelo como te salga. Claude sacará los facts por ti.<small>La IA ayuda, la persona decide.</small></li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3><i></i>Así no</h3>
+        <ul>
+          <li><s>¡¡Haz match con 12 profesionales afines!!</s><small>Exclamaciones, jerga de apps de citas.</small></li>
+          <li><s>Conecta con perfiles de tu sector para potenciar tu red.</s><small>LinkedIn-speak.</small></li>
+          <li><s>Nuestra IA de última generación analiza tu perfil.</s><small>Presume de tecnología en vez de explicar.</small></li>
+          <li><s>Usuario, completa los campos obligatorios.</s><small>Frío y burocrático.</small></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:32px">
+      <div><h3>Palabras nuestras</h3><div class="words"><span>coincidir</span><span>en común</span><span>la sala</span><span>saludar</span><span>tu Erasmus</span><span>de dónde eres</span><span>facts</span><span>invitado</span></div></div>
+      <div><h3>Palabras que evitamos</h3><div class="words no"><span>match</span><span>networking</span><span>sinergias</span><span>leads</span><span>perfil profesional</span><span>potenciar</span><span>revolucionario</span></div></div>
+    </div>
+    <p class="note" style="margin-top:32px">Mayúscula solo al principio de la frase. Sin emojis en la interfaz. Los números van en cifra (“3 cosas en común”). Para los organizadores el tono es igual de directo, pero aquí sí hablamos de datos agregados de la sala.</p>
+  </div>
+</section>
+
+<!-- 06 PLATAFORMAS -->
+<style>
+  .layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .layers .l { border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .layers .l .eyebrow { margin-bottom: 10px; display: block; }
+  .layers ul { margin: 12px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink2); display: grid; gap: 6px; }
+  .hosts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .host { border-radius: 16px; padding: 22px; border: 1px solid var(--line); }
+  .host .cap2 { font-size: 13px; color: var(--ink2); margin-top: 12px; }
+  .w { --co-bg: #fff; --co-ink: #1B2A6B; --co-ink2: #6b6b6b; --co-line: #eee; --co-accent: #0B7285; --co-on-accent: #fff; --co-radius: 16px; --co-font: var(--sans);
+       background: var(--co-bg); color: var(--co-ink); font-family: var(--co-font); border: 1px solid var(--co-line); border-radius: var(--co-radius); padding: 18px; }
+  .w .wh { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--co-ink2); margin-bottom: 6px; }
+  .w .wh b { display: inline-flex; gap: 7px; align-items: center; color: var(--co-ink); font-size: 15px; font-weight: 600; letter-spacing: -0.3px; }
+  .w .wp { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--co-line); }
+  .w .wa { width: 38px; height: 38px; border-radius: 50%; background: color-mix(in srgb, var(--co-ink) 8%, transparent); display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
+  .w .wn { font-size: 15px; font-weight: 600; letter-spacing: -0.2px; }
+  .w .wm { font-size: 13px; color: var(--co-ink2); margin-top: 1px; }
+  .w .wm i { font-style: normal; color: var(--co-accent); font-weight: 500; }
+  .w .wb { margin-top: 14px; height: 42px; border-radius: min(var(--co-radius), 999px); display: grid; place-items: center; background: var(--co-accent); color: var(--co-on-accent); font-size: 14px; font-weight: 500; }
+  .w.pill .wb { border-radius: 999px; }
+  .code { margin-top: 32px; background: var(--fill); border-radius: 16px; padding: 22px 24px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.7; overflow-x: auto; white-space: pre; }
+  @media (max-width: 900px) { .layers, .hosts { grid-template-columns: 1fr; } }
+</style>
+<section id="plataformas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · Plataformas</div>
+      <div>
+        <h2>Invitados en la casa <em>de otros.</em></h2>
+        <p class="lead">Coincide vive dentro de Luma, Eventbrite o la plataforma que lo integre. Se viste como el anfitrión para no desentonar, pero conserva su firma: los dos círculos con la intersección en turquesa.</p>
+      </div>
+    </div>
+    <div class="layers">
+      <div class="l"><span class="eyebrow">Fijo · la firma</span><h3>Lo que nunca cambia</h3>
+        <ul><li>El símbolo y su intersección en turquesa (o tinta)</li><li>“Coincide” escrito igual en todas partes</li><li>Foto, nombre y lo que compartís; nunca cargos</li><li>La voz: de tú, concreta y breve</li></ul></div>
+      <div class="l"><span class="eyebrow">Adaptable · el traje</span><h3>Lo que toma del anfitrión</h3>
+        <ul><li>Color de acción (botones, coincidencia destacada)</li><li>Tipografía</li><li>Radios de esquina</li><li>Modo claro u oscuro</li></ul></div>
+      <div class="l"><span class="eyebrow">Por defecto · la casa propia</span><h3>Cuando no hay anfitrión</h3>
+        <ul><li>Web propia, correos y pitch: blanco, tinta y turquesa</li><li>General Sans</li><li>Si el anfitrión no da color, el widget usa el turquesa</li></ul></div>
+    </div>
+
+    <div class="hosts">
+      <div class="host">
+        <div class="w pill">
+          <div class="wh"><b><svg width="22" height="15"><use href="#mark" /></svg>Coincide</b>12 en común</div>
+          <div class="wp"><div class="wa">LF</div><div><div class="wn">Lucía Fernández</div><div class="wm"><i>Madrid Open 2022</i> · Lisboa</div></div></div>
+          <div class="wp" style="border:0"><div class="wa">MR</div><div><div class="wn">Marcos Ruiz</div><div class="wm"><i>Pádel</i></div></div></div>
+          <div class="wb">Ver con quién coincido</div>
+        </div>
+        <p class="cap2"><b style="color:var(--ink)">Propio.</b> Tokens por defecto de Coincide.</p>
+      </div>
+      <div class="host" style="background:#141418; border-color:#141418">
+        <div class="w pill" style="--co-bg:#1d1d23; --co-ink:#f4f4f6; --co-ink2:#a1a1aa; --co-line:#2c2c34; --co-accent:#e8618c; --co-on-accent:#fff; --co-radius:14px; --co-font:-apple-system, 'Helvetica Neue', Arial, sans-serif;">
+          <div class="wh"><b><svg width="22" height="15" style="--m-stroke:#f4f4f6"><use href="#mark" /></svg>Coincide</b>12 en común</div>
+          <div class="wp"><div class="wa">LF</div><div><div class="wn">Lucía Fernández</div><div class="wm"><i>Madrid Open 2022</i> · Lisboa</div></div></div>
+          <div class="wp" style="border:0"><div class="wa">MR</div><div><div class="wn">Marcos Ruiz</div><div class="wm"><i>Pádel</i></div></div></div>
+          <div class="wb">Ver con quién coincido</div>
+        </div>
+        <p class="cap2" style="color:#a1a1aa"><b style="color:#f4f4f6">Anfitrión oscuro.</b> Toma su fondo, su fuente y su acento. El logo pasa a trazo claro y la intersección sigue turquesa.</p>
+      </div>
+      <div class="host" style="background:#f6f7f9">
+        <div class="w" style="--co-bg:#fff; --co-ink:#1e0a3c; --co-ink2:#6f7287; --co-line:#e4e6eb; --co-accent:#3659e3; --co-radius:6px; --co-font:Arial, 'Helvetica Neue', sans-serif;">
+          <div class="wh"><b><svg width="22" height="15" style="--m-stroke:#1e0a3c"><use href="#mark" /></svg>Coincide</b>12 en común</div>
+          <div class="wp"><div class="wa">LF</div><div><div class="wn">Lucía Fernández</div><div class="wm"><i>Madrid Open 2022</i> · Lisboa</div></div></div>
+          <div class="wp" style="border:0"><div class="wa">MR</div><div><div class="wn">Marcos Ruiz</div><div class="wm"><i>Pádel</i></div></div></div>
+          <div class="wb">Ver con quién coincido</div>
+        </div>
+        <p class="cap2"><b style="color:var(--ink)">Anfitrión con esquinas rectas.</b> Radio de 6 px, acento azul y su tipografía.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:56px">Cómo se adapta: seis variables</h3>
+    <p class="note">El anfitrión las pasa al cargar el widget. Si falta alguna, se usa la de Coincide. El contraste del acento con su texto debe ser de 4,5 : 1 como mínimo; si no llega, el widget vuelve al turquesa.</p>
+<div class="code">.coincide-widget {
+  --co-accent:    #0B7285;   /* acción y coincidencia destacada */
+  --co-on-accent: #FFFFFF;   /* texto sobre el acento */
+  --co-bg:        #FFFFFF;   /* fondo del widget */
+  --co-ink:       #1B2A6B;   /* texto y trazo del logo */
+  --co-font:      "General Sans", system-ui, sans-serif;
+  --co-radius:    16px;      /* tarjetas; los botones van en píldora si el anfitrión los usa */
+}</div>
+  </div>
+</section>
+
+<!-- 07 COMPONENTES -->
+<section id="ui">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · Componentes</div>
+      <div>
+        <h2>Pocas piezas, líneas finas.</h2>
+        <p class="lead">Estilo iOS: listas agrupadas, botones píldora, hojas que suben desde abajo. Bordes de 1 px en lugar de sombras; la única sombra es la del botón flotante. Todo sale de <code>src/styles.css</code>.</p>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="comp">
+        <div class="label">Botones <code>.btn</code></div>
+        <button class="btn">Ver con quién coincido</button>
+        <button class="btn secondary">Activarlo como organizador</button>
+        <button class="btn accent">Ver la sala</button>
+        <p class="note" style="margin-top:14px">Azul noche por defecto. Turquesa como mucho uno por pantalla.</p>
+      </div>
+      <div class="comp">
+        <div class="label">Chips <code>.chip</code></div>
+        <div class="chips"><span class="chipx on">Pádel</span><span class="chipx">Running</span><span class="chipx on">Camino de Santiago</span><span class="chipx">Fotografía</span><span class="chipx">Erasmus</span></div>
+        <p class="note" style="margin-top:18px">Seleccionado = azul noche. Etiqueta de fun fact: <span class="fun-tag">fun fact</span></p>
+      </div>
+      <div class="comp">
+        <div class="label">Interruptor <code>.switch</code></div>
+        <div class="switchrow"><div>Mutua Madrid Open 2022<small>Evento</small></div><span class="sw-t on"></span></div>
+        <div class="switchrow"><div>Erasmus en Lisboa<small>Vivido</small></div><span class="sw-t on"></span></div>
+        <div class="switchrow"><div>Nací en Logroño<small>Origen</small></div><span class="sw-t"></span></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="comp">
+        <div class="label">Persona en la sala <code>.person</code></div>
+        <div class="person">
+          <div class="av">LF</div>
+          <div style="flex:1">
+            <div class="pname">Lucía Fernández <span class="pcount">3 EN COMÚN</span></div>
+            <div class="mline strong"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5V6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2.5a2 2 0 0 0 0 4V18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5.5a2 2 0 0 0 0-4Z" /><path d="M14 5v14" stroke-dasharray="2 2" /></svg>Los dos estuvisteis en el Mutua Madrid Open 2022</div>
+            <div class="mline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16" /></svg>Habéis vivido en Lisboa</div>
+          </div>
+        </div>
+        <div class="person">
+          <div class="av">MR</div>
+          <div style="flex:1">
+            <div class="pname">Marcos Ruiz <span class="pcount">1 EN COMÚN</span></div>
+            <div class="mline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>Los dos jugáis al pádel</div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:16px">Foto y nombre para encontrarse en la sala. Nunca cargo ni empresa. La coincidencia más fuerte va primero, con icono turquesa.</p>
+      </div>
+      <div style="display:grid; gap:20px">
+        <div class="comp">
+          <div class="label">Rompehielos <code>.opener</code></div>
+          <div class="opener">¿Tú también estuviste en el Madrid Open de 2022? Yo fui a la final.</div>
+          <p class="note" style="margin-top:14px">La sugerencia de Claude para saludar. El filete turquesa es el único adorno.</p>
+        </div>
+        <div class="comp">
+          <div class="label">Tarjeta de evento <code>.hero-card</code></div>
+          <div class="hero-card">
+            <svg class="vv" width="220" height="165" viewBox="0 0 160 120" fill="none"><defs><clipPath id="hc"><circle cx="62" cy="60" r="46" /></clipPath></defs><circle cx="98" cy="60" r="46" fill="#0B7285" clip-path="url(#hc)" /><circle cx="62" cy="60" r="46" stroke="currentColor" stroke-opacity=".35" /><circle cx="98" cy="60" r="46" stroke="currentColor" stroke-opacity=".35" /></svg>
+            <div class="eyebrow" style="position:relative">Evento</div>
+            <h4>Claude × Nova Hackathon</h4>
+            <p>11–13 dic · Oficina de Nova, Madrid</p>
+            <button class="btn" style="position:relative">Ver quién viene</button>
+          </div>
+        </div>
+        <div class="comp" style="display:flex; align-items:center; justify-content:space-between">
+          <div><div class="label" style="margin-bottom:6px">Botón flotante <code>.fab</code></div><p class="note">El chat “Pregúntale a Coincide”.</p></div>
+          <span class="fab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>Busco a alguien que…</span>
+        </div>
+      </div>
+    </div>
+
+    <table class="tokens">
+      <tr><th style="width:24%">Token</th><th style="width:20%">Valor</th><th>Dónde</th></tr>
+      <tr><td><code>margen de página</code></td><td>24 px</td><td>Márgenes laterales de toda la app (ancho máx. 480 px).</td></tr>
+      <tr><td><code>radio 12</code></td><td>12 px</td><td>Buscador.</td></tr>
+      <tr><td><code>radio 16</code></td><td>16 px</td><td>Listas agrupadas, áreas de texto, tarjetas de persona en el chat.</td></tr>
+      <tr><td><code>radio 24</code></td><td>24 px</td><td>Tarjeta de evento, hoja inferior.</td></tr>
+      <tr><td><code>píldora</code></td><td>999 px</td><td>Botones, chips, interruptores, toast.</td></tr>
+      <tr><td><code>--ease</code></td><td>cubic-bezier(.2,.8,.2,1)</td><td>Todas las transiciones. Entradas de 0,35–0,5 s, pulsación a escala 0,98.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 07 DESCARGAS -->
+<section id="descargas" style="border-bottom:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · Descargas</div>
+      <div>
+        <h2>Archivos del logo.</h2>
+        <p class="lead">Están en <code>brand/logo/</code> junto a esta página. SVG para web y diseño; PNG para slides y redes.</p>
+      </div>
+    </div>
+    <div class="files">
+      <div class="f"><h3>Símbolo</h3><ul>
+        <li><a href="logo/coincide-mark.svg" download>coincide-mark.svg</a></li>
+        <li><a href="logo/coincide-mark-fine.svg" download>coincide-mark-fine.svg</a> · grande</li>
+        <li><a href="logo/coincide-mark-white.svg" download>coincide-mark-white.svg</a></li>
+        <li><a href="logo/coincide-mark-ink.svg" download>coincide-mark-ink.svg</a></li>
+        <li><a href="logo/png/coincide-mark-1024.png" download>coincide-mark-1024.png</a></li>
+      </ul></div>
+      <div class="f"><h3>Logotipo</h3><ul>
+        <li><a href="logo/coincide-lockup.svg" download>coincide-lockup.svg</a></li>
+        <li><a href="logo/coincide-lockup-white.svg" download>coincide-lockup-white.svg</a></li>
+      </ul>
+      <p class="note" style="margin-top:12px">El SVG usa texto en General Sans. Para un PNG fiel, genéralo aquí con la fuente ya cargada:</p>
+      <button class="pngbtn" data-v="light">PNG sobre blanco</button> <button class="pngbtn" data-v="dark">PNG sobre azul noche</button></div>
+      <div class="f"><h3>Iconos</h3><ul>
+        <li><a href="logo/coincide-app-icon.svg" download>coincide-app-icon.svg</a></li>
+        <li><a href="logo/coincide-app-icon-ink.svg" download>coincide-app-icon-ink.svg</a></li>
+        <li><a href="logo/png/coincide-app-icon-1024.png" download>coincide-app-icon-1024.png</a></li>
+        <li><a href="logo/favicon.svg" download>favicon.svg</a> · <a href="logo/png/favicon-32.png" download>32 px</a></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span class="brand" style="font-size:16px"><svg width="24" height="17"><use href="#mark" /></svg>Coincide</span><span>Claude × Nova Hackathon · Madrid · 2026</span></div></footer>
+
+<script>
+  // Exporta el logotipo a PNG con General Sans ya cargada (2400 × 576, transparente en la versión clara).
+  document.querySelectorAll(".pngbtn").forEach((b) => b.addEventListener("click", async () => {
+    await document.fonts.load('600 27px "General Sans"');
+    const dark = b.dataset.v === "dark", S = 12, c = document.createElement("canvas");
+    c.width = 200 * S; c.height = 48 * S;
+    const x = c.getContext("2d"); x.scale(S, S);
+    if (dark) { x.fillStyle = "#1B2A6B"; x.fillRect(0, 0, 200, 48); }
+    const ink = dark ? "#fff" : "#1B2A6B";
+    x.save(); x.beginPath(); x.arc(18, 24, 13, 0, Math.PI * 2); x.clip();
+    x.beginPath(); x.arc(32, 24, 13, 0, Math.PI * 2); x.fillStyle = "#0B7285"; x.fill(); x.restore();
+    x.lineWidth = 1.9; x.strokeStyle = ink;
+    [18, 32].forEach((cx) => { x.beginPath(); x.arc(cx, 24, 13, 0, Math.PI * 2); x.stroke(); });
+    x.fillStyle = ink; x.font = '600 27px "General Sans", sans-serif';
+    if ("letterSpacing" in x) x.letterSpacing = "-0.8px";
+    x.fillText("Coincide", 56, 33.5);
+    const a = document.createElement("a");
+    a.download = dark ? "coincide-lockup-white.png" : "coincide-lockup.png";
+    a.href = c.toDataURL("image/png"); a.click();
+  }));
+</script>
+</body>
+</html>
