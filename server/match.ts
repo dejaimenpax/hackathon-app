@@ -13,9 +13,17 @@ const norm = (s: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
 
+const ACRONYMS = new Set(["cto", "ceo", "cpo", "cfo", "coo", "cmo", "pm", "qa", "ux", "ui", "ia", "ml", "sap", "rrhh", "seo", "sdr"]);
+
 export function keywords(text: string): Set<string> {
   const out = new Set<string>();
   for (const w of norm(text).split(/[^a-z0-9+]+/)) {
+    // Siglas de puesto (CTO, CPO, PM, QA, UX...), también en plural ("CTOs").
+    const acr = ACRONYMS.has(w) ? w : w.endsWith("s") && ACRONYMS.has(w.slice(0, -1)) ? w.slice(0, -1) : null;
+    if (acr) {
+      out.add(acr);
+      continue;
+    }
     if (w.length < 4 || STOP.has(w)) continue;
     out.add(w.slice(0, 6));
   }
