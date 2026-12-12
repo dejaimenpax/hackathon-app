@@ -19,10 +19,13 @@ Sin clave de Claude todo funciona con reglas simples. Con clave, Claude (`claude
 
 ## Qué hay
 
-- `src/screens/Onboarding.tsx`: onboarding de 7 pasos (nombre + foto, sitios, eventos con año, aficiones y viajes, texto libre con Claude, revisión con interruptor por fact).
-- `src/screens/EventScreen.tsx`: lista de asistentes ordenada por coincidencias, ficha de cada persona y sugerencia para saludar.
-- `src/lib/match.ts`: el matching. Mismo evento y mismo año pesa más ("Los dos estuvisteis en el Mutua Madrid Open 2022"); también cruza origen, sitios vividos y viajes.
-- `server/`: API Express con almacenamiento en `server/data/db.json` (se crea a partir de `seed.json`). `POST /api/reset-demo` lo devuelve al estado inicial.
+La arquitectura por módulos y las reglas para trabajar en el repo están en [AGENTS.md](AGENTS.md).
+
+- `src/features/onboarding/Onboarding.tsx`: onboarding de 7 pasos (nombre + foto, sitios, eventos con año, aficiones y viajes, texto libre con Claude, revisión con interruptor por fact).
+- `src/features/event/EventScreen.tsx`: lista de asistentes ordenada por coincidencias, ficha de cada persona y sugerencia para saludar.
+- `shared/matching/`: el matching (lo usan cliente y servidor). Mismo evento y mismo año pesa más ("Los dos estuvisteis en el Mutua Madrid Open 2022"); también cruza origen, sitios vividos y viajes.
+- `src/features/hosts/`: maquetas de Luma, Eventbrite y Meetup, onboarding por chat y panel del organizador (ver más abajo).
+- `server/`: API Express. Persistencia detrás de `server/store/` (hoy `server/data/db.json`, que se crea a partir de `seed.json`) e IA detrás de `server/ai/` (Claude o reglas). `POST /api/reset-demo` lo devuelve al estado inicial.
 - `scripts/build_seed.py`: genera 36 asistentes de demo a partir del kit de Nova (`npm run seed`).
 
 ## Datos de demo
@@ -36,8 +39,8 @@ La demo entra directamente con el perfil del presentador (`DEMO_ME` en `scripts/
 Un motor y varias plataformas. Cada una tiene tres vistas: `#/luma`, `#/luma/onboarding` y `#/luma/organizador` (igual con `eventbrite` y `meetup`).
 
 - **API:** `GET /api/events/:code/matches/:id` devuelve las coincidencias listas para pintar. Es de demo: no pide autenticación.
-- **Plataformas:** `src/hosts/`. Cada página de evento pinta esa respuesta con su diseño. Para añadir otra: una entrada en `hosts.ts`, su página y su ruta en `main.tsx`.
-- **Tema:** Coincide embebido (`?embed=luma`) toma color, letra y esquinas de la plataforma con los bloques `[data-host]` de `styles.css`. El color propio de Coincide es `--brand`.
+- **Plataformas:** `src/features/hosts/`. Cada página de evento pinta esa respuesta con su diseño. Para añadir otra: una entrada en `hosts.ts` y su página en `EVENT_PAGE` (`src/features/hosts/index.ts`); el router la reconoce solo.
+- **Tema:** Coincide embebido (`?embed=luma`) toma color, letra y esquinas de la plataforma con los bloques `[data-host]` de `src/styles/global.css`. El color propio de Coincide es `--brand`.
 
 Son maquetas: no están conectadas a ninguna plataforma. La activación del organizador está simulada y se guarda en `localStorage`.
 
