@@ -22,7 +22,7 @@ export const norm = (s: string) =>
 
 // Familias de rol para elegir candidatos parecidos al rol que evalúa la empresa.
 const FAMILIAS: Record<string, string[]> = {
-  ingenieria: ["desarroll", "backend", "full stack", "frontend", "ingenier", "qa", "software", "devops", "programad"],
+  ingenieria: ["desarroll", "backend", "full stack", "frontend", "ingenier", "qa ", "qa", "devops", "programad"],
   datos: ["datos", "data", "analista", "bi "],
   cliente: ["customer", "success", "cuentas", "soporte", "atencion", "cliente"],
   ventas: ["account", "comercial", "ventas", "sales", "business develop", "headhunt", "seleccion"],
@@ -43,7 +43,7 @@ export function sugerirCandidatos(empresa: Empresa, rol: string, n = 3): string[
   return [...empresa.cohorte]
     .map((id) => {
       const p = persona(id);
-      const fp = familia(p.rol + " " + p.sector);
+      const fp = familia(p.rol);
       const score = fp.filter((f) => fr.includes(f)).length * 10 + Math.min(p.anos, 15) / 3;
       return { id, score };
     })

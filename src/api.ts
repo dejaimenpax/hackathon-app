@@ -47,6 +47,11 @@ export function useSala(id: string | null, onEvento?: (ev: EventoGuion, de: stri
   useEffect(() => {
     if (!id) return;
     setError(null);
+    // Modo captura (?captura=1): una sola lectura, sin SSE, para que Chrome headless pueda terminar.
+    if (new URLSearchParams(location.search).has("captura")) {
+      api.sala(id).then(setSala, (e) => setError(e.message));
+      return;
+    }
     const es = new EventSource(`/api/salas/${id}/eventos`);
     es.onopen = () => setConectado(true);
     es.onerror = () => {

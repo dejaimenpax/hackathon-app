@@ -43,7 +43,7 @@ export function NegocioScreen() {
         </p>
         {r151 && (
           <figure className="mt-5">
-            <blockquote className="font-serif text-[1.3rem] leading-snug italic">«{r151.herramientaIdeal.split(". ").slice(-1)[0]}»</blockquote>
+            <blockquote className="font-serif text-[1.3rem] leading-snug italic">«{r151.herramientaIdeal.split(". ").slice(-1)[0].replace(/^Y q/, "Q")}»</blockquote>
             <figcaption className="mt-1.5 text-[13px] text-ink-2">
               {r151.nombre} ({r151.id}), {r151.rol.toLowerCase()}
             </figcaption>

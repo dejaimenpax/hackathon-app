@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Empresa, Escenario, Persona } from "../src/lib/types.ts";
-import { estructurado, MODELOS } from "./claude.ts";
+import { estructurado, MODELOS, type Uso } from "./claude.ts";
 import { DIMENSIONES, escenarioRespaldo } from "./respaldo.ts";
 
 const EscenarioSchema = z.object({
@@ -34,7 +34,7 @@ Escribe en español de España, con frases naturales de chat de empresa. Reglas:
 - Tres requisitos de entregable, concretos y comprobables.
 - 3 valores de cultura, cortos.`;
 
-export async function crearEscenario(empresa: Empresa, rol: string, candidatos: Persona[]): Promise<Escenario> {
+export async function crearEscenario(empresa: Empresa, rol: string, candidatos: Persona[]): Promise<{ escenario: Escenario; uso: Uso | null }> {
   const perfiles = candidatos.map((p) => `- ${p.rol} (${p.seniority}, ${p.anos} años, ${p.sector})`).join("\n");
   const r = await estructurado({
     etiqueta: "escenario",
@@ -48,7 +48,7 @@ Perfiles de los candidatos de la sala (para que el encargo les dé juego a todos
 ${perfiles}
 - Una persona más que juega en directo con el rol evaluado.`,
   });
-  if (!r) return escenarioRespaldo(empresa, rol);
+  if (!r) return { escenario: escenarioRespaldo(empresa, rol), uso: null };
   const d = r.datos;
   const eventos = d.eventos
     .map((e) => ({ ...e, minuto: Math.max(0, Math.min(176, e.minuto)) }))
@@ -56,7 +56,7 @@ ${perfiles}
     .slice(0, 9)
     .map((e, i) => ({ ...e, id: `ev${i}_${e.minuto}`, requisitoNuevo: e.tipo === "cambio" ? e.requisitoNuevo : null }));
   if (eventos[0]) eventos[0].minuto = 0;
-  return {
+  const escenario: Escenario = {
     generadoPor: "claude",
     empresaId: empresa.id,
     rol,
@@ -72,4 +72,5 @@ ${perfiles}
     eventos,
     dimensiones: DIMENSIONES,
   };
+  return { escenario, uso: r.uso };
 }

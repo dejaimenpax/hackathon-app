@@ -30,7 +30,14 @@ export function App() {
   const { partes, query } = useRuta();
   const [estado, setEstado] = useState<EstadoApi | null>(null);
   useEffect(() => {
-    api.estado().then(setEstado).catch(() => setEstado(null));
+    if (new URLSearchParams(location.search).has("captura")) {
+      api.estado().then(setEstado).catch(() => setEstado(null));
+      return;
+    }
+    const f = () => api.estado().then(setEstado).catch(() => setEstado(null));
+    f();
+    const t = setInterval(f, 10_000);
+    return () => clearInterval(t);
   }, [partes[0]]);
 
   useEffect(() => {
@@ -69,7 +76,7 @@ export function App() {
         <EstadoClaude estado={estado} />
       </header>
 
-      <main className={enSala ? "min-h-0 flex-1" : ""}>
+      <main className={enSala ? "min-h-0 flex-1" : "min-w-0"}>
         {seccion === "empresa" && <EmpresaScreen empresaId={partes[1] ?? "E008"} salaId={query.get("sala")} />}
         {seccion === "sala" && partes[1] && <SalaScreen id={partes[1]} />}
         {seccion === "informe" && partes[1] && <InformeScreen id={partes[1]} vista={query.get("vista") === "candidatos" ? "candidatos" : "empresa"} candidato={query.get("c")} />}

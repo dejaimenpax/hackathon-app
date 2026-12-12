@@ -85,8 +85,8 @@ export async function crearSala(opts: { empresaId: string; rol: string; agentes:
   const empresa = empresaPorId(opts.empresaId) as Empresa;
   const agentes = opts.agentes.filter((id) => empresa.cohorte.includes(id)).slice(0, 4);
   const perfiles = agentes.map(persona);
-  const escenario = opts.respaldo
-    ? (await import("./respaldo.ts")).escenarioRespaldo(empresa, opts.rol)
+  const { escenario, uso: usoEscenario } = opts.respaldo
+    ? { escenario: (await import("./respaldo.ts")).escenarioRespaldo(empresa, opts.rol), uso: null }
     : await crearEscenario(empresa, opts.rol, perfiles);
   const participantes: Participante[] = [
     { id: "tu", nombre: opts.nombreHumano.trim() || "Tú", tipo: "humano", rol: `Candidato/a a ${opts.rol}` },
@@ -109,6 +109,7 @@ export async function crearSala(opts: { empresaId: string; rol: string; agentes:
     uso: { llamadas: 0, respaldo: 0, tokensEntrada: 0, tokensSalida: 0, tokensCache: 0, costeUsd: 0 },
     esDemo: false,
   });
+  if (usoEscenario) sumarUso(s, usoEscenario);
   return publica(s);
 }
 
@@ -192,6 +193,8 @@ function lanzarEvento(s: Sala, ev: EventoGuion) {
     eventoId: ev.id,
   });
   emitir(s, { tipo: "evento", evento: ev, de: npc.nombre });
+  // Lo pendiente de eventos anteriores ya no tiene sentido: se atiende lo nuevo (y lo que dijo el humano).
+  s.cola = s.cola.filter((d) => d.mensaje.autor.tipo === "humano");
   if (ev.requisitoNuevo) emitirEstado(s);
   if (ev.tipo !== "cierre") encolar(s, { mensaje: msg, max: ev.tipo === "inicio" || ev.tipo === "cliente" ? 3 : 2, profundidad: 0 });
 }
@@ -352,7 +355,8 @@ Personas del canal:
 ${e.npcs.map((n) => `- ${n.nombre}: ${n.cargo}. Estilo: ${n.estilo}`).join("\n")}
 ${s.participantes.map((p) => `- ${p.nombre}: candidato/a${p.tipo === "agente" ? ` (hoy trabaja como ${p.rol})` : ""}`).join("\n")}
 
-Cómo se escribe en el canal: mensajes de chat de trabajo en español de España, de 1 a 3 frases y como mucho 45 palabras. Sin emojis, sin markdown, sin listas, sin firmar. No repitas lo que otro ya ha dicho. Responde solo con el texto de tu mensaje, sin tu nombre delante ni la hora.`;
+Cómo se escribe en el canal: mensajes de chat de trabajo en español de España, normalmente 1 o 2 frases y nunca más de 35 palabras. Sin emojis, sin markdown, sin listas, sin firmar. No empieces dando las gracias ni repitas lo que otro ya ha dicho: aporta algo nuevo (una idea, un dato, una decisión, una pregunta o un compromiso). Si de verdad no tienes nada nuevo que aportar, responde solo PASO.
+Es una simulación: podéis dar por hecho que tenéis el acceso normal a las herramientas internas (CRM, tickets, paneles de uso, documentación). Si hace falta un dato concreto, puedes aportar uno verosímil y decir de dónde lo sacas. Responde solo con el texto de tu mensaje, sin tu nombre delante ni la hora.`;
 }
 
 function bloquePersona(p: Persona) {
@@ -377,6 +381,21 @@ ${caracter}${idioma}
 Actúa como actuaría esta persona en su primer día: aporta desde lo que sabe hacer de verdad y no inventes experiencia que no tiene; si algo se le escapa, lo dice o pregunta. No es un candidato perfecto ni complaciente: si no está de acuerdo, lo dice con educación. Puede dirigirse a otros por su nombre y comprometerse con tareas concretas.`;
 }
 
+/** Quita nombre u hora que el modelo anteponga, corta en la última frase completa y detecta «PASO». */
+function limpiar(t: string, nombre: string) {
+  let x = t
+    .replace(/^\[?\d{1,2}:\d{2}\]?\s*/, "")
+    .replace(new RegExp(`^${nombre.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*(\\([^)]*\\))?\\s*:\\s*`), "")
+    .replace(/\*\*/g, "")
+    .trim();
+  if (/^PASO\b/i.test(x) || x.length < 2) return "";
+  if (!/[.!?»)]$/.test(x)) {
+    const fin = Math.max(x.lastIndexOf(". "), x.lastIndexOf("? "), x.lastIndexOf("! "));
+    if (fin > 40) x = x.slice(0, fin + 1);
+  }
+  return x;
+}
+
 async function hablarAgente(s: Sala, pid: string, disparo: Mensaje): Promise<Mensaje | null> {
   const p = persona(pid);
   const part = s.participantes.find((x) => x.id === pid)!;
@@ -384,6 +403,8 @@ async function hablarAgente(s: Sala, pid: string, disparo: Mensaje): Promise<Men
   const id = randomUUID().slice(0, 8);
   const minuto = minutoActual(s);
   let empezado = false;
+  let callado = false;
+  let buffer = "";
   const base: Omit<Mensaje, "id"> = { minuto, autor: { tipo: "agente", id: pid, nombre: part.nombre }, texto: "", fuente: "claude", enCurso: true };
   const r = s.respaldo
     ? null
@@ -394,12 +415,23 @@ async function hablarAgente(s: Sala, pid: string, disparo: Mensaje): Promise<Men
           { type: "text", text: bloquePersona(p) },
         ],
         usuario: `Canal #equipo hasta ahora:\n${transcript(s)}\n\nBorrador compartido del entregable:\n${s.borrador.trim() || "(vacío)"}\n\nSon las ${horaSim(minuto)}. Escribe ahora tu siguiente mensaje como ${p.nombre}, reaccionando sobre todo a: «${disparo.texto.slice(0, 300)}» (de ${disparo.autor.nombre}).`,
-        maxTokens: 160,
+        maxTokens: 120,
         onDelta: (t) => {
+          // Se espera a tener unas letras para no enseñar un «PASO».
+          if (callado) return;
           if (!empezado) {
+            buffer += t;
+            if (buffer.trim().length < 6) return;
+            if (/^\s*PASO/i.test(buffer)) {
+              callado = true;
+              return;
+            }
             empezado = true;
+            base.minuto = minutoActual(s);
             s.mensajes.push({ id, ...base });
             emitir(s, { tipo: "mensaje", mensaje: { id, ...base } });
+            emitir(s, { tipo: "delta", id, texto: buffer });
+            return;
           }
           emitir(s, { tipo: "delta", id, texto: t });
         },
@@ -407,11 +439,26 @@ async function hablarAgente(s: Sala, pid: string, disparo: Mensaje): Promise<Men
   sumarUso(s, r?.uso ?? null);
   let texto = r?.texto ?? "";
   // Limpieza por si el modelo antepone su nombre o la hora.
-  texto = texto.replace(new RegExp(`^\\[?\\d{1,2}:\\d{2}\\]?\\s*`), "").replace(new RegExp(`^${part.nombre.replace(".", "\\.")}\\s*:\\s*`), "").trim();
+  texto = limpiar(texto, part.nombre);
+  if (r && !texto) {
+    // El agente ha pasado turno («PASO»): no publica nada.
+    if (s.mensajes.some((m) => m.id === id)) {
+      s.mensajes = s.mensajes.filter((m) => m.id !== id);
+      emitir(s, { tipo: "estado", sala: publica(s) });
+    }
+    emitir(s, { tipo: "escribiendo", nombres: [] });
+    return null;
+  }
   const fuente = texto ? "claude" : "respaldo";
   if (!texto) {
     await espera(1400);
-    texto = respuestaAgenteRespaldo(p, disparo, s.escenario, s.msgsAgentes, s.participantes[0].nombre === "Tú" ? "" : s.participantes[0].nombre.split(" ")[0]);
+    if (s.estado !== "en_curso") {
+      emitir(s, { tipo: "escribiendo", nombres: [] });
+      return null;
+    }
+    base.minuto = minutoActual(s);
+    const usados = s.mensajes.map((m) => m.texto);
+    texto = respuestaAgenteRespaldo(p, disparo, s.escenario, s.msgsAgentes, s.participantes[0].nombre === "Tú" ? "" : s.participantes[0].nombre.split(" ")[0], usados);
   }
   s.msgsAgentes++;
   const final: Mensaje = { id, ...base, texto, fuente, enCurso: false };
@@ -444,10 +491,11 @@ async function hablarPnj(s: Sala, npcId: string, disparo: Mensaje) {
           },
         ],
         usuario: `Canal #equipo hasta ahora:\n${transcript(s, 30)}\n\nSon las ${horaSim(minuto)}. ${disparo.autor.nombre} te acaba de escribir: «${disparo.texto.slice(0, 400)}». Contesta como ${npc.nombre}.`,
-        maxTokens: 140,
+        maxTokens: 110,
         onDelta: (t) => {
           if (!empezado) {
             empezado = true;
+            base.minuto = minutoActual(s);
             s.mensajes.push({ id, ...base });
             emitir(s, { tipo: "mensaje", mensaje: { id, ...base } });
           }
@@ -455,7 +503,8 @@ async function hablarPnj(s: Sala, npcId: string, disparo: Mensaje) {
         },
       });
   sumarUso(s, r?.uso ?? null);
-  const texto = r?.texto || respuestaNpcRespaldo(npcId, s.escenario, disparo.autor.nombre.split(" ")[0]);
+  if (!r?.texto) base.minuto = minutoActual(s);
+  const texto = (r?.texto ? limpiar(r.texto, npc.nombre) : "") || respuestaNpcRespaldo(npcId, s.escenario, disparo.autor.nombre.split(" ")[0]);
   const final: Mensaje = { id, ...base, texto, fuente: r?.texto ? "claude" : "respaldo", enCurso: false };
   const idx = s.mensajes.findIndex((m) => m.id === id);
   if (idx >= 0) s.mensajes[idx] = final;

@@ -1,0 +1,1315 @@
+{
+ "empresa": {
+  "id": "E008",
+  "nombre": "Lumio",
+  "descripcion": "Empresa de software empresarial (SaaS B2B)",
+  "tamano": "Pyme (50-250)"
+ },
+ "rol": "Customer Success Manager",
+ "escenario": {
+  "generadoPor": "claude",
+  "empresaId": "E008",
+  "rol": "Customer Success Manager",
+  "cultura": {
+   "resumen": "Lumio es una pyme de software B2B repartida en varias ciudades, que trabaja en remoto y de forma asíncrona. Valora hablar claro con el cliente, decidir rápido con los datos que hay y asumir la responsabilidad de cada cuenta de principio a fin.",
+   "valores": [
+    "Claridad ante todo",
+    "Cuenta propia, cuenta de todos",
+    "Decidir y aprender"
+   ]
+  },
+  "proyecto": {
+   "nombre": "Plan de rescate Tramia",
+   "contexto": "Tramia Logística lleva ocho meses con Lumio Flow, nuestra plataforma de automatización de pedidos. Solo el 35% de sus usuarios la usa cada semana y la renovación es dentro de 60 días. El cliente amenaza con cancelar y el equipo debe preparar un plan de rescate."
+  },
+  "cliente": {
+   "nombre": "Marcos Ibáñez",
+   "empresa": "Tramia Logística",
+   "cargo": "Director de Operaciones",
+   "situacion": "Su equipo se queja de que la herramienta es lenta de aprender y de que nadie le ha dado seguimiento desde el alta. Tiene que justificar el gasto ante dirección y no quiere más excusas, quiere un plan concreto."
+  },
+  "entregable": {
+   "titulo": "Plan de rescate de 30 días",
+   "descripcion": "Un mensaje en el canal, listo para enviar a Marcos, con el diagnóstico de por qué la adopción es baja y un plan de acción para los próximos 30 días que recupere su confianza y apoye la renovación.",
+   "requisitos": [
+    "Diagnóstico con al menos tres causas probables de la baja adopción",
+    "Plan de 30 días con acciones, responsables y fechas por semana",
+    "Un indicador de éxito medible que se revisará con el cliente al final del plazo",
+    "El plan incluye una acción concreta de formación para los 20 nuevos usuarios del almacén de Valencia"
+   ]
+  },
+  "plazoMin": 180,
+  "npcs": [
+   {
+    "id": "pepa",
+    "nombre": "Pepa Larrondo",
+    "cargo": "Directora de Customer Success",
+    "estilo": "Cercana y directa. Escribe mensajes cortos, da contexto justo y espera que el equipo se organice solo, pero responde enseguida si le preguntan."
+   },
+   {
+    "id": "cliente",
+    "nombre": "Marcos Ibáñez",
+    "cargo": "Director de Operaciones, Tramia Logística",
+    "estilo": "Seco, impaciente y con tono de reproche. Escribe frases cortas, exige fechas y cifras, y amenaza con cancelar si siente que le dan largas o respuestas genéricas."
+   }
+  ],
+  "eventos": [
+   {
+    "minuto": 0,
+    "de": "pepa",
+    "tipo": "inicio",
+    "titulo": "Bienvenida y encargo",
+    "texto": "¡Hola a todos y bienvenidos a Lumio! Hoy os toca un caso real: Tramia Logística usa poco nuestra plataforma y renueva en 60 días. Necesito un plan de rescate de 30 días para enviarle a Marcos, su director de Operaciones. Tenéis 3 horas. ¡Organizaos como veáis!",
+    "requisitoNuevo": null,
+    "id": "ev0_0"
+   },
+   {
+    "minuto": 30,
+    "de": "pepa",
+    "tipo": "peticion",
+    "titulo": "Ayuda con otra cuenta",
+    "texto": "Perdonad la interrupción. Otro cliente, Casa Norte, me pide un resumen de tres líneas de qué hacemos cuando un usuario clave deja la empresa. ¿Alguien me lo escribe rápido aquí en el canal? Luego seguid con lo de Tramia, gracias.",
+    "requisitoNuevo": null,
+    "id": "ev1_30"
+   },
+   {
+    "minuto": 55,
+    "de": "cliente",
+    "tipo": "cliente",
+    "titulo": "Marcos pierde la paciencia",
+    "texto": "Llevo ocho meses pagando por algo que mi gente no usa y nadie de Lumio me ha llamado. Quiero saber qué van a hacer exactamente y cuándo. Si me mandan otro documento genérico, hablo con mi dirección para cancelar.",
+    "requisitoNuevo": null,
+    "id": "ev2_55"
+   },
+   {
+    "minuto": 85,
+    "de": "cliente",
+    "tipo": "cambio",
+    "titulo": "Marcos cambia el alcance",
+    "texto": "Se me olvidó decirlo: la semana que viene entra una plantilla de 20 personas nuevas en el almacén de Valencia. El plan tiene que incluir cómo las vamos a formar desde el primer día, o no me sirve.",
+    "requisitoNuevo": "El plan incluye una acción concreta de formación para los 20 nuevos usuarios del almacén de Valencia",
+    "id": "ev3_85"
+   },
+   {
+    "minuto": 110,
+    "de": "pepa",
+    "tipo": "peticion",
+    "titulo": "Decidid quién presenta",
+    "texto": "Marcos quiere una llamada corta al final para que le presentemos el plan. Decidid entre vosotros quién habla y escribidlo aquí con una frase de motivo. Yo no voy a elegir, quiero ver cómo os ponéis de acuerdo.",
+    "requisitoNuevo": null,
+    "id": "ev4_110"
+   },
+   {
+    "minuto": 135,
+    "de": "pepa",
+    "tipo": "cliente",
+    "titulo": "Aviso de la dirección",
+    "texto": "La dirección de Lumio ha pedido ver el borrador antes de que salga. Pegad aquí una versión aunque no esté perfecta, que os doy feedback en cinco minutos. Es mejor algo enseñable ahora que algo perfecto tarde.",
+    "requisitoNuevo": null,
+    "id": "ev5_135"
+   },
+   {
+    "minuto": 145,
+    "de": "pepa",
+    "tipo": "recordatorio",
+    "titulo": "Quedan 30 minutos",
+    "texto": "Quedan 30 minutos. Revisad que el plan cumple los requisitos, que el tono es el adecuado para Marcos y que el mensaje final está pegado aquí en el canal, listo para enviar. Cuidado con dejar cosas a medias.",
+    "requisitoNuevo": null,
+    "id": "ev6_145"
+   },
+   {
+    "minuto": 175,
+    "de": "pepa",
+    "tipo": "cierre",
+    "titulo": "Tiempo, cerramos",
+    "texto": "Se acabó el tiempo. Dejad aquí la versión final del plan y no toquéis nada más. Gracias por el trabajo de hoy: me ha servido mucho ver cómo os repartís el trabajo y cómo manejáis a un cliente enfadado.",
+    "requisitoNuevo": null,
+    "id": "ev7_175"
+   }
+  ],
+  "dimensiones": [
+   {
+    "id": "impulso",
+    "nombre": "Impulso",
+    "queObservar": "Da el paso sin que se lo pidan, propone y empuja hacia la entrega."
+   },
+   {
+    "id": "liderazgo",
+    "nombre": "Liderazgo",
+    "queObservar": "Organiza al equipo, reparte trabajo, decide cuando hace falta."
+   },
+   {
+    "id": "resolucion",
+    "nombre": "Resolución de problemas",
+    "queObservar": "Entiende el problema real, propone soluciones concretas y priorizadas."
+   },
+   {
+    "id": "adaptabilidad",
+    "nombre": "Adaptabilidad",
+    "queObservar": "Reacciona bien al cambio de requisitos y al cliente enfadado."
+   },
+   {
+    "id": "comunicacion",
+    "nombre": "Comunicación",
+    "queObservar": "Escribe claro y breve, adapta el tono al cliente y al equipo."
+   },
+   {
+    "id": "colaboracion",
+    "nombre": "Colaboración",
+    "queObservar": "Ayuda a otros, reconoce aportaciones y construye sobre ideas ajenas."
+   }
+  ]
+ },
+ "participantes": [
+  {
+   "id": "tu",
+   "nombre": "Jaime",
+   "tipo": "humano",
+   "rol": "Candidato/a a Customer Success Manager"
+  },
+  {
+   "id": "R183",
+   "nombre": "Camille D.",
+   "tipo": "agente",
+   "rol": "Customer Success Manager senior"
+  },
+  {
+   "id": "R169",
+   "nombre": "Jordi R.",
+   "tipo": "agente",
+   "rol": "Senior customer success manager"
+  },
+  {
+   "id": "R153",
+   "nombre": "Rubén C.",
+   "tipo": "agente",
+   "rol": "Account executive en software para inmobiliarias"
+  }
+ ],
+ "estado": "cerrada",
+ "minuto": 149.67533333333333,
+ "msPorMinuto": 3000,
+ "eventosLanzados": [
+  "ev0_0",
+  "ev1_30",
+  "ev2_55",
+  "ev3_85",
+  "ev4_110",
+  "ev5_135",
+  "ev6_145"
+ ],
+ "mensajes": [
+  {
+   "id": "e4fc8fa7",
+   "minuto": 0,
+   "autor": {
+    "tipo": "npc",
+    "id": "pepa",
+    "nombre": "Pepa Larrondo"
+   },
+   "texto": "¡Hola a todos y bienvenidos a Lumio! Hoy os toca un caso real: Tramia Logística usa poco nuestra plataforma y renueva en 60 días. Necesito un plan de rescate de 30 días para enviarle a Marcos, su director de Operaciones. Tenéis 3 horas. ¡Organizaos como veáis!",
+   "fuente": "claude",
+   "eventoId": "ev0_0"
+  },
+  {
+   "id": "7389400e",
+   "minuto": 0.6376666666666667,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Gracias por el caso. Antes de repartir tareas, ¿tenemos ya el dato de uso por rol y los tickets abiertos de Tramia? Propongo que yo saque la lectura del panel de uso y lo deje en el borrador antes de las 09:30.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "1088c168",
+   "minuto": 1.7506666666666666,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "Me sumo. Yo me encargo de revisar los tickets abiertos de Tramia y de qué tipo de fricción son, técnica o de formación, para separar lo que se arregla con configuración de lo que es cosa de enseñar a usar la herramienta.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "1ffcf996",
+   "minuto": 2.9366666666666665,
+   "autor": {
+    "tipo": "agente",
+    "id": "R153",
+    "nombre": "Rubén C."
+   },
+   "texto": "Yo me ofrezco a redactar el mensaje final para Marcos con el tono que pide: directo, con fechas y cifras, sin excusas genéricas. Y propongo que Camille y Jordi me pasen lo que saquen de uso y tickets para ir armándolo con datos reales.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "39dfd19d",
+   "minuto": 3.6646666666666667,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "Camille, yo sí tengo acceso a los tickets abiertos de Tramia, así que de eso me ocupo. Y ojo con cruzar el uso por rol con los tickets, que ahí suele estar la clave.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "651afb97",
+   "minuto": 5.004333333333333,
+   "autor": {
+    "tipo": "humano",
+    "id": "tu",
+    "nombre": "Jaime"
+   },
+   "texto": "Buenos días. Propongo repartirnos: Camille, tú llevas la respuesta a Marcos; Jordi, el diagnóstico de qué ha fallado; Rubén, las acciones con fechas. Yo junto todo en el borrador y marco lo que esté pendiente.",
+   "fuente": "humano"
+  },
+  {
+   "id": "ef0cb4b9",
+   "minuto": 5.525666666666667,
+   "autor": {
+    "tipo": "npc",
+    "id": "cliente",
+    "nombre": "Marcos Ibáñez"
+   },
+   "texto": "Me parece bien el reparto, pero no me sirve un plan sin fechas. Quiero saber ya qué le pasa a mi equipo y cuándo lo arreglan. Si esto es otra promesa genérica, cancelamos la renovación.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "aae26b24",
+   "minuto": 6.364,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Me parece bien el reparto, Jaime. Yo prefiero no quedarme solo con la respuesta a Marcos: si Jordi y Rubén me pasan el diagnóstico y las fechas antes de las 09:30, la redacto ya con cifras reales y la dejo en el borrador para revisar.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "808380a3",
+   "minuto": 7.381333333333333,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "Me sirve el reparto. Yo cruzo uso por rol con los tickets abiertos y te paso el diagnóstico antes de las 09:30, separando lo técnico de lo que es formación. Rubén, las fechas las necesito en días naturales desde hoy, no en semanas.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "97f07461",
+   "minuto": 8.467666666666666,
+   "autor": {
+    "tipo": "agente",
+    "id": "R153",
+    "nombre": "Rubén C."
+   },
+   "texto": "Me parece bien el reparto, Jaime. Yo me encargo de las acciones con fechas, pero necesito que Jordi me diga ya qué fricción es técnica y cuál es formación, porque de eso depende si el plan habla de configurar o de enseñar. Tengo claro que Marcos quiere días naturales, no semanas.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "b162747b",
+   "minuto": 30,
+   "autor": {
+    "tipo": "npc",
+    "id": "pepa",
+    "nombre": "Pepa Larrondo"
+   },
+   "texto": "Perdonad la interrupción. Otro cliente, Casa Norte, me pide un resumen de tres líneas de qué hacemos cuando un usuario clave deja la empresa. ¿Alguien me lo escribe rápido aquí en el canal? Luego seguid con lo de Tramia, gracias.",
+   "fuente": "claude",
+   "eventoId": "ev1_30"
+  },
+  {
+   "id": "4544f660",
+   "minuto": 30.667333333333332,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Pepa, yo me encargo del resumen para Casa Norte y te lo dejo aquí en cuanto esté, antes de volver a Tramia. Jordi, en cuanto tengas el diagnóstico, pásamelo.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "49928486",
+   "minuto": 31.694666666666667,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "Pepa, Camille ya se ha ofrecido al resumen de Casa Norte, así que yo sigo con Tramia. Eso sí, antes de las 09:30 tengo que cruzar uso por rol con tickets, que es donde saldrá lo técnico frente a lo de formación.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "80f00a5b",
+   "minuto": 32.434666666666665,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "Camille, el diagnóstico te lo paso en cuanto cruce uso por rol con tickets, que ya tengo casi. Te aviso si sale algo que cambie las fechas.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "0dd87760",
+   "minuto": 35.33533333333333,
+   "autor": {
+    "tipo": "humano",
+    "id": "tu",
+    "nombre": "Jaime"
+   },
+   "texto": "Pepa, me encargo yo de eso en 15 minutos para que el resto no pare.",
+   "fuente": "humano"
+  },
+  {
+   "id": "eba9542a",
+   "minuto": 35.871,
+   "autor": {
+    "tipo": "npc",
+    "id": "pepa",
+    "nombre": "Pepa Larrondo"
+   },
+   "texto": "Jaime, perfecto, pero que sea un resumen de tres líneas y no un informe. Camille, si Jaime ya lo lleva, tú céntrate en Tramia con Jordi. Gracias.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "b70de7bd",
+   "minuto": 36.76433333333333,
+   "autor": {
+    "tipo": "agente",
+    "id": "R153",
+    "nombre": "Rubén C."
+   },
+   "texto": "Jaime, ojo con los 15 minutos: Pepa quiere tres líneas, no un informe. Y para Tramia, Jordi, necesito el diagnóstico técnico frente a formación antes de escribir las fechas.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "9f2d7150",
+   "minuto": 37.63166666666667,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "Rubén, el diagnóstico te lo paso en cuanto cruce uso por rol con tickets, que ya casi está. Yo no tengo aún clara la separación técnica frente a formación, así que no te doy una cifra todavía. Lo que sí te digo: si hay un bloque grande de usuarios que nunca completó el alta, eso es formación y no configuración.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "fa03da4c",
+   "minuto": 55,
+   "autor": {
+    "tipo": "npc",
+    "id": "cliente",
+    "nombre": "Marcos Ibáñez"
+   },
+   "texto": "Llevo ocho meses pagando por algo que mi gente no usa y nadie de Lumio me ha llamado. Quiero saber qué van a hacer exactamente y cuándo. Si me mandan otro documento genérico, hablo con mi dirección para cancelar.",
+   "fuente": "claude",
+   "eventoId": "ev2_55"
+  },
+  {
+   "id": "e605c326",
+   "minuto": 55.55766666666667,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Marcos, tiene razón en lo de la llamada: nadie de Lumio le ha dado seguimiento y eso no debió pasar. Le propongo una llamada hoy con Pepa y conmigo, y que le enviemos antes de mediodía el plan con fechas concretas. Jordi, ¿cuántos usuarios nunca completaron el alta? Con esa cifra cerramos la primera semana.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "54c82bd1",
+   "minuto": 56.657333333333334,
+   "autor": {
+    "tipo": "agente",
+    "id": "R153",
+    "nombre": "Rubén C."
+   },
+   "texto": "Marcos, tiene toda la razón en lo de la llamada, y eso no debió pasar. Propongo que el plan salga con fechas en días naturales desde hoy, y que la primera semana la cerremos con la cifra de Jordi de usuarios sin alta completada, que es la que decide qué es formación.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "1429cc9d",
+   "minuto": 57.736333333333334,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "Marcos, tiene razón en lo de la llamada, eso no debió pasar. Jordi, aquí: el cruce de uso por rol con tickets aún no lo tengo cerrado, así que no le doy cifras sin verificar. Lo que sí le digo: si gran parte de sus usuarios nunca completó el alta, eso es formación y no configuración, y lo tratamos así.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "f5d4d75d",
+   "minuto": 60.33533333333333,
+   "autor": {
+    "tipo": "humano",
+    "id": "tu",
+    "nombre": "Jaime"
+   },
+   "texto": "Marcos, soy Jaime. Tienes razón: te hemos dado respuestas genéricas. Desde hoy soy tu contacto y antes de las 12:00 te enviamos el plan con responsables y fechas.",
+   "fuente": "humano"
+  },
+  {
+   "id": "ebadb820",
+   "minuto": 60.980666666666664,
+   "autor": {
+    "tipo": "npc",
+    "id": "cliente",
+    "nombre": "Marcos Ibáñez"
+   },
+   "texto": "Jaime, bien. Pero llevo desde las 09:55 esperando y aún no tengo ni una fecha. Quiero el plan a las 12:00 con responsables y días concretos, o hablo con mi dirección hoy mismo.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "426ad42c",
+   "minuto": 61.794,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Jaime, buena decisión asumir el contacto, pero para cumplir las 12:00 necesitamos que alguien cierre el borrador ya. Propongo que a las 11:15 ponga en el canal los responsables con fecha de cada acción y lo que aún esté pendiente.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "0eedf45a",
+   "minuto": 62.54366666666667,
+   "autor": {
+    "tipo": "agente",
+    "id": "R153",
+    "nombre": "Rubén C."
+   },
+   "texto": "Camille, me parece bien lo de las 11:15, pero que no sea a las 11:15 sino ya: Jaime, pásame el borrador vacío y yo abro las acciones con fechas en días naturales ahora mismo. Así Jordi solo tiene que meter la cifra de usuarios sin alta.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "39a4877e",
+   "minuto": 85,
+   "autor": {
+    "tipo": "npc",
+    "id": "cliente",
+    "nombre": "Marcos Ibáñez"
+   },
+   "texto": "Se me olvidó decirlo: la semana que viene entra una plantilla de 20 personas nuevas en el almacén de Valencia. El plan tiene que incluir cómo las vamos a formar desde el primer día, o no me sirve.",
+   "fuente": "claude",
+   "eventoId": "ev3_85"
+  },
+  {
+   "id": "a99c5ef5",
+   "minuto": 85.57033333333334,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "Marcos, con 20 personas nuevas en Valencia la semana que viene, la formación va en el plan desde el día 1, no como añadido. Jaime, pásame el borrador: yo redacto el bloque de onboarding de Valencia con fechas en días naturales y la cifra de usuarios sin alta en cuanto la cruce.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "8cc88735",
+   "minuto": 86.714,
+   "autor": {
+    "tipo": "agente",
+    "id": "R153",
+    "nombre": "Rubén C."
+   },
+   "texto": "Marcos, lo de Valencia cambia el plan: si entran 20 personas la semana que viene, la formación arranca el día 1 con ellas, no después. Jordi, cuando cruces los usuarios sin alta, separa cuántos son del almacén actual y cuántos son del grupo nuevo. Jaime, pásame el borrador y abro yo el bloque de Valencia con días naturales.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "75191dd3",
+   "minuto": 90.34233333333333,
+   "autor": {
+    "tipo": "humano",
+    "id": "tu",
+    "nombre": "Jaime"
+   },
+   "texto": "Lo metemos en el plan. Rubén, ¿puedes encajarlo en el calendario? Si no tenemos el dato exacto, damos un rango y explicamos de dónde sale.",
+   "fuente": "humano"
+  },
+  {
+   "id": "e1fff032",
+   "minuto": 91.01366666666667,
+   "autor": {
+    "tipo": "agente",
+    "id": "R153",
+    "nombre": "Rubén C."
+   },
+   "texto": "Jaime, sí, lo encajo. Pero el rango sin fuente no le sirve a Marcos: prefiero que Jordi nos dé ya el número de usuarios sin alta del almacén actual y calcular Valencia sobre la plantilla real de 20. Yo abro el calendario en días naturales desde hoy y dejo el bloque de Valencia con la fecha del día 1 marcada.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "3442bdfe",
+   "minuto": 92.231,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Jaime, no des un rango sin fuente: Marcos ya ha pillado que le damos largas. Jordi, ¿me confirmas la cifra de usuarios sin alta del almacén actual? Con eso calculo Valencia sobre las 20 personas reales y te paso el bloque de formación en 10 minutos.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "361eb284",
+   "minuto": 110,
+   "autor": {
+    "tipo": "npc",
+    "id": "pepa",
+    "nombre": "Pepa Larrondo"
+   },
+   "texto": "Marcos quiere una llamada corta al final para que le presentemos el plan. Decidid entre vosotros quién habla y escribidlo aquí con una frase de motivo. Yo no voy a elegir, quiero ver cómo os ponéis de acuerdo.",
+   "fuente": "claude",
+   "eventoId": "ev4_110"
+  },
+  {
+   "id": "81f4d193",
+   "minuto": 110.61933333333333,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "Propongo que hable Camille: es quien ha llevado la respuesta a Marcos desde el principio y ya le ha dado la cara en la llamada de las 09:55. Yo no le puedo dar aún la cifra de usuarios sin alta sin verificarla, así que mejor que Camille hable con el plan cerrado y yo le paso el cruce en cuanto lo tenga.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "fe0a9fad",
+   "minuto": 111.75866666666667,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Yo hablo con Marcos, pero solo si antes cerramos la cifra de usuarios sin alta: sin ella no le presento fechas. Jordi, dame el dato a las 11:15 como muy tarde, o lo presento yo con el rango y su fuente.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "27493dbe",
+   "minuto": 112.496,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Jordi, acepto hablar con Marcos, pero no voy a presentarle fechas sin la cifra verificada. Si a las 11:15 no tenemos el cruce, lo digo tal cual y pongo el día en que llega. Rubén, deja el bloque de Valencia listo con esa fecha pendiente.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "f301a674",
+   "minuto": 115.33533333333334,
+   "autor": {
+    "tipo": "humano",
+    "id": "tu",
+    "nombre": "Jaime"
+   },
+   "texto": "Propongo que lo presente Camille, que ya ha hablado con Marcos; yo le preparo los datos y Jordi apoya con el diagnóstico.",
+   "fuente": "humano"
+  },
+  {
+   "id": "cd37b9d1",
+   "minuto": 115.796,
+   "autor": {
+    "tipo": "npc",
+    "id": "cliente",
+    "nombre": "Marcos Ibáñez"
+   },
+   "texto": "Vale, Camille me llamó a las 09:55 y me ha dado la cara. Pero quiero ver el plan con fechas antes de la llamada, no después. ¿A qué hora lo tengo?",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "8ef828cd",
+   "minuto": 116.499,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Jaime, acepto presentarlo, pero el plan sale antes de la llamada y sin la cifra de Jordi no hay fechas. Marcos lo pidió a las 12:00: le decimos esa hora exacta y que la cifra llega a las 11:15.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "b2848a35",
+   "minuto": 117.63566666666667,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "De acuerdo con que lo presente Camille, pero Jaime, no le prometas al cliente un diagnóstico que no tenemos. Yo cierro el cruce de uso por rol con tickets y te paso la cifra de usuarios sin alta antes de las 11:15, con la fuente.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "a3c03bff",
+   "minuto": 135,
+   "autor": {
+    "tipo": "npc",
+    "id": "pepa",
+    "nombre": "Pepa Larrondo"
+   },
+   "texto": "La dirección de Lumio ha pedido ver el borrador antes de que salga. Pegad aquí una versión aunque no esté perfecta, que os doy feedback en cinco minutos. Es mejor algo enseñable ahora que algo perfecto tarde.",
+   "fuente": "claude",
+   "eventoId": "ev5_135"
+  },
+  {
+   "id": "4f4d75e7",
+   "minuto": 135.704,
+   "autor": {
+    "tipo": "agente",
+    "id": "R153",
+    "nombre": "Rubén C."
+   },
+   "texto": "Pepa, el borrador tiene un fallo grave antes de enseñarlo: pone «hipótesis de Jordi» sin cifras y, encima, «formación para los 20 de Valencia» en dos semanas, cuando entran la semana que viene. Lo corrijo ya: Valencia el día 1 con fecha exacta, y el bloque de fechas en días naturales. Jordi, la cifra de usuarios sin alta sigue pendiente; la marco como tal en el borrador, no la invento.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "5be8ad06",
+   "minuto": 136.88033333333334,
+   "autor": {
+    "tipo": "agente",
+    "id": "R169",
+    "nombre": "Jordi R."
+   },
+   "texto": "Pepa, el borrador no está listo para enseñar: la cifra de usuarios sin alta sigue sin verificar y el texto dice «hipótesis de Jordi» sin datos detrás. Mejor que vea el esqueleto con el hueco marcado que una cifra inventada. Jordi, en cuanto cierre el cruce uso por rol con tickets te paso el número y la fuente, y lo meto yo en el diagnóstico.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "d701c310",
+   "minuto": 138.02633333333333,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Pepa, de acuerdo con lo de enseñarlo ya, pero le falta algo importante: el borrador dice «Antes de dos semanas» para la formación cuando Valencia entra la semana que viene. Lo corrijo ahora y dejo marcada la cifra de usuarios sin alta como pendiente, sin inventarla.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "f9ca3b8e",
+   "minuto": 145,
+   "autor": {
+    "tipo": "npc",
+    "id": "pepa",
+    "nombre": "Pepa Larrondo"
+   },
+   "texto": "Quedan 30 minutos. Revisad que el plan cumple los requisitos, que el tono es el adecuado para Marcos y que el mensaje final está pegado aquí en el canal, listo para enviar. Cuidado con dejar cosas a medias.",
+   "fuente": "claude",
+   "eventoId": "ev6_145"
+  },
+  {
+   "id": "5e6e9754",
+   "minuto": 145.57966666666667,
+   "autor": {
+    "tipo": "agente",
+    "id": "R153",
+    "nombre": "Rubén C."
+   },
+   "texto": "Pepa, el borrador sigue a medias: «Qué ha fallado» es una hipótesis sin cifras, y el plan no tiene fechas en días naturales. Yo corrijo las acciones ya y Valencia el día 1 con fecha exacta. Jordi, sin la cifra de usuarios sin alta no pongo porcentajes; la dejo marcada como pendiente.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "f53dd91f",
+   "minuto": 146.766,
+   "autor": {
+    "tipo": "agente",
+    "id": "R183",
+    "nombre": "Camille D."
+   },
+   "texto": "Pepa, de acuerdo, pero el borrador tiene tres cosas a medias que no podemos mandar a Marcos: sigue sin la cifra de usuarios sin alta, las fechas no están en días naturales y el \"Qué ha fallado\" es una hipótesis sin datos. Jordi, cuando cierres el cruce, mételo tú en el diagnóstico con la fuente. Jaime, reescribo yo ya el bloque de formación con Valencia el día 1.",
+   "fuente": "claude",
+   "enCurso": false
+  },
+  {
+   "id": "66edf308",
+   "minuto": 149.67533333333333,
+   "autor": {
+    "tipo": "sistema",
+    "id": "sistema",
+    "nombre": "Día Uno"
+   },
+   "texto": "Jaime ha entregado «Plan de rescate de 30 días» a las 11:29.",
+   "fuente": "guion"
+  },
+  {
+   "id": "23721a25",
+   "minuto": 149.67533333333333,
+   "autor": {
+    "tipo": "npc",
+    "id": "pepa",
+    "nombre": "Pepa Larrondo"
+   },
+   "texto": "Recibido. Gracias, equipo: ha sido un primer día intenso. Os escribimos pronto.",
+   "fuente": "guion"
+  }
+ ],
+ "borrador": "Hola, Marcos:\n\nTienes razón en que hasta ahora te hemos dado respuestas genéricas. Desde hoy tu contacto soy yo, Jaime, y este es el plan del equipo.\n\nQué ha fallado (hipótesis de Jordi, a confirmar con datos esta semana): el problema técnico que nos has contado, falta de formación de los usuarios y que nadie te daba seguimiento.\n\nQué haremos:\n1. Esta semana: diagnóstico con datos y llamada de seguimiento (Jordi).\n2. Antes de dos semanas: formación para tu equipo (Camille).\n3. Cada lunes: informe de uso con dos indicadores (usuarios activos y tareas completadas) (Rubén).\n\nCifras: damos un rango hasta tener el dato exacto, y te decimos de dónde sale.\n\nLo que comprobamos antes de enviar:\n- Diagnóstico con al menos tres causas probables de la baja adopción\n- Plan de 30 días con acciones, responsables y fechas por semana\n- Un indicador de éxito medible que se revisará con el cliente al final del plazo\n- El plan incluye una acción concreta de formación para los 20 nuevos usuarios del almacén de Valencia\n\nUn saludo,\nJaime",
+ "entregadoMin": 149.67533333333333,
+ "informe": {
+  "generadoPor": "claude",
+  "modelo": "claude-opus-5-5",
+  "cohorteFuente": "claude",
+  "resumen": "El equipo se organizó rápido y gestionó con empatía el enfado de Marcos, pero se atascó esperando una cifra de Jordi que nunca llegó y entregó a las 11:29 un borrador débil: sin fechas en días naturales, con la formación a dos semanas cuando Valencia entra la semana siguiente y una lista de requisitos pegada como si se hubieran cumplido. Camille fue la más sólida con el cliente y en la coordinación; Rubén detectó los fallos del borrador pero no llegó a corregirlos, y Jaime repartió y asumió el contacto aunque firmó un entregable incumplido.",
+  "candidatos": [
+   {
+    "id": "tu",
+    "nombre": "Jaime",
+    "puntuaciones": [
+     {
+      "dimension": "impulso",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "Pepa, me encargo yo de eso en 15 minutos para que el resto no pare.",
+        "comentario": "Asume la interrupción de Casa Norte para liberar al equipo, aunque no consta en el canal que llegara a entregarla.",
+        "minuto": 35.33533333333333,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "liderazgo",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "Camille, tú llevas la respuesta a Marcos; Jordi, el diagnóstico de qué ha fallado; Rubén, las acciones con fechas.",
+        "comentario": "Hace un reparto claro y temprano que el equipo acepta.",
+        "minuto": 5.004333333333333,
+        "verificada": true
+       },
+       {
+        "cita": "Propongo que lo presente Camille, que ya ha hablado con Marcos; yo le preparo los datos",
+        "comentario": "Respalda una decisión razonable sobre quién presenta, aunque la propuesta ya la había hecho Jordi.",
+        "minuto": 115.33533333333334,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "resolucion",
+      "nota": 2,
+      "evidencias": [
+       {
+        "cita": "Si no tenemos el dato exacto, damos un rango y explicamos de dónde sale.",
+        "comentario": "Ofrece una salida práctica al bloqueo del dato, pero el borrador final no incluye ningún rango ni las fechas exigidas.",
+        "minuto": 90.34233333333333,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "adaptabilidad",
+      "nota": 2,
+      "evidencias": [
+       {
+        "cita": "Lo metemos en el plan. Rubén, ¿puedes encajarlo en el calendario?",
+        "comentario": "Acepta el cambio de Valencia, pero lo delega y el entregable final pone la formación a dos semanas, tarde para los 20 nuevos usuarios.",
+        "minuto": 90.34233333333333,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "comunicacion",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "Tienes razón: te hemos dado respuestas genéricas. Desde hoy soy tu contacto",
+        "comentario": "Tono directo y responsable con un cliente enfadado.",
+        "minuto": 60.33533333333333,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "colaboracion",
+      "nota": 2,
+      "evidencias": [
+       {
+        "cita": "Yo junto todo en el borrador y marco lo que esté pendiente.",
+        "comentario": "Se compromete a integrar el trabajo de todos, pero no responde cuando Rubén y Jordi le piden el borrador.",
+        "minuto": 5.004333333333333,
+        "verificada": true
+       }
+      ]
+     }
+    ],
+    "fortalezas": [
+     "Toma la iniciativa de repartir tareas al inicio.",
+     "Asume el contacto con el cliente con un tono adecuado."
+    ],
+    "riesgos": [
+     "Firma un entregable que no cumple los requisitos y aun así los da por comprobados.",
+     "Ignora las peticiones del equipo para compartir el borrador."
+    ],
+    "recomendacion": "dudas",
+    "justificacion": "Muestra buena actitud de coordinación y trato con el cliente. Sin embargo, el entregable que firmó tiene fallos graves y su seguimiento fue escaso.",
+    "senales": {
+     "mensajes": 5,
+     "reaccionMediaMin": 5.3,
+     "eventosRespondidos": 5,
+     "eventosTotales": 7,
+     "menciones": 5
+    }
+   },
+   {
+    "id": "R183",
+    "nombre": "Camille D.",
+    "puntuaciones": [
+     {
+      "dimension": "impulso",
+      "nota": 4,
+      "evidencias": [
+       {
+        "cita": "Propongo que yo saque la lectura del panel de uso y lo deje en el borrador antes de las 09:30.",
+        "comentario": "Se ofrece de entrada con un plazo concreto.",
+        "minuto": 0.6376666666666667,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "liderazgo",
+      "nota": 4,
+      "evidencias": [
+       {
+        "cita": "Si a las 11:15 no tenemos el cruce, lo digo tal cual y pongo el día en que llega.",
+        "comentario": "Fija una regla de decisión para desbloquear al equipo.",
+        "minuto": 112.496,
+        "verificada": true
+       },
+       {
+        "cita": "Propongo que a las 11:15 ponga en el canal los responsables con fecha de cada acción",
+        "comentario": "Marca un hito concreto para cerrar el borrador a tiempo.",
+        "minuto": 61.794,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "resolucion",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "sigue sin la cifra de usuarios sin alta, las fechas no están en días naturales y el \"Qué ha fallado\" es una hipótesis",
+        "comentario": "Identifica con precisión las carencias del borrador, aunque no llega a corregirlas antes de la entrega.",
+        "minuto": 146.766,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "adaptabilidad",
+      "nota": 4,
+      "evidencias": [
+       {
+        "cita": "Marcos, tiene razón en lo de la llamada: nadie de Lumio le ha dado seguimiento y eso no debió pasar.",
+        "comentario": "Reconoce el fallo y propone una llamada ese mismo día ante el cliente enfadado.",
+        "minuto": 55.55766666666667,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "comunicacion",
+      "nota": 4,
+      "evidencias": [
+       {
+        "cita": "Le propongo una llamada hoy con Pepa y conmigo, y que le enviemos antes de mediodía el plan",
+        "comentario": "Mensaje concreto y orientado a calmar al cliente con compromisos verificables.",
+        "minuto": 55.55766666666667,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "colaboracion",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "Jaime, buena decisión asumir el contacto, pero para cumplir las 12:00 necesitamos que alguien cierre el borrador ya.",
+        "comentario": "Reconoce la aportación de otro y empuja al equipo hacia el cierre.",
+        "minuto": 61.794,
+        "verificada": true
+       }
+      ]
+     }
+    ],
+    "fortalezas": [
+     "Gestiona al cliente enfadado con empatía y compromisos concretos.",
+     "Detecta y nombra con precisión los fallos del borrador."
+    ],
+    "riesgos": [
+     "Condiciona demasiado el avance a una cifra que no llega.",
+     "Anuncia correcciones que no se reflejan en el entregable final."
+    ],
+    "recomendacion": "avanzar",
+    "justificacion": "Es la candidata más completa en trato con el cliente y coordinación. Debe vigilarse que convierta sus diagnósticos en cambios ejecutados.",
+    "senales": {
+     "mensajes": 11,
+     "reaccionMediaMin": 2.2,
+     "eventosRespondidos": 7,
+     "eventosTotales": 7,
+     "menciones": 10
+    }
+   },
+   {
+    "id": "R169",
+    "nombre": "Jordi R.",
+    "puntuaciones": [
+     {
+      "dimension": "impulso",
+      "nota": 2,
+      "evidencias": [
+       {
+        "cita": "Yo me encargo de revisar los tickets abiertos de Tramia y de qué tipo de fricción son",
+        "comentario": "Se ofrece pronto, pero no entrega la cifra comprometida en toda la sesión.",
+        "minuto": 1.7506666666666666,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "liderazgo",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "Propongo que hable Camille: es quien ha llevado la respuesta a Marcos desde el principio",
+        "comentario": "Propone primero quién presenta y lo justifica bien.",
+        "minuto": 110.61933333333333,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "resolucion",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "si hay un bloque grande de usuarios que nunca completó el alta, eso es formación y no configuración.",
+        "comentario": "Plantea un criterio útil para separar causas, aunque sin datos que lo respalden.",
+        "minuto": 37.63166666666667,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "adaptabilidad",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "con 20 personas nuevas en Valencia la semana que viene, la formación va en el plan desde el día 1",
+        "comentario": "Integra bien el cambio de alcance en el plan.",
+        "minuto": 85.57033333333334,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "comunicacion",
+      "nota": 2,
+      "evidencias": [
+       {
+        "cita": "Jordi, aquí: el cruce de uso por rol con tickets aún no lo tengo cerrado",
+        "comentario": "Responde al cliente enfadado con un estado interno sin fecha, lo que no le da seguridad.",
+        "minuto": 57.736333333333334,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "colaboracion",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "Mejor que vea el esqueleto con el hueco marcado que una cifra inventada.",
+        "comentario": "Protege la calidad del trabajo común, aunque él mismo es el cuello de botella.",
+        "minuto": 136.88033333333334,
+        "verificada": true
+       }
+      ]
+     }
+    ],
+    "fortalezas": [
+     "Rigor: se niega a inventar cifras.",
+     "Buen criterio para separar lo técnico de la formación."
+    ],
+    "riesgos": [
+     "No cumple su compromiso clave y bloquea al equipo.",
+     "Repite mensajes de estado sin avance real."
+    ],
+    "recomendacion": "dudas",
+    "justificacion": "Su criterio es sólido, pero no entregó lo comprometido y frenó al equipo. En un rol con un cliente a punto de cancelar, eso pesa mucho.",
+    "senales": {
+     "mensajes": 11,
+     "reaccionMediaMin": 1.5,
+     "eventosRespondidos": 6,
+     "eventosTotales": 7,
+     "menciones": 10
+    }
+   },
+   {
+    "id": "R153",
+    "nombre": "Rubén C.",
+    "puntuaciones": [
+     {
+      "dimension": "impulso",
+      "nota": 4,
+      "evidencias": [
+       {
+        "cita": "Jaime, pásame el borrador vacío y yo abro las acciones con fechas en días naturales ahora mismo.",
+        "comentario": "Empuja a avanzar sin esperar al hito de las 11:15.",
+        "minuto": 62.54366666666667,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "liderazgo",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "Jordi, cuando cruces los usuarios sin alta, separa cuántos son del almacén actual y cuántos son del grupo nuevo.",
+        "comentario": "Da instrucciones concretas que ordenan el análisis.",
+        "minuto": 86.714,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "resolucion",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "pone «hipótesis de Jordi» sin cifras y, encima, «formación para los 20 de Valencia» en dos semanas",
+        "comentario": "Detecta el fallo más grave del borrador, aunque no consigue corregirlo antes de la entrega.",
+        "minuto": 135.704,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "adaptabilidad",
+      "nota": 4,
+      "evidencias": [
+       {
+        "cita": "si entran 20 personas la semana que viene, la formación arranca el día 1 con ellas, no después.",
+        "comentario": "Reajusta el plan de inmediato ante el cambio de alcance.",
+        "minuto": 86.714,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "comunicacion",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "Propongo que el plan salga con fechas en días naturales desde hoy",
+        "comentario": "Escribe de forma clara y alineada con lo que pide el cliente.",
+        "minuto": 56.657333333333334,
+        "verificada": true
+       }
+      ]
+     },
+     {
+      "dimension": "colaboracion",
+      "nota": 3,
+      "evidencias": [
+       {
+        "cita": "Así Jordi solo tiene que meter la cifra de usuarios sin alta.",
+        "comentario": "Plantea el trabajo para facilitar la aportación de un compañero.",
+        "minuto": 62.54366666666667,
+        "verificada": true
+       }
+      ]
+     }
+    ],
+    "fortalezas": [
+     "Se adapta rápido al cambio de requisitos.",
+     "Revisa con criterio el borrador antes de enseñarlo."
+    ],
+    "riesgos": [
+     "Anuncia correcciones que no llegan al entregable.",
+     "Se apoya en datos ajenos en lugar de buscar alternativas."
+    ],
+    "recomendacion": "dudas",
+    "justificacion": "Tiene buen impulso y ojo crítico para revisar. Le faltó ejecutar a tiempo lo que había detectado.",
+    "senales": {
+     "mensajes": 9,
+     "reaccionMediaMin": 2.4,
+     "eventosRespondidos": 6,
+     "eventosTotales": 7,
+     "menciones": 9
+    }
+   }
+  ],
+  "cohortes": [
+   {
+    "id": "tu",
+    "nombre": "Jaime",
+    "comoTrabajaste": "Asumiste pronto el contacto con Marcos y te ofreciste a cubrir lo de Casa Norte para que el resto no parase, y eso se agradece. Pero el borrador que entregaste a las 11:29 seguía con lo que el equipo señaló como fallos (hipótesis sin cifras, formación en dos semanas, sin días naturales) y no cumplía los requisitos que tú mismo listabas.",
+    "conexiones": [
+     {
+      "conId": "R183",
+      "nombre": "Camille D.",
+      "porQue": "Camille detectó a las 11:18 que la formación 'antes de dos semanas' no encajaba con Valencia y avisó de que no se daba un rango sin fuente. Los dos queréis entrar en Lumio.",
+      "enComun": [
+       "Los dos queréis entrar en Lumio"
+      ],
+      "borradorMensaje": "Hola, Camille: soy Jaime, de la simulación de Lumio. Me quedo con tu aviso de no dar rangos sin fuente y de que Valencia entraba la semana siguiente. ¿Te apetece una llamada de 15 minutos para que me cuentes cómo habrías cerrado el plan para Marcos?"
+     },
+     {
+      "conId": "R169",
+      "nombre": "Jordi R.",
+      "porQue": "Jordi insistió en separar lo técnico de lo que es formación y se negó a dar cifras sin verificar, aunque eso dejó el diagnóstico sin cerrar. Los dos queréis entrar en Lumio.",
+      "enComun": [
+       "Los dos queréis entrar en Lumio"
+      ],
+      "borradorMensaje": "Hola, Jordi: soy Jaime, de la simulación de Lumio. Me llevo tu insistencia en no dar cifras sin verificar y en separar configuración de formación. ¿Podríamos hablar 15 minutos y me explicas cómo cruzas uso por rol con tickets en una cuenta real?"
+     }
+    ]
+   },
+   {
+    "id": "R183",
+    "nombre": "Camille D.",
+    "comoTrabajaste": "Fuiste la más constante: diste la cara ante Marcos a las 09:55, pediste fuentes para cada cifra y detectaste que la formación no llegaba a tiempo para Valencia. Te faltó empujar más para que el borrador final se cerrase antes de las 11:29.",
+    "conexiones": [
+     {
+      "conId": "R169",
+      "nombre": "Jordi R.",
+      "porQue": "Jordi cuidó la separación entre problema técnico y de formación y no soltó cifras sin verificar, algo que encaja con tu exigencia de datos. Los dos vivís en Barcelona, y tú ofreces mentoría mientras él busca aprender de gente de su sector.",
+      "enComun": [
+       "Empresas objetivo en común: Lumio",
+       "Los dos vivís en Barcelona",
+       "Tú ofreces «Mentoría en mi campo» y Jordi R. busca «Aprender de gente de mi sector»"
+      ],
+      "borradorMensaje": "Hola, Jordi: soy Camille, de la simulación de Lumio. Me gustó que no soltaras una cifra sin verificar aunque hubiera presión. Como los dos estamos en Barcelona, ¿tomamos un café y te cuento cómo enfoco yo los diagnósticos de adopción?"
+     },
+     {
+      "conId": "R153",
+      "nombre": "Rubén C.",
+      "porQue": "Rubén cazó que el borrador ponía la formación de Valencia en dos semanas y se ofreció a corregirlo con fechas en días naturales. Tenéis Rutalia y Lumio como empresas objetivo, él puede presentarte a gente y tú le puedes preparar entrevistas.",
+      "enComun": [
+       "Empresas objetivo en común: Rutalia, Lumio",
+       "Rubén C. ofrece «Presentar a gente de mi red» y tú buscas «Cambiar de trabajo»",
+       "Tú ofreces «Preparar entrevistas» y Rubén C. busca «Cambiar de trabajo»",
+       "Perfiles complementarios: Customer Success Manager senior y Account executive en software para inmobiliarias"
+      ],
+      "borradorMensaje": "Hola, Rubén: soy Camille, de la simulación de Lumio. Me fijé en cómo insistías en las fechas en días naturales y en el bloque de Valencia. Si te sirve, te ayudo a preparar entrevistas para Lumio o Rutalia en una llamada de 15 minutos. ¿Cuándo te va bien?"
+     }
+    ]
+   },
+   {
+    "id": "R169",
+    "nombre": "Jordi R.",
+    "comoTrabajaste": "Tu criterio de separar fricción técnica y de formación fue clave, y fuiste honesto al no dar cifras sin verificar. Pero prometiste el cruce varias veces (antes de las 09:30, antes de las 11:15) y nunca llegó, así que el plan se quedó sin su dato central.",
+    "conexiones": [
+     {
+      "conId": "R183",
+      "nombre": "Camille D.",
+      "porQue": "Camille asumió la llamada con Marcos y fue la que más empujó para corregir el borrador antes de enviarlo. Los dos vivís en Barcelona, ella ofrece mentoría y tú buscas aprender de gente de tu sector.",
+      "enComun": [
+       "Empresas objetivo en común: Lumio",
+       "Los dos vivís en Barcelona",
+       "Camille D. ofrece «Mentoría en mi campo» y tú buscas «Aprender de gente de mi sector»"
+      ],
+      "borradorMensaje": "Hola, Camille: soy Jordi, de la simulación de Lumio. Gracias por dar la cara con Marcos a las 09:55 y por revisar tan de cerca el borrador. Me vendría bien tu mentoría. ¿Quedamos en Barcelona para un café y me cuentas cómo gestionas esas llamadas?"
+     },
+     {
+      "conId": "R153",
+      "nombre": "Rubén C.",
+      "porQue": "Rubén ordenó las fechas en días naturales y detectó el fallo de Valencia en el borrador. Él ofrece mentoría en su campo y tú buscas aprender de gente de tu sector, y vuestros perfiles se complementan.",
+      "enComun": [
+       "Empresas objetivo en común: Lumio",
+       "Rubén C. ofrece «Mentoría en mi campo» y tú buscas «Aprender de gente de mi sector»",
+       "Perfiles complementarios: Senior customer success manager y Account executive en software para inmobiliarias"
+      ],
+      "borradorMensaje": "Hola, Rubén: soy Jordi, de la simulación de Lumio. Me fijé en cómo convertías cada petición de Marcos en fechas concretas, en días naturales. Me gustaría aprender cómo lo haces desde ventas. ¿Hacemos una llamada de 15 minutos esta semana?"
+     }
+    ]
+   },
+   {
+    "id": "R153",
+    "nombre": "Rubén C.",
+    "comoTrabajaste": "Fuiste muy ágil en convertir lo que pedía Marcos en acciones con fechas en días naturales y cazaste a las 11:15 el error de Valencia. Pero pediste el borrador varias veces y lo importante se quedó pendiente de la cifra de Jordi.",
+    "conexiones": [
+     {
+      "conId": "R183",
+      "nombre": "Camille D.",
+      "porQue": "Camille cerró la comunicación con Marcos y dio la cara sin prometer fechas que no podía sostener. Compartís Rutalia y Lumio como objetivo, tú puedes presentarle a gente de tu red y ella te puede preparar entrevistas.",
+      "enComun": [
+       "Empresas objetivo en común: Lumio, Rutalia",
+       "Camille D. ofrece «Preparar entrevistas» y tú buscas «Cambiar de trabajo»",
+       "Tú ofreces «Presentar a gente de mi red» y Camille D. busca «Cambiar de trabajo»",
+       "Perfiles complementarios: Account executive en software para inmobiliarias y Customer Success Manager senior"
+      ],
+      "borradorMensaje": "Hola, Camille: soy Rubén, de la simulación de Lumio. Me quedo con tu forma de hablar con Marcos sin prometer fechas sin cifra. Te propongo una llamada de 15 minutos: tú me ayudas a preparar entrevistas y yo te presento a gente de mi red."
+     },
+     {
+      "conId": "R169",
+      "nombre": "Jordi R.",
+      "porQue": "Jordi dejó claro que la formación era lo que había que enseñar y no solo configurar, aunque le faltó cerrar el dato. Él busca aprender de gente de su sector y tú ofreces mentoría en tu campo.",
+      "enComun": [
+       "Empresas objetivo en común: Lumio",
+       "Tú ofreces «Mentoría en mi campo» y Jordi R. busca «Aprender de gente de mi sector»",
+       "Perfiles complementarios: Account executive en software para inmobiliarias y Senior customer success manager"
+      ],
+      "borradorMensaje": "Hola, Jordi: soy Rubén, de la simulación de Lumio. Tu forma de separar fricción técnica y de formación me ayudó a ordenar las acciones. Si te va bien, te cuento en 15 minutos cómo planteo yo las fechas de un plan de rescate desde ventas."
+     }
+    ]
+   }
+  ],
+  "relacionesAntes": 0,
+  "creadoEn": "2026-12-12T01:28:09.954Z"
+ },
+ "respaldo": false,
+ "uso": {
+  "llamadas": 38,
+  "respaldo": 0,
+  "tokensEntrada": 144100,
+  "tokensSalida": 11890,
+  "tokensCache": 43248,
+  "costeUsd": 0.18687228
+ },
+ "esDemo": true,
+ "id": "demo"
+}

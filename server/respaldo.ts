@@ -32,7 +32,7 @@ function sabor(empresa: Empresa, rol: string): Sabor {
       problema: "la integración con su sistema de citas falla desde la última versión y llevan dos días metiendo reservas a mano",
       entregable: "Diagnóstico y plan de corrección para Clínicas Aldaba",
       req: ["Causa probable del fallo, explicada para alguien no técnico", "Solución provisional para hoy mismo", "Plan de corrección definitivo con responsables y fechas"],
-      cambio: "Ahora también quieren saber cuántas reservas se han perdido estos dos días, con una cifra que puedan enseñar a su dirección.",
+      cambio: "Otra cosa: mi dirección quiere saber cuántas reservas hemos perdido estos dos días. Necesito una cifra que pueda enseñar, aunque sea estimada.",
       reqNuevo: "Cifra estimada de reservas perdidas, con su método",
       ayuda: "¿alguien puede mirar los registros de errores de ayer por la tarde? Yo estoy en otra reunión",
     };
@@ -44,7 +44,7 @@ function sabor(empresa: Empresa, rol: string): Sabor {
       problema: "está a punto de firmar con la competencia porque dice que nuestra propuesta es cara y genérica",
       entregable: "Propuesta revisada para Grupo Varela Logística",
       req: ["Qué le duele de verdad al cliente, en tres líneas", "Propuesta de valor adaptada a su caso", "Precio o fórmula con la que no perdamos dinero"],
-      cambio: "Andrés quiere la propuesta antes: su comité se adelanta y solo tiene diez minutos para leerla.",
+      cambio: "Cambio de planes: mi comité se adelanta y solo tendrá diez minutos para leer vuestra propuesta. Lo quiero todo en una página.",
       reqNuevo: "Resumen ejecutivo que se lea en dos minutos",
       ayuda: "¿alguien puede buscar un caso de éxito parecido que podamos citar?",
     };
@@ -55,7 +55,7 @@ function sabor(empresa: Empresa, rol: string): Sabor {
     problema: `está muy molesta: el lanzamiento con ${empresa.nombre} va con retraso y su equipo no sabe usar la herramienta`,
     entregable: "Plan de rescate de la cuenta Hoteles Brisa",
     req: ["Diagnóstico de qué ha fallado, sin excusas", "Tres acciones para esta semana con responsable", "Mensaje de respuesta a Marta listo para enviar"],
-    cambio: "Marta añade que su dirección quiere una cifra: cuántos empleados usan ya la herramienta y cuántos deberían.",
+    cambio: "Os añado algo: mi dirección quiere una cifra. Cuántos empleados usan ya la herramienta y cuántos deberían usarla. Sin eso no me aprueban seguir.",
     reqNuevo: "Cifra de adopción actual frente a la esperada",
     ayuda: "¿alguien puede preparar una lista de lo que hemos prometido y no hemos cumplido?",
   };
@@ -117,15 +117,15 @@ function experiencia(p: Persona) {
 
 function fuerte(p: Persona) {
   const f = familia(p.rol);
-  if (f.includes("ingenieria")) return "lo técnico";
-  if (f.includes("datos")) return "sacar los números";
   if (f.includes("cliente")) return "la conversación con el cliente";
   if (f.includes("ventas")) return "la parte comercial";
+  if (f.includes("datos")) return "sacar los números";
+  if (f.includes("ingenieria")) return "lo técnico";
   return "ordenar el plan";
 }
 
 /** Respuesta guionizada de un candidato-agente al último mensaje relevante del canal. */
-export function respuestaAgenteRespaldo(p: Persona, disparo: Mensaje, esc: Escenario, turno: number, humano: string): string {
+export function respuestaAgenteRespaldo(p: Persona, disparo: Mensaje, esc: Escenario, turno: number, humano: string, usados: string[] = []): string {
   const seed = p.id + disparo.id + turno;
   const yo = fuerte(p);
   const exp = experiencia(p);
@@ -166,7 +166,9 @@ export function respuestaAgenteRespaldo(p: Persona, disparo: Mensaje, esc: Escen
     ],
     agente: [`Sumo a eso: dejemos claro quién hace qué.`, `Bien visto. Yo lo complemento con ${yo}.`, `De acuerdo.`],
   };
-  return pick(opciones[tipo] ?? opciones.agente, seed);
+  const lista = opciones[tipo] ?? opciones.agente;
+  const libres = lista.filter((t) => !usados.includes(t));
+  return pick(libres.length ? libres : opciones.agente.filter((t) => !usados.includes(t)).concat(lista), seed);
 }
 
 export function respuestaNpcRespaldo(npcId: string, esc: Escenario, quien: string): string {

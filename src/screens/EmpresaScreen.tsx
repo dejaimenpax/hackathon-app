@@ -86,9 +86,9 @@ export function EmpresaScreen({ empresaId, salaId }: { empresaId: string; salaId
     setElegidos((xs) => (xs.includes(id) ? xs.filter((x) => x !== id) : xs.length >= MAX_AGENTES ? xs : [...xs, id]));
 
   return (
-    <div className="grid gap-0 lg:grid-cols-[18.5rem_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-0 lg:grid-cols-[18.5rem_minmax(0,1fr)]">
       {/* Empresas */}
-      <nav aria-label="Empresas" className="border-line px-4 py-6 sm:px-6 lg:sticky lg:top-0 lg:h-[calc(100dvh-57px)] lg:overflow-y-auto lg:border-r lg:px-4">
+      <nav aria-label="Empresas" className="min-w-0 border-line px-4 py-6 sm:px-6 lg:sticky lg:top-0 lg:h-[calc(100dvh-57px)] lg:overflow-y-auto lg:border-r lg:px-4">
         <h2 className="px-2 text-[15px] font-semibold">Empresas con cohorte</h2>
         <p className="mt-1 px-2 text-[13px] leading-snug text-ink-2">
           {empresas.length} empresas a las que aspiran 3 o más personas del dataset que quieren cambiar de trabajo o de sector.
@@ -120,7 +120,7 @@ export function EmpresaScreen({ empresaId, salaId }: { empresaId: string; salaId
       {!det ? (
         <div className="p-10">{error ? <p className="text-bad">{error}</p> : <Cargando texto="Cargando empresa…" />}</div>
       ) : (
-        <div className="grid gap-8 px-4 py-6 sm:px-8 xl:grid-cols-[minmax(0,1fr)_25rem] xl:gap-10">
+        <div className="grid min-w-0 grid-cols-1 gap-8 px-4 py-6 sm:px-8 xl:grid-cols-[minmax(0,1fr)_23rem] xl:gap-8">
           <section className="min-w-0">
             <h1 className="text-[1.9rem] leading-tight font-semibold tracking-[-0.015em]">{det.empresa.nombre}</h1>
             <p className="mt-1 text-ink-2">
@@ -167,7 +167,7 @@ export function EmpresaScreen({ empresaId, salaId }: { empresaId: string; salaId
               </p>
 
               <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-panel">
-                <table className="w-full min-w-[44rem] text-left text-sm">
+                <table className="w-full min-w-[34rem] text-left text-sm">
                   <thead className="text-xs text-ink-3">
                     <tr className="border-b border-line">
                       <th className="w-10 py-2 pl-3 font-medium">
@@ -175,7 +175,6 @@ export function EmpresaScreen({ empresaId, salaId }: { empresaId: string; salaId
                       </th>
                       <th className="py-2 font-medium">Persona</th>
                       <th className="py-2 font-medium">Experiencia</th>
-                      <th className="py-2 font-medium">Ciudad</th>
                       <th className="py-2 pr-3 font-medium">Ya conoce a</th>
                     </tr>
                   </thead>
@@ -213,8 +212,8 @@ export function EmpresaScreen({ empresaId, salaId }: { empresaId: string; salaId
                           </td>
                           <td className="py-2.5 pr-3 align-top text-[13px] whitespace-nowrap text-ink-2">
                             {p.seniority} · <span className="num">{p.anos}</span> años
+                            <div className="text-ink-3">{p.ciudad}</div>
                           </td>
-                          <td className="py-2.5 pr-3 align-top text-[13px] text-ink-2">{p.ciudad}</td>
                           <td className="py-2.5 pr-3 align-top text-[13px] text-ink-2">
                             {relDe[p.id]?.length ? (
                               <span className="inline-flex items-center gap-1">
@@ -267,7 +266,7 @@ export function EmpresaScreen({ empresaId, salaId }: { empresaId: string; salaId
                   Modo respaldo: guion fijo, sin llamadas a Claude
                 </label>
                 <div className="mt-5">
-                  <GlassButton size="lg" material="tinted" className="w-full" icon={creando ? undefined : <Wand2 />} iconPosition="start" onClick={crear} disabled={creando || elegidos.length === 0 || !rol.trim()}>
+                  <GlassButton size="lg" material="tinted" className="w-full bg-accent text-white" icon={creando ? undefined : <Wand2 />} iconPosition="start" onClick={crear} disabled={creando || elegidos.length === 0 || !rol.trim()}>
                     {creando ? "Generando escenario…" : "Generar el primer día"}
                   </GlassButton>
                 </div>
@@ -337,7 +336,7 @@ function EscenarioPreview({ sala, onNueva }: { sala: SalaPublica; onNueva: () =>
           <Boton variante="fantasma" onClick={onNueva}>
             Otra configuración
           </Boton>
-          <GlassButton size="md" material="tinted" icon={<ArrowRight />} onClick={() => navegar(`/sala/${sala.id}`)}>
+          <GlassButton size="md" material="tinted" className="bg-accent text-white" icon={<ArrowRight />} onClick={() => navegar(`/sala/${sala.id}`)}>
             Abrir la sala
           </GlassButton>
         </div>

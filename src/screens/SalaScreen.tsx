@@ -254,6 +254,7 @@ function Briefing({ sala }: { sala: SalaPublica }) {
           <GlassButton
             size="lg"
             material="tinted"
+            className="bg-accent text-white"
             icon={<Play />}
             iconPosition="start"
             disabled={cargando}
@@ -340,7 +341,7 @@ function Reloj({ sala, minuto }: { sala: SalaPublica; minuto: number }) {
               ? `Entregado a las ${horaSim(sala.entregadoMin ?? minuto)}`
               : sala.estado === "tiempo_agotado"
                 ? "Se acabó el tiempo"
-                : `Quedan ${h ? `${h} h ` : ""}${mm} min de jornada`}
+                : `Quedan ${h ? `${h} h` : ""}${h && mm ? " " : ""}${mm || !h ? `${mm} min` : ""} de jornada`}
           </div>
         </div>
         {vivo && !sala.esDemo && (
@@ -444,15 +445,17 @@ function Entregable({ sala }: { sala: SalaPublica }) {
 
       <div className="mt-4">
         {editable && (
+          <div className="rounded-full bg-[oklch(0.91_0.02_60)] p-1">
           <GlassSlideToConfirm onConfirm={() => api.accion(sala.id, "entregar")} pendingLabel="Entregando…" successLabel="Entregado" resetAfter={0} fillClassName="bg-accent text-white">
             Desliza para entregar
           </GlassSlideToConfirm>
+          </div>
         )}
         {(sala.estado === "entregada" || (sala.estado === "tiempo_agotado" && !editable)) && !sala.esDemo && (
           <GlassButton
             size="lg"
             material="tinted"
-            className="w-full"
+            className="w-full bg-accent text-white"
             disabled={cerrando}
             onClick={() => {
               setCerrando(true);
@@ -470,7 +473,7 @@ function Entregable({ sala }: { sala: SalaPublica }) {
         )}
         {sala.estado === "cerrada" && (
           <div className="space-y-2">
-            <GlassButton size="lg" material="tinted" className="w-full" icon={<ArrowRight />} onClick={() => navegar(`/informe/${sala.id}`)}>
+            <GlassButton size="lg" material="tinted" className="w-full bg-accent text-white" icon={<ArrowRight />} onClick={() => navegar(`/informe/${sala.id}`)}>
               Ver informes
             </GlassButton>
             {sala.esDemo && (
