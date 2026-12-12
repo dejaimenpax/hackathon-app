@@ -274,6 +274,8 @@ export function LumaHost() {
               )}
             </section>
 
+            {stats && !error && <AfterEvent s={stats} />}
+
             <section className="lu-section">
               <h2>Dónde aparece</h2>
               <div className="lu-card lu-settings">
@@ -325,6 +327,40 @@ function Funnel({ s }: { s: Stats }) {
         </div>
       ))}
     </div>
+  );
+}
+
+/** Después del evento: lo que pasa con los encuentros. Solo recuentos, nunca el contenido de notas ni mensajes. */
+function AfterEvent({ s }: { s: Stats }) {
+  const a = s.after;
+  const rows = [
+    { label: "Encuentros confirmados", value: `${s.meetings}`, sub: `${s.peopleMet} de ${s.onboarded} invitados`, w: pct(s.peopleMet, s.onboarded) },
+    { label: "Notas tomadas tras el encuentro", value: `${a.notes}`, sub: `${a.notePeople} de ${s.peopleMet} invitados con encuentro han apuntado de qué hablaron. No ves las notas`, w: pct(a.notePeople, s.peopleMet) },
+    { label: "Compromisos registrados", value: `${a.commitmentsDone} de ${a.commitments} cumplidos`, sub: "Presentaciones, contactos o documentos que quedaron en pasarse", w: pct(a.commitmentsDone, a.commitments) },
+    { label: "Seguimientos enviados", value: `${a.followups} de ${s.meetings}`, sub: `${a.followupsChat} por el chat de Coincide; el resto por LinkedIn o email${a.reminders ? `. ${a.reminders} ${a.reminders === 1 ? "recordatorio" : "recordatorios"} a 60 días` : ""}`, w: pct(a.followups, s.meetings) },
+  ];
+  const r = a.ratings;
+  return (
+    <section className="lu-section">
+      <h2>Después del evento</h2>
+      <p>De 415 relaciones del kit de Nova, 121 nacieron en un evento; de esas 121, 85 llevan más de seis meses sin contacto y solo 19 permitirían pedir un favor. Y 109 de 200 personas dicen que pueden presentarte a alguien de su red, pero esas presentaciones casi nunca llegan. Esto es lo que pasa con los encuentros de tu sala.</p>
+      <div className="lu-two lu-after">
+        <div className="lu-card lu-funnel">
+          {rows.map((x) => (
+            <div key={x.label}>
+              <div className="lu-between"><span>{x.label}</span><b>{x.value}</b></div>
+              <small>{x.sub}</small>
+              <i><u style={{ width: `${Math.max(x.w, x.w > 0 ? 2 : 0)}%` }} /></i>
+            </div>
+          ))}
+        </div>
+        <div>
+          <Bars title="¿Te sirvió conocer a esta persona?" sub={r.n ? `${r.n} ${r.n === 1 ? "respuesta" : "respuestas"} de ${r.possible} posibles, de un toque al día siguiente` : `Aún no hay respuestas. Se pregunta al día siguiente, de un toque`}
+            rows={[{ label: "Sí", n: r.si }, { label: "Algo", n: r.algo }, { label: "No", n: r.no }]} total={r.n} />
+        </div>
+      </div>
+      <p className="lu-note">Solo recuentos. No ves el contenido de las notas, de los compromisos ni de los mensajes: son de cada invitado.</p>
+    </section>
   );
 }
 

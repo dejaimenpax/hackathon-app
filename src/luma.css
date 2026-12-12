@@ -96,3 +96,4 @@ main.lu-host h1 { font-size: 28px; font-weight: 600; letter-spacing: -.4px; line
 .lu-two .lu-top > div:not(.lu-card-head) { grid-template-columns: minmax(0, 1.4fr) 1fr 24px; font-size: 14px; }
 @media (max-width: 760px) { .lu-two { grid-template-columns: 1fr; } }
 .lu-two .lu-top u { background: var(--l-ink); }
+.lu-after { align-items: start; } .lu-after .lu-card { margin-top: 14px; }
