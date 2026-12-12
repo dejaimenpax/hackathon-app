@@ -53,6 +53,19 @@ La pregunta es "¿y después del evento qué?". En el kit de Nova, de 415 relaci
 
 API nueva: `POST /api/events/:code/notes` (`{ meId, otherId, text }`), `POST /api/events/:code/notes/:meId/:otherId/commitments/:cid` (`{ done }`), `GET /api/events/:code/after/:meId`, `POST /api/events/:code/followup` (`{ meId, otherId }`), `POST /api/events/:code/followup/send` (`{ meId, otherId, channel: "chat" | "LinkedIn" | "email" | "copiado", text }`), `POST /api/events/:code/rating` (`{ meId, otherId, value: "si" | "algo" | "no" }`), `POST /api/events/:code/reminder` (`{ meId, otherId, on }`) y `POST /api/demo/next-day` (`{ preload }`). `GET /api/events/:code/stats` añade `after`.
 
+## Novedades: la sala, antes y ahora
+
+Una sección nueva en `#/luma/organizador` (acceso directo: `#/luma/organizador/sala`, o "La sala, antes y ahora" en `#/demo`): el mapa de relaciones de la sala, dibujado en canvas sin librerías.
+
+1. **Dos capas.** En gris fino, las relaciones que ya existían antes del evento (`relaciones.json` del kit, solo entre invitados que comparten su LinkedIn, porque la red va con el LinkedIn; de quien no ha hecho el onboarding no se dibuja ninguna). En terracota, los encuentros confirmados: más gruesos los confirmados en directo y más finos los **simulados para la demo**. El control "Antes / Ahora" pasa de una vista a otra: los enlaces terracota crecen uno tras otro (el único momento animado; con `prefers-reduced-motion` el cambio es inmediato).
+2. **Agrupado por lo que busca y ofrece la gente** (`server/sala.ts`, `groupOf`): Inversión (levanta inversión o invierte), Contratar (P23 "Sí" o contratar talento), Clientes y socios, Cambio de trabajo, Cambio de sector, Aprender y mentoría (incluye conocer gente y visibilidad), "No ha contado qué busca" (quien no comparte sus respuestas) y, aparte y más tenues, los inscritos sin onboarding. Los grupos van en un anillo con un círculo de fondo suave y su etiqueta; los enlaces entre grupos se curvan hacia el centro. El layout de cada grupo es de fuerzas, se calcula en el servidor con semilla fija (sale igual en cada recarga) y no depende de los encuentros, así que nadie se mueve al confirmar uno.
+3. **Privacidad primero.** Los nodos no llevan nombre ni id real (van numerados). Nuevo interruptor "Aparecer con mi nombre en el mapa de la sala" en qué compartes, en la revisión y en el perfil (`consent.mapName`, apagado por defecto); en el seed lo tienen activado Carla V., Mateo H., Pilar C., Camille D., Xavi M. y la persona de demo. Solo ellos muestran su nombre al pasar el ratón o tocar. Nunca se envía contenido de notas ni mensajes.
+4. **Qué hacer.** Al lado del mapa (debajo en pantallas estrechas): "N invitados sin ningún encuentro todavía" (con onboarding hecho y ningún encuentro, "X de N", círculos vacíos en el mapa) con "Enviarles su recomendación" (**simulado**, la interfaz lo dice) o presentarlos en persona; "N encuentros han unido grupos que antes no se hablaban" (de grupos distintos y ninguno de los dos conocía a nadie del grupo del otro), con los pares de grupos; y quién hace de puente (sus encuentros llegan a dos o más grupos distintos del suyo y alguno abre un grupo nuevo; anillo terracota).
+5. **Accesible.** El canvas lleva un texto alternativo con el resumen de la vista, la cifra principal se anuncia al cambiar de vista y "Ver el mapa como tabla" da los mismos datos por grupo.
+6. **Encuentros simulados.** Hoy solo Natalia confirma encuentros de verdad, así que el estado inicial de la demo trae 28 encuentros simulados entre otros invitados del seed (`simulateMeetings` en `server/sala.ts`): solo parejas que `encaje.ts` recomienda a alguno de los dos (entre sus 12), elegidas por puntuación con un azar fijo, como mucho 3 por persona y con algo de prioridad para quien aún no ha saludado a nadie. Van en `db.meetings` con `simulated: true`, los añade el servidor al cargar y al reiniciar la demo, y suman puntos a esas personas. **En el embudo sí cuentan** y se dice ("1 en directo y 28 simulados para la demo"); en "Después del evento" no, porque no tienen notas, seguimientos ni valoraciones (la sección solo usa los confirmados en directo y lo dice). La persona de demo entra en la sala del organizador en cuanto tiene un encuentro.
+
+API nueva: `GET /api/events/:code/map` (grupos, nodos con posición local, enlaces de antes y de ahora, y el resumen con las cifras). `GET /api/events/:code/stats` añade `meetingsSimulated` y `live`.
+
 ### Evolución respecto al brand kit (para validar con el equipo)
 
 El kit dice "nunca hablamos de cargo, empresa ni sector en la vista del asistente". Jaime decidió añadir lo profesional, siempre con permiso explícito. Lo resolvemos así:
@@ -77,10 +90,13 @@ El kit dice "nunca hablamos de cargo, empresa ni sector en la vista del asistent
 | Nota tras el encuentro ("¿De qué habéis hablado?") | al confirmar el encuentro en la ficha o en el chat |
 | Al día siguiente, precargado | `#/demo` → "Al día siguiente (precargado)", o `#/e/nova-claude/despues` |
 | Organizador (con conversaciones iniciadas y después del evento) | `#/luma/organizador` |
+| La sala, antes y ahora (cierre) | `#/luma/organizador/sala`, o `#/demo` → "La sala, antes y ahora" |
 
 Guion sugerido: en la ficha de Carla, "Escribirle"; toca la respuesta rápida "¿En qué sala estás?" y espera a que conteste (te dirá que está junto a la mesa del café, con su blazer azul marino); "Te veo en 5 minutos"; "Confirmar encuentro" en la cabecera del chat e introduce su código (visible con las ayudas de presentación); termina en tu perfil (10 puntos y el encuentro con su porqué) y en el organizador (1 conversación, 1 encuentro). 
 
 Cierre "al día siguiente": nada más confirmar con Carla, la hoja pregunta "¿De qué habéis hablado?"; dicta (o toca "Nota de ejemplo") y "Guardar nota": salen el resumen, los temas y los cinco compromisos. Después, en `#/demo`, "Pasar al día siguiente": "Ayer conociste a 1 persona", con el mensaje para Carla ya redactado (le pasa el contacto de Marta y el deck, le recuerda la revisión y la presentación, y el pádel). Marca un compromiso, toca "Sí" en "¿Te sirvió conocer a Carla?", "Enviar por el chat" y "Ver conversación": Carla contesta. Termina en el organizador, sección "Después del evento", con las cifras del kit. Si vas justo de tiempo, salta directamente con "Al día siguiente (precargado)".
+
+Cierre de la demo en el organizador: después de confirmar el encuentro con Carla, abre "La sala, antes y ahora". En "Antes" se ve la sala como llega: grupos por lo que buscan, pocas relaciones previas y "Clientes y socios" sin ninguna. Pasa a "Ahora": aparecen los encuentros en terracota (el de Natalia con Carla, más grueso, y los simulados, marcados en la leyenda) y a la derecha las tres lecturas: cuántos siguen sin encuentro (con la acción sugerida), cuántos encuentros han unido grupos que no se hablaban y quién hace de puente. Pasa el ratón por un punto: casi todos son "Invitado sin nombre"; Carla, Mateo o Pilar salen con su nombre porque lo han elegido.
 
 Para enseñar el respaldo, apaga "Usar Claude" en `#/demo` y escribe a alguien sin pista, como Íñigo S. (`#/e/nova-claude/chat/R106`).
 
@@ -105,13 +121,14 @@ python -I scripts/build_seed.py <ruta>/kit_hackathon_networking
 | Eventos a los que fueron, parte de las aficiones, detalles | Sintéticos (`sintetico`) |
 | Qué comparte cada invitado, pistas para encontrarle, códigos de encuentro, fotos (randomuser.me) | Sintéticos |
 | Persona de demo: Natalia V. (R017), CEO que prepara la serie A y contrata un head of sales | Kit; sus facts personales son sintéticos salvo origen y ciudad |
-| Encuentros confirmados | Solo los que se confirman en la demo (empieza en 0) |
+| Encuentros confirmados | Los que se confirman en la demo y 28 **simulados** entre otros invitados (`server/sala.ts`, parejas con buen encaje según `encaje.ts`), marcados con `simulated: true`, en la leyenda del mapa y en el embudo |
+| Quién aparece con su nombre en el mapa de la sala | Sintético: cinco invitados del seed (`MAP_NAME` en `build_seed.py`) y la persona de demo |
 | Mensajes | Los que escribe la persona de demo; las respuestas de los demás son simuladas (Claude o reglas) y se marcan |
 | Notas, compromisos, seguimientos y valoraciones | Los que crea la persona de demo; el estado "al día siguiente" precargado (tres encuentros de Natalia, dos notas y el chat con Carla) es sintético |
 | Eventos futuros de Luma ("Volvéis a coincidir") | Simulados (`server/after.ts`): cuatro eventos inventados y quién va a cada uno, fijo para Natalia y Carla y por hash para el resto |
 | Cifras de "después del evento" (415, 121, 85, 19; 109 de 200) | Kit (relaciones y P22) |
 
-Tras cambiar los datos, sube `SEED_VERSION` en `build_seed.py` para que el servidor recargue. `POST /api/reset-demo` (o el botón de `#/demo`) vuelve al estado inicial (sin perfiles nuevos, encuentros, mensajes, notas, seguimientos ni valoraciones) y conserva los textos y respuestas de Claude ya generados.
+Tras cambiar los datos, sube `SEED_VERSION` en `build_seed.py` para que el servidor recargue. `POST /api/reset-demo` (o el botón de `#/demo`) vuelve al estado inicial (sin perfiles nuevos, encuentros en directo, mensajes, notas, seguimientos ni valoraciones, con los encuentros simulados del mapa) y conserva los textos y respuestas de Claude ya generados. Al subir `SEED_VERSION` también se conservan esas cachés.
 
 ## Qué hay
 
@@ -121,6 +138,7 @@ Tras cambiar los datos, sube `SEED_VERSION` en `build_seed.py` para que el servi
 - `src/screens/Profile.tsx`: tu perfil. `src/screens/Messages.tsx`: bandeja y chat 1 a 1. `src/components/Meet.tsx`: tu código con QR y la confirmación del encuentro (compartidos por la ficha y el chat).
 - `src/screens/After.tsx`: al día siguiente. `src/components/Note.tsx`: la nota tras el encuentro y la lista de compromisos.
 - `src/screens/DemoHub.tsx`: modo demo.
+- `server/sala.ts`: grupos, encuentros simulados, layout y cifras del mapa de la sala. `src/components/SalaMap.tsx`: el canvas (anillo de grupos, transición Antes / Ahora, nombres al pasar). La sección está en `src/screens/LumaMock.tsx` (`Sala`).
 - `src/lib/match.ts`: coincidencias personales (Sergio). `server/encaje.ts`: motivos profesionales y puntuación total.
 - `server/claude.ts`: conversación y redacción con Claude, con reglas de respaldo. `server/ask.ts`: chat "Pregúntale a Coincide". `server/chat.ts`: respuestas simuladas de la otra persona en los mensajes. `server/after.ts`: extracción de la nota, mensaje de seguimiento (Claude y respaldo) y eventos futuros simulados.
 - `server/index.ts`: API Express con almacenamiento en `server/data/db.json` (se crea a partir de `seed.json`).
