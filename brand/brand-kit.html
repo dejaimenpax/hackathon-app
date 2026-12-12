@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Coincide · Brand kit</title>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600&display=swap" rel="stylesheet" />
 <link rel="icon" href="logo/favicon.svg" />
 <style>
   :root {
@@ -25,15 +25,15 @@
   /* Barra */
   .top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
   .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; letter-spacing: -0.6px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 20px; letter-spacing: -0.6px; }
   .toc { display: flex; gap: 22px; font-size: 14px; color: var(--ink2); }
   .toc a { text-decoration: none; }
   .toc a:hover { color: var(--ink); }
 
   /* Portada */
   .hero { padding: 112px 0 96px; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
-  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
-  .hero h1 { font-size: 88px; line-height: .98; letter-spacing: -3.6px; font-weight: 600; margin: 18px 0 22px; max-width: 760px; }
+  .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+  .hero h1 { font-size: 88px; line-height: .98; letter-spacing: -3.6px; font-weight: 500; margin: 18px 0 22px; max-width: 760px; }
   .hero h1 em, h2 em { font-style: normal; color: var(--accent); }
   .hero p { font-size: 19px; color: var(--ink2); max-width: 560px; margin: 0; }
   .hero .venn { position: absolute; right: -80px; top: 60px; width: 520px; opacity: .9; pointer-events: none; }
@@ -44,9 +44,9 @@
   section { padding: 96px 0; border-bottom: 1px solid var(--line); }
   .sec-head { display: grid; grid-template-columns: 240px 1fr; gap: 48px; margin-bottom: 56px; }
   .sec-num { font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; padding-top: 14px; }
-  h2 { font-size: 52px; line-height: 1.02; letter-spacing: -2px; font-weight: 600; margin: 0 0 16px; }
+  h2 { font-size: 52px; line-height: 1.02; letter-spacing: -2px; font-weight: 500; margin: 0 0 16px; }
   .lead { font-size: 18px; color: var(--ink2); max-width: 620px; margin: 0; }
-  h3 { font-size: 20px; letter-spacing: -0.4px; font-weight: 600; margin: 0 0 6px; }
+  h3 { font-size: 20px; letter-spacing: -0.4px; font-weight: 500; margin: 0 0 6px; }
   .note { font-size: 14px; color: var(--ink2); margin: 0; line-height: 1.5; }
   .grid { display: grid; gap: 20px; }
   .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
@@ -77,7 +77,7 @@
   .sw .chip { height: 168px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }
   .sw .chip span { font-size: 12px; font-weight: 500; }
   .sw .info { padding: 14px 18px 18px; border-top: 1px solid var(--line); }
-  .sw .info b { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
+  .sw .info b { font-weight: 500; font-size: 15px; letter-spacing: -0.2px; }
   .sw .info code { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--ink2); margin-top: 4px; }
   .ratio { display: grid; grid-template-columns: 82fr 12fr 6fr; height: 56px; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); margin: 40px 0 12px; }
   .ratio div { display: grid; place-items: center; font-size: 12px; font-weight: 500; }
@@ -88,7 +88,7 @@
 
   /* Tipografía */
   .specimen { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .big-aa { font-size: 220px; line-height: .85; letter-spacing: -10px; font-weight: 600; margin: 0; }
+  .big-aa { font-size: 220px; line-height: .85; letter-spacing: -10px; font-weight: 500; margin: 0; }
   .weights { display: grid; gap: 10px; font-size: 28px; letter-spacing: -0.8px; }
   .scale { margin-top: 48px; border-top: 1px solid var(--line); }
   .scale .r { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
@@ -115,7 +115,7 @@
 
   /* Componentes (réplica de src/styles.css) */
   .comp { border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
-  .comp .label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); margin-bottom: 18px; display: flex; justify-content: space-between; }
+  .comp .label { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); margin-bottom: 18px; display: flex; justify-content: space-between; }
   .comp .label code { font-family: ui-monospace, Menlo, monospace; text-transform: none; letter-spacing: 0; font-weight: 400; }
   .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 54px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 500; letter-spacing: .01em; border: 0; font-family: inherit; }
   .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line2); }
@@ -128,13 +128,13 @@
   .person { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
   .person:last-child { border-bottom: 0; padding-bottom: 0; }
   .person:first-of-type { padding-top: 0; }
-  .av { width: 52px; height: 52px; border-radius: 50%; background: var(--fill); border: 1px solid var(--line2); display: grid; place-items: center; font-weight: 600; letter-spacing: -0.5px; flex: none; }
-  .pname { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-  .pcount { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--accent-ink); }
+  .av { width: 52px; height: 52px; border-radius: 50%; background: var(--fill); border: 1px solid var(--line2); display: grid; place-items: center; font-weight: 500; letter-spacing: -0.5px; flex: none; }
+  .pname { font-size: 18px; font-weight: 500; letter-spacing: -0.4px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .pcount { font-size: 11px; font-weight: 500; letter-spacing: .06em; color: var(--accent-ink); }
   .mline { font-size: 14px; line-height: 1.4; margin-top: 8px; display: flex; gap: 8px; }
   .mline svg { flex: none; margin-top: 2px; color: var(--ink2); }
   .mline.strong { font-weight: 500; } .mline.strong svg { color: var(--accent); }
-  .opener { padding: 4px 0 4px 18px; border-left: 2px solid var(--accent); font-size: 20px; font-weight: 500; letter-spacing: -0.4px; line-height: 1.35; }
+  .opener { padding: 4px 0 4px 18px; border-left: 2px solid var(--accent); font-size: 20px; font-weight: 400; letter-spacing: -0.4px; line-height: 1.35; }
   .switchrow { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
   .switchrow:last-child { border-bottom: 0; }
   .switchrow small { display: block; font-size: 13px; color: var(--ink2); }
@@ -143,11 +143,11 @@
   .sw-t.on { background: var(--ink); } .sw-t.on::after { transform: translateX(18px); }
   .hero-card { position: relative; overflow: hidden; border-radius: 24px; padding: 24px; background: var(--fill); }
   .hero-card .vv { position: absolute; right: -50px; top: -40px; opacity: .55; color: var(--ink3); }
-  .hero-card h4 { position: relative; margin: 10px 0 8px; font-weight: 600; font-size: 28px; line-height: 1.05; letter-spacing: -1.1px; }
+  .hero-card h4 { position: relative; margin: 10px 0 8px; font-weight: 500; font-size: 28px; line-height: 1.05; letter-spacing: -1.1px; }
   .hero-card p { position: relative; margin: 0 0 22px; color: var(--ink2); font-size: 14px; }
   .fab { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.12); }
   .tokens { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 40px; }
-  .tokens th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); padding: 0 0 10px; border-bottom: 1px solid var(--line2); }
+  .tokens th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); padding: 0 0 10px; border-bottom: 1px solid var(--line2); }
   .tokens td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   .tokens code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
 
@@ -231,8 +231,8 @@
         <circle cx="250" cy="130" r="104" stroke="#111" stroke-width="1.5" />
         <text x="96" y="135" font-family="General Sans, sans-serif" font-size="15" fill="#6b6b6b" text-anchor="middle">Tú</text>
         <text x="304" y="135" font-family="General Sans, sans-serif" font-size="15" fill="#6b6b6b" text-anchor="middle">Ella</text>
-        <text x="200" y="135" font-family="General Sans, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Madrid Open</text>
-        <text x="200" y="152" font-family="General Sans, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">2022</text>
+        <text x="200" y="135" font-family="General Sans, sans-serif" font-size="13" font-weight="500" fill="#fff" text-anchor="middle">Madrid Open</text>
+        <text x="200" y="152" font-family="General Sans, sans-serif" font-size="13" font-weight="500" fill="#fff" text-anchor="middle">2022</text>
       </svg>
       <div class="labels">
         <div><h3>Blanco</h3><p class="note">El espacio de cada persona. Mucho aire, nada que distraiga de las caras y los nombres.</p></div>
@@ -250,7 +250,7 @@
       <div class="sec-num">02 · Logo</div>
       <div>
         <h2>Dos círculos que se cruzan.</h2>
-        <p class="lead">El símbolo es un diagrama de Venn de trazo fino con la intersección rellena en azul noche. Va solo o acompañado del nombre en General Sans Semibold.</p>
+        <p class="lead">El símbolo es un diagrama de Venn de trazo fino con la intersección rellena en azul noche. Va solo o acompañado del nombre en General Sans Medium.</p>
       </div>
     </div>
 
@@ -260,7 +260,7 @@
           <defs><clipPath id="l1"><circle cx="18" cy="24" r="13" /></clipPath></defs>
           <circle cx="32" cy="24" r="13" fill="#1B2A6B" clip-path="url(#l1)" />
           <circle cx="18" cy="24" r="13" stroke="#111" stroke-width="1.9" /><circle cx="32" cy="24" r="13" stroke="#111" stroke-width="1.9" />
-          <text x="56" y="33.5" font-family="General Sans, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.8" fill="#111">Coincide</text>
+          <text x="56" y="33.5" font-family="General Sans, sans-serif" font-size="27" font-weight="500" letter-spacing="-0.6" fill="#111">Coincide</text>
         </svg></div>
         <div class="cap"><div class="row"><h3>Logotipo principal</h3><a class="dl" href="logo/coincide-lockup.svg" download>SVG</a></div><p class="note">Sobre blanco. Es la versión por defecto en todo.</p></div>
       </div>
@@ -269,7 +269,7 @@
           <defs><clipPath id="l2"><circle cx="18" cy="24" r="13" /></clipPath></defs>
           <circle cx="32" cy="24" r="13" fill="#fff" clip-path="url(#l2)" />
           <circle cx="18" cy="24" r="13" stroke="#fff" stroke-width="1.9" /><circle cx="32" cy="24" r="13" stroke="#fff" stroke-width="1.9" />
-          <text x="56" y="33.5" font-family="General Sans, sans-serif" font-size="27" font-weight="600" letter-spacing="-0.8" fill="#fff">Coincide</text>
+          <text x="56" y="33.5" font-family="General Sans, sans-serif" font-size="27" font-weight="500" letter-spacing="-0.6" fill="#fff">Coincide</text>
         </svg></div>
         <div class="cap"><div class="row"><h3>Sobre oscuro</h3><a class="dl" href="logo/coincide-lockup-white.svg" download>SVG</a></div><p class="note">Todo en blanco: sobre azul noche, negro o fotos oscuras.</p></div>
       </div>
@@ -376,29 +376,29 @@
       <div class="sec-num">04 · Tipografía</div>
       <div>
         <h2>Una sola familia: General Sans.</h2>
-        <p class="lead">Grotesca geométrica de Indian Type Foundry, gratuita para uso comercial en Fontshare. Titulares en Semibold con el tracking apretado; texto en Regular. Sin serifas, sin cursivas: el énfasis va en color, no en estilo.</p>
+        <p class="lead">Grotesca geométrica de Indian Type Foundry, gratuita para uso comercial en Fontshare. Titulares en Medium con el tracking apretado; texto en Regular y Light para cifras grandes. Nada por encima de 500. Sin serifas, sin cursivas: el énfasis va en color, no en estilo.</p>
       </div>
     </div>
     <div class="specimen">
       <div class="card" style="padding:32px"><p class="big-aa">Aa</p><p class="note" style="margin-top:24px">General Sans · <a href="https://www.fontshare.com/fonts/general-sans">fontshare.com</a><br>Respaldo: -apple-system, Helvetica Neue, Arial</p></div>
       <div class="card" style="padding:32px; display:flex; flex-direction:column; justify-content:space-between">
         <div class="weights">
-          <div style="font-weight:400">Regular 400 · Mismo Erasmus</div>
-          <div style="font-weight:500">Medium 500 · Misma ciudad</div>
-          <div style="font-weight:600">Semibold 600 · Mismo concierto</div>
+          <div style="font-weight:300">Light 300 · Mismo Erasmus</div>
+          <div style="font-weight:400">Regular 400 · Misma ciudad</div>
+          <div style="font-weight:500">Medium 500 · Mismo concierto</div>
         </div>
         <p class="note" style="margin-top:24px">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz · 0123456789 · ¿? ¡! áéíóú</p>
       </div>
     </div>
     <div class="scale">
-      <div class="r"><div class="k"><b>Display</b>38 / 1,02 · 600 · −1,6 px</div><div style="font-size:38px; line-height:1.02; letter-spacing:-1.6px; font-weight:600">Lo que tenéis en común, <span style="color:#1B2A6B">antes de saludar.</span></div></div>
-      <div class="r"><div class="k"><b>Nombre en ficha</b>32 / 1 · 600 · −1,2 px</div><div style="font-size:32px; line-height:1; letter-spacing:-1.2px; font-weight:600">Lucía Fernández</div></div>
-      <div class="r"><div class="k"><b>Título de tarjeta</b>28 / 1,05 · 600 · −1,1 px</div><div style="font-size:28px; line-height:1.05; letter-spacing:-1.1px; font-weight:600">Claude × Nova Hackathon</div></div>
-      <div class="r"><div class="k"><b>Rompehielos</b>20 / 1,35 · 500 · −0,4 px</div><div style="font-size:20px; line-height:1.35; letter-spacing:-0.4px; font-weight:500">¿Tú también estuviste en el Mutua Madrid Open de 2022?</div></div>
-      <div class="r"><div class="k"><b>Nombre en lista</b>18 / 1,2 · 600 · −0,4 px</div><div style="font-size:18px; line-height:1.2; letter-spacing:-0.4px; font-weight:600">Marcos Ruiz</div></div>
+      <div class="r"><div class="k"><b>Display</b>38 / 1,02 · 500 · −1,6 px</div><div style="font-size:38px; line-height:1.02; letter-spacing:-1.6px; font-weight: 500">Lo que tenéis en común, <span style="color:#1B2A6B">antes de saludar.</span></div></div>
+      <div class="r"><div class="k"><b>Nombre en ficha</b>32 / 1 · 500 · −1,2 px</div><div style="font-size:32px; line-height:1; letter-spacing:-1.2px; font-weight: 500">Lucía Fernández</div></div>
+      <div class="r"><div class="k"><b>Título de tarjeta</b>28 / 1,05 · 500 · −1,1 px</div><div style="font-size:28px; line-height:1.05; letter-spacing:-1.1px; font-weight: 500">Claude × Nova Hackathon</div></div>
+      <div class="r"><div class="k"><b>Rompehielos</b>20 / 1,35 · 400 · −0,4 px</div><div style="font-size:20px; line-height:1.35; letter-spacing:-0.4px; font-weight:400">¿Tú también estuviste en el Mutua Madrid Open de 2022?</div></div>
+      <div class="r"><div class="k"><b>Nombre en lista</b>18 / 1,2 · 500 · −0,4 px</div><div style="font-size:18px; line-height:1.2; letter-spacing:-0.4px; font-weight: 500">Marcos Ruiz</div></div>
       <div class="r"><div class="k"><b>Cuerpo</b>16 / 1,5 · 400</div><div style="font-size:16px">Dónde ha vivido, a qué eventos ha ido, sus aficiones. Nada de cargos.</div></div>
       <div class="r"><div class="k"><b>Secundario</b>13–15 / 1,45 · 400 · Tinta 2</div><div style="font-size:14px; color:#6b6b6b">Cada fact tiene su interruptor.</div></div>
-      <div class="r"><div class="k"><b>Etiqueta</b>11 · 600 · +0,14 em · MAYÚSCULAS</div><div class="eyebrow">Cómo funciona</div></div>
+      <div class="r"><div class="k"><b>Etiqueta</b>11 · 500 · +0,14 em · MAYÚSCULAS</div><div class="eyebrow">Cómo funciona</div></div>
     </div>
   </div>
 </section>
@@ -459,10 +459,10 @@
   .w { --co-bg: #fff; --co-ink: #111; --co-ink2: #6b6b6b; --co-line: #eee; --co-accent: #1B2A6B; --co-on-accent: #fff; --co-radius: 16px; --co-font: var(--sans);
        background: var(--co-bg); color: var(--co-ink); font-family: var(--co-font); border: 1px solid var(--co-line); border-radius: var(--co-radius); padding: 18px; }
   .w .wh { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--co-ink2); margin-bottom: 6px; }
-  .w .wh b { display: inline-flex; gap: 7px; align-items: center; color: var(--co-ink); font-size: 15px; font-weight: 600; letter-spacing: -0.3px; }
+  .w .wh b { display: inline-flex; gap: 7px; align-items: center; color: var(--co-ink); font-size: 15px; font-weight: 500; letter-spacing: -0.3px; }
   .w .wp { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--co-line); }
-  .w .wa { width: 38px; height: 38px; border-radius: 50%; background: color-mix(in srgb, var(--co-ink) 8%, transparent); display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
-  .w .wn { font-size: 15px; font-weight: 600; letter-spacing: -0.2px; }
+  .w .wa { width: 38px; height: 38px; border-radius: 50%; background: color-mix(in srgb, var(--co-ink) 8%, transparent); display: grid; place-items: center; font-size: 13px; font-weight: 500; flex: none; }
+  .w .wn { font-size: 15px; font-weight: 500; letter-spacing: -0.2px; }
   .w .wm { font-size: 13px; color: var(--co-ink2); margin-top: 1px; }
   .w .wm i { font-style: normal; color: var(--co-accent); font-weight: 500; }
   .w .wb { margin-top: 14px; height: 42px; border-radius: min(var(--co-radius), 999px); display: grid; place-items: center; background: var(--co-accent); color: var(--co-on-accent); font-size: 14px; font-weight: 500; }
@@ -655,7 +655,7 @@
 <script>
   // Exporta el logotipo a PNG con General Sans ya cargada (2400 × 576, transparente en la versión clara).
   document.querySelectorAll(".pngbtn").forEach((b) => b.addEventListener("click", async () => {
-    await document.fonts.load('600 27px "General Sans"');
+    await document.fonts.load('500 27px "General Sans"');
     const dark = b.dataset.v === "dark", S = 12, c = document.createElement("canvas");
     c.width = 200 * S; c.height = 48 * S;
     const x = c.getContext("2d"); x.scale(S, S);
@@ -665,8 +665,8 @@
     x.beginPath(); x.arc(32, 24, 13, 0, Math.PI * 2); x.fillStyle = dark ? "#fff" : "#1B2A6B"; x.fill(); x.restore();
     x.lineWidth = 1.9; x.strokeStyle = ink;
     [18, 32].forEach((cx) => { x.beginPath(); x.arc(cx, 24, 13, 0, Math.PI * 2); x.stroke(); });
-    x.fillStyle = ink; x.font = '600 27px "General Sans", sans-serif';
-    if ("letterSpacing" in x) x.letterSpacing = "-0.8px";
+    x.fillStyle = ink; x.font = '500 27px "General Sans", sans-serif';
+    if ("letterSpacing" in x) x.letterSpacing = "-0.6px";
     x.fillText("Coincide", 56, 33.5);
     const a = document.createElement("a");
     a.download = dark ? "coincide-lockup-white.png" : "coincide-lockup.png";
