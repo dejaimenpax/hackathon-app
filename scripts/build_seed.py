@@ -19,7 +19,7 @@ from nova_facts import CURATED, DEMO_ME, NOVA_FACTS, PHOTOS  # noqa: E402
 KIT = Path(sys.argv[1] if len(sys.argv) > 1 else "../kit_hackathon_networking")
 OUT = Path(__file__).resolve().parent.parent / "server" / "data" / "seed.json"
 
-resp = {p["id"]: p for p in json.loads((KIT / "json" / "respuestas.json").read_text())}
+resp = {p["id"]: p for p in json.loads((KIT / "json" / "respuestas.json").read_text(encoding="utf-8"))}
 
 EVENTOS = [  # (label, años, peso) · sin Mutua Madrid Open ni Mad Cool: esos van en CURATED
     ("Mobile World Congress", [2023, 2024, 2025, 2026], 3),
@@ -92,10 +92,21 @@ attendees.append({
     "demoMe": True,
 })
 
+# Zonas físicas del evento: cada una lleva una etiqueta NFC o un QR con su URL (#/e/<evento>/zona/<id>).
+# meetingPoint: sitios buenos para proponer quedadas en la pantalla de la sala.
+ZONAS = [
+    {"id": "cafe", "name": "Barra del café", "hint": "Junto a la cafetera, al fondo a la derecha", "meetingPoint": True},
+    {"id": "entrada", "name": "Entrada", "hint": "Mostrador de acreditaciones"},
+    {"id": "demos", "name": "Zona de demos", "hint": "Escenario y pantalla grande"},
+    {"id": "equipos", "name": "Mesas de equipos", "hint": "Sala abierta de la primera planta"},
+    {"id": "terraza", "name": "Terraza", "hint": "Salida por la puerta de cristal", "meetingPoint": True},
+]
+
 OUT.write_text(json.dumps({
-    "seedVersion": 5,
+    "seedVersion": 6,
     "events": {"nova-claude": {"code": "nova-claude", "name": "Claude x Nova Hackathon", "organizer": "Nova Talent",
-                               "date": "11–13 dic 2026", "venue": "Oficina de Nova · Madrid", "city": "Madrid"}},
+                               "date": "11–13 dic 2026", "venue": "Oficina de Nova · Madrid", "city": "Madrid",
+                               "zones": ZONAS}},
     "attendees": attendees,
-}, ensure_ascii=False, indent=2))
+}, ensure_ascii=False, indent=2), encoding="utf-8")
 print(f"OK {len(attendees)} asistentes -> {OUT}")

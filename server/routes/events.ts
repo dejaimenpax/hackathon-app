@@ -1,9 +1,9 @@
 import { Router } from "express";
 import { randomUUID } from "node:crypto";
 import type { Attendee, Fact } from "../../shared/domain.ts";
-import { rankAttendees } from "../../shared/matching/index.ts";
 import { slugify } from "../../shared/text.ts";
 import type { AiProvider, AskTurn, OnboardTurn } from "../ai/index.ts";
+import { matchCards } from "../match-cards.ts";
 import { publicView, withVisibleFacts } from "../privacy.ts";
 import type { Store } from "../store/types.ts";
 
@@ -25,12 +25,7 @@ export function eventsRouter({ store, ai }: { store: Store; ai: AiProvider }) {
     const all = await store.listAttendees(req.params.code);
     const me = all.find((a) => a.id === req.params.id);
     if (!ev || !me) return res.status(404).json({ error: "No te encuentro en este evento" });
-    const people = rankAttendees(me.facts, all.filter((a) => a.id !== me.id).map(publicView))
-      .filter((r) => r.matches.length)
-      .map(({ attendee: a, matches }) => ({
-        id: a.id, name: a.name, photo: a.photo,
-        common: matches.map((m) => ({ text: m.text, category: m.theirs.category, detail: m.theirs.detail })),
-      }));
+    const people = matchCards(me, all);
     res.json({ event: { code: ev.code, name: ev.name }, attendee: { id: me.id, name: me.name, photo: me.photo }, total: people.length, people });
   });
 

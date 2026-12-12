@@ -24,6 +24,7 @@ La arquitectura por módulos y las reglas para trabajar en el repo están en [AG
 - `src/features/onboarding/Onboarding.tsx`: onboarding de 7 pasos (nombre + foto, sitios, eventos con año, aficiones y viajes, texto libre con Claude, revisión con interruptor por fact).
 - `src/features/event/EventScreen.tsx`: lista de asistentes ordenada por coincidencias, ficha de cada persona y sugerencia para saludar.
 - `shared/matching/`: el matching (lo usan cliente y servidor). Mismo evento y mismo año pesa más ("Los dos estuvisteis en el Mutua Madrid Open 2022"); también cruza origen, sitios vividos y viajes.
+- `src/features/zones/` y `server/presence/`: el mundo físico (zonas con etiqueta NFC o QR, presencia y pantalla de la sala; ver más abajo).
 - `src/features/hosts/`: maquetas de Luma, Eventbrite y Meetup, onboarding por chat y panel del organizador (ver más abajo).
 - `server/`: API Express. Persistencia detrás de `server/store/` (hoy `server/data/db.json`, que se crea a partir de `seed.json`) e IA detrás de `server/ai/` (Claude o reglas). `POST /api/reset-demo` lo devuelve al estado inicial.
 - `scripts/build_seed.py`: genera 36 asistentes de demo a partir del kit de Nova (`npm run seed`).
@@ -33,6 +34,16 @@ La arquitectura por módulos y las reglas para trabajar en el repo están en [AG
 37 personas del kit de Nova. Sus facts de origen, sitios donde vivieron y algunas aficiones están sacados de su trayectoria, cambios recientes, respuestas e historial (`scripts/nova_facts.py`, marcados como `dataset`). El kit no trae eventos concretos, así que **los eventos y parte de las aficiones son sintéticos** (`sintetico`). Las fotos son de randomuser.me.
 
 La demo entra directamente con el perfil del presentador (`DEMO_ME` en `scripts/nova_facts.py`). Tras cambiar los datos, `npm run seed` y sube `seedVersion` en `build_seed.py` para que el servidor recargue.
+
+## Mundo físico: zonas con NFC o QR y pantalla de la sala
+
+Cada zona del evento (barra del café, entrada, demos, mesas de equipos, terraza) lleva una etiqueta: una pegatina NFC o un QR impreso con la URL de la zona. Al acercar el móvil se abre `#/e/<evento>/zona/<id>`, la persona ficha sola y ve quién de los que están ahí coincide con ella. Funciona en cualquier móvil sin instalar nada.
+
+- `#/e/nova-claude/zona/cafe`: la zona. Fichar caduca a los 20 minutos (`PRESENCE_TTL_MIN`). Solo ves nombres si tú también has fichado ahí; antes, solo cuántos coinciden contigo.
+- `#/e/nova-claude/pantalla`: para proyectar. Gente por zona, lo que más une a la sala y quedadas por tema en los puntos de encuentro, sin nombres.
+- `#/e/nova-claude/etiquetas`: hoja para imprimir con el QR de cada zona y la URL para grabar en pegatinas NFC (por ejemplo con NFC Tools). Ábrela desde la dirección que usará la gente, no desde `localhost`.
+- API: `GET /api/events/:code/zones`, `GET /api/events/:code/zones/:zoneId?me=<id>`, `POST /api/events/:code/presence` (`{ attendeeId, zoneId, source }`), `DELETE /api/events/:code/presence/:id` y `GET /api/events/:code/screen`. Cualquier sensor nuevo, como balizas BLE, solo tiene que llamar a `POST /presence`.
+- En la demo, los asistentes del seed aparecen repartidos por las zonas y cambian cada 10 minutos (`DEMO_CROWD=0` lo apaga). La presencia vive en memoria y no se guarda en disco.
 
 ## Coincide headless: Luma, Eventbrite y Meetup
 

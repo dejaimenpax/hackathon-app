@@ -23,6 +23,20 @@ export function Landing() {
         <a href="#/luma/organizador" className="btn plain">Activarlo como organizador</a>
       </div>
 
+      <div className="section-header">En el evento físico</div>
+      <div className="group steps">
+        {[
+          ["NFC", "Probar una zona", "Como si acercaras el móvil a la pegatina de la barra del café.", "/?src=nfc#/e/nova-claude/zona/cafe"],
+          ["TV", "Pantalla de la sala", "Para proyectar: dónde hay gente, qué une a la sala y quedadas por tema.", "#/e/nova-claude/pantalla"],
+          ["QR", "Etiquetas para imprimir", "Un QR por zona y la URL para grabar en pegatinas NFC.", "#/e/nova-claude/etiquetas"],
+        ].map(([n, t, s, href]) => (
+          <a className="row" key={t} href={href} style={{ color: "inherit", textDecoration: "none" }}>
+            <div className="row-emoji">{n}</div>
+            <div className="row-main"><div className="row-title">{t}</div><div className="row-sub">{s}</div></div>
+          </a>
+        ))}
+      </div>
+
       <div className="section-header">Cómo funciona</div>
       <div className="group steps">
         {[

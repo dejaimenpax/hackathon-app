@@ -2,3 +2,4 @@
 export { normalize } from "./normalize.ts";
 export { matchFacts, type Match } from "./match.ts";
 export { rankAttendees } from "./rank.ts";
+export { roomTopics, type RoomTopic } from "./topics.ts";

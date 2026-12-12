@@ -7,6 +7,7 @@ import { session } from "@/api/session";
 import { assistantEnabled, embedded, leaveApp } from "@/integrations/embed";
 import { AskSheet, type ChatMsg } from "@/features/assistant/AskSheet";
 import { Onboarding } from "@/features/onboarding/Onboarding";
+import { ZoneStrip } from "@/features/zones";
 import { Avatar, CatIcon, Logo, Nav, Sheet, Venn } from "@/ui/components";
 import { FactsList } from "./FactsList";
 import { PersonSheet } from "./PersonSheet";
@@ -96,6 +97,9 @@ export function EventScreen({ code, person }: { code: string; person?: string })
             : "Añade más facts o vuelve en un rato: la sala se va llenando."}
         </p>
       </div>
+
+      <ZoneStrip code={code} meId={me.id} />
+      <div style={{ height: 22 }} />
 
       <div className="segmented">
         <button className={tab === "match" ? "on" : ""} onClick={() => setTab("match")}>Coincidís ({withMatch.length})</button>

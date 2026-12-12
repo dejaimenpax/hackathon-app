@@ -1,5 +1,5 @@
 {
-  "seedVersion": 5,
+  "seedVersion": 6,
   "events": {
     "nova-claude": {
       "code": "nova-claude",
@@ -7,7 +7,36 @@
       "organizer": "Nova Talent",
       "date": "11–13 dic 2026",
       "venue": "Oficina de Nova · Madrid",
-      "city": "Madrid"
+      "city": "Madrid",
+      "zones": [
+        {
+          "id": "cafe",
+          "name": "Barra del café",
+          "hint": "Junto a la cafetera, al fondo a la derecha",
+          "meetingPoint": true
+        },
+        {
+          "id": "entrada",
+          "name": "Entrada",
+          "hint": "Mostrador de acreditaciones"
+        },
+        {
+          "id": "demos",
+          "name": "Zona de demos",
+          "hint": "Escenario y pantalla grande"
+        },
+        {
+          "id": "equipos",
+          "name": "Mesas de equipos",
+          "hint": "Sala abierta de la primera planta"
+        },
+        {
+          "id": "terraza",
+          "name": "Terraza",
+          "hint": "Salida por la puerta de cristal",
+          "meetingPoint": true
+        }
+      ]
     }
   },
   "attendees": [

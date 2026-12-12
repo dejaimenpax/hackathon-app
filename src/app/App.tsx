@@ -1,6 +1,7 @@
 import { EventScreen } from "@/features/event/EventScreen";
 import { EVENT_PAGE, HOSTS, HostOnboarding, Organizer } from "@/features/hosts";
 import { Landing } from "@/features/landing/Landing";
+import { PrintTags, ScreenWall, ZoneScreen } from "@/features/zones";
 import { useRoute } from "./router";
 
 export function App() {
@@ -13,6 +14,9 @@ export function App() {
       const Page = EVENT_PAGE[host.id];
       return <Page />;
     }
+    case "zone": return <div className="app"><ZoneScreen key={route.zone} code={route.code} zoneId={route.zone} /></div>;
+    case "screen": return <ScreenWall code={route.code} />;
+    case "tags": return <PrintTags code={route.code} />;
     case "event": return <div className="app"><EventScreen code={route.code} person={route.person} /></div>;
     default: return <div className="app"><Landing /></div>;
   }

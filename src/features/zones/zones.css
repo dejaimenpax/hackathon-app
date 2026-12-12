@@ -1,0 +1,60 @@
+/* Mundo físico: zonas, pantalla de la sala y hoja de etiquetas. Usa las variables de global.css. */
+
+/* ---------- Zona y tira de zonas ---------- */
+.zone-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1f9d55; margin-right: 6px; vertical-align: 1px; box-shadow: 0 0 0 4px rgba(31, 157, 85, .15); animation: zone-pulse 2s var(--ease) infinite; }
+@keyframes zone-pulse { 50% { box-shadow: 0 0 0 7px rgba(31, 157, 85, .05); } }
+.zone-here { background: var(--accent-soft); }
+.zone-strip a.chip { text-decoration: none; color: inherit; display: inline-flex; align-items: center; gap: 4px; }
+.zone-strip a.chip.on { color: var(--on-ink); }
+.zone-count { font-size: 12px; opacity: .6; font-variant-numeric: tabular-nums; }
+
+/* ---------- Pantalla de la sala (para proyectar) ---------- */
+.wall { min-height: 100dvh; background: #0e1430; color: #fff; padding: 3.2vw 3.6vw; display: flex; flex-direction: column; gap: 2.6vw; font-size: clamp(14px, 1.15vw, 22px); }
+.wall-empty { display: grid; place-items: center; color: rgba(255, 255, 255, .6); }
+.wall h2 { margin: 0 0 1.2vw; font-size: 1em; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.wall-head { display: flex; align-items: center; gap: 2vw; }
+.wall-brand { display: inline-flex; align-items: center; gap: 12px; font-size: 1.6em; font-weight: 600; letter-spacing: -0.02em; }
+.wall-event { flex: 1; font-size: 1.3em; color: rgba(255, 255, 255, .7); }
+.wall-clock { font-size: 2.2em; font-weight: 500; font-variant-numeric: tabular-nums; }
+.wall-grid { flex: 1; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 3vw; align-items: start; }
+.wall-stats > div:not(.wall-zones) { margin-bottom: 2vw; }
+.wall-stats b { display: block; font-size: 5em; line-height: .95; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.wall-stats span { color: rgba(255, 255, 255, .7); }
+.wall-zones { display: grid; gap: .9vw; margin-top: 1vw; }
+.wall-zones > div { display: grid; grid-template-columns: 9em 1fr 2em; align-items: center; gap: 1vw; }
+.wall-zones i { height: .5em; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.wall-zones u { display: block; height: 100%; background: #6ee7c8; border-radius: inherit; transition: width .6s var(--ease); }
+.wall-zones b { font-size: 1.1em; text-align: right; }
+.wall-meetup { display: flex; gap: 1.6vw; align-items: baseline; padding: 1.3vw 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+.wall-meetup time { font-size: 2.4em; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; min-width: 3.2em; color: #6ee7c8; }
+.wall-meetup b { display: flex; align-items: center; gap: 10px; font-size: 1.7em; font-weight: 600; letter-spacing: -0.02em; }
+.wall-meetup span { display: block; margin-top: .3em; color: rgba(255, 255, 255, .7); }
+.wall-meetups p, .wall-join p { color: rgba(255, 255, 255, .7); line-height: 1.45; }
+.wall-topics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 3vw; }
+.wall-topics span { display: inline-flex; align-items: center; gap: 8px; padding: .5em .9em; border-radius: 99px; background: rgba(255, 255, 255, .08); }
+.wall-topics span b { color: #6ee7c8; }
+.wall-join { display: flex; gap: 1.4vw; align-items: center; background: rgba(255, 255, 255, .06); border-radius: 20px; padding: 1.2vw; }
+.wall-join .qr { flex: none; border-radius: 10px; overflow: hidden; }
+.wall-join p b { color: #fff; display: block; }
+@media (max-width: 900px) { .wall-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Hoja de etiquetas ---------- */
+.qr svg { display: block; width: 100%; height: 100%; }
+.tags-page { max-width: 1000px; margin: 0 auto; padding: 32px 24px 60px; }
+.tags-help { max-width: 640px; margin-bottom: 28px; }
+.tags-help h1 { font-size: 32px; letter-spacing: -1px; margin: 0 0 10px; }
+.tags-help p { color: var(--ink2); line-height: 1.5; }
+.tags-help .btn { max-width: 220px; }
+.tags-note { font-size: 13px; }
+.tags-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.tag-card { border: 1px solid var(--line2); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; align-items: center; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+.tag-brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; align-self: flex-start; }
+.tag-card h2 { font-size: 26px; letter-spacing: -0.8px; margin: 14px 0 4px; }
+.tag-hint { color: var(--ink2); font-size: 13px; margin: 0 0 14px; }
+.tag-cta { font-size: 14px; line-height: 1.4; margin: 12px 0 10px; max-width: 240px; }
+.tag-url { font-size: 10px; color: var(--ink2); word-break: break-all; }
+@media print {
+  .no-print { display: none !important; }
+  .tags-page { padding: 0; }
+  .tags-grid { grid-template-columns: repeat(2, 1fr); gap: 12mm; }
+}
