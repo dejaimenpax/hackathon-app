@@ -85,7 +85,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
   const [phase, setPhase] = useState<Phase>(existing ? "review" : "consent");
   const [name, setName] = useState(existing?.name ?? "");
   const [photo, setPhoto] = useState(existing?.photo ?? "");
-  const [consent, setConsent] = useState<Consent>(existing?.consent ?? { linkedin: true, luma: true, chat: true, personal: true });
+  const [consent, setConsent] = useState<Consent>({ linkedin: true, luma: true, chat: true, personal: true, messages: true, ...existing?.consent });
   const [url, setUrl] = useState("");
   const [pro, setPro] = useState<Pro | null>(existing?.pro ?? null);
   const [importing, setImporting] = useState(false);
@@ -235,6 +235,7 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
       { k: "luma", icon: "ticket", title: "Tu inscripción en Luma", sub: `Ciudad (${ciudad}). Tu nombre y tu foto siempre se ven: así te encuentran en la sala.` },
       { k: "chat", icon: "chat", title: "Tus respuestas a Coincide", sub: "Qué buscas, en qué puedes ayudar y a qué empresas quieres llegar. Por texto o por voz." },
       { k: "personal", icon: "heart", title: "Cosas personales en común", sub: "Sitios, eventos y aficiones, para tener de qué hablar al saludar." },
+      { k: "messages", icon: "msg", title: "Recibir mensajes", sub: "Para quedar en la sala. Solo te pueden escribir quien Coincide te recomienda o quien ya has saludado." },
     ];
     return (
       <>
@@ -481,6 +482,14 @@ export function Onboarding({ event, attendees, existing, onDone, onCancel }: Pro
           <div className="review-head"><span><Glyph name="pin" size={15} /> Para que te encuentren</span></div>
           <div className="group"><div className="row"><input aria-label="Pista para encontrarte" placeholder="Opcional. Ej.: jersey verde, cerca del escenario" value={hint} onChange={(e) => setHint(e.target.value)} /></div></div>
           <p className="section-footer">Tu foto y tu nombre siempre se ven. La pista solo si la escribes.</p>
+        </section>
+
+        <section className="review-block">
+          <div className="review-head">
+            <span><Glyph name="msg" size={15} /> Recibir mensajes</span>
+            <Switch on={consent.messages} onChange={(v) => setConsent((c) => ({ ...c, messages: v }))} label="Recibir mensajes" />
+          </div>
+          <p className="off-note">{consent.messages ? "Te pueden escribir quien Coincide te recomienda y quien ya has saludado, para quedar en la sala." : "Apagado: nadie te puede escribir y tú tampoco puedes escribir."}</p>
         </section>
       </div>
       <div className="pad-cta" />

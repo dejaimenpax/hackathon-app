@@ -269,7 +269,7 @@ export function LumaHost() {
                       ))}
                     </div>
                   )}
-                  <p className="lu-note">Solo ves datos agregados, calculados sobre lo que cada invitado ha decidido compartir.{stats ? ` Comparten su LinkedIn ${stats.consent.linkedin} de ${stats.onboarded}; sus respuestas, ${stats.consent.chat}; cosas personales, ${stats.consent.personal}.` : ""} A quién le recomendamos a cada uno lo ve él, no tú.</p>
+                  <p className="lu-note">Solo ves datos agregados, calculados sobre lo que cada invitado ha decidido compartir.{stats ? ` Comparten su LinkedIn ${stats.consent.linkedin} de ${stats.onboarded}; sus respuestas, ${stats.consent.chat}; cosas personales, ${stats.consent.personal}.` : ""} A quién le recomendamos a cada uno lo ve él, no tú, y de los mensajes solo ves cuántas conversaciones hay.</p>
                 </>
               )}
             </section>
@@ -312,6 +312,7 @@ function Funnel({ s }: { s: Stats }) {
     { label: "Inscritos en Luma", value: `${s.registered}`, w: 100 },
     { label: "Han hecho el onboarding de Coincide", value: `${s.onboarded} de ${s.registered}`, w: pct(s.onboarded, s.registered) },
     { label: "Recomendaciones propuestas", value: `${s.proposed} parejas`, sub: `${s.proposedBoth} con un motivo para hablar y algo en común`, w: -1 },
+    { label: "Conversaciones iniciadas en Coincide", value: `${s.conversations}`, sub: `${s.peopleWriting} de ${s.onboarded} invitados han escrito a alguien. No ves los mensajes`, w: pct(s.peopleWriting, s.onboarded) },
     { label: "Encuentros confirmados con código", value: `${s.meetings}`, sub: `${s.peopleMet} de ${s.onboarded} invitados ya han saludado a alguien`, w: pct(s.peopleMet, s.onboarded) },
   ];
   return (

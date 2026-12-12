@@ -1,4 +1,4 @@
-import type { Attendee, EventInfo, Fact, MatchView, Pro, Why } from "./lib/types";
+import type { Attendee, ChatMessage, EventInfo, Fact, MatchView, Pro, Why } from "./lib/types";
 
 async function j<T>(res: Response): Promise<T> {
   if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? res.statusText);
@@ -33,10 +33,34 @@ export interface Stats {
   seeking: { label: string; n: number }[];
   offering: { label: string; n: number }[];
   hiring: number;
+  conversations: number;
+  peopleWriting: number;
+}
+export interface Profile { points: number; meetings: { other: Attendee; at: string; why: string; via?: string }[] }
+export interface Inbox {
+  conversations: { other: Attendee; last: ChatMessage; unread: number; typing: boolean }[];
+  contacts: { other: Attendee; reason: string; met: boolean }[];
+  unread: number;
+}
+export interface Thread {
+  other: Attendee;
+  messages: ChatMessage[];
+  typing: boolean;
+  allowed: { ok: boolean; why?: string };
+  met: boolean;
+  reason: string | null;
+  simulated: boolean;
 }
 
 export const api = {
-  health: () => fetch("/api/health").then((r) => j<{ claude: boolean; model: string }>(r)),
+  health: () => fetch("/api/health").then((r) => j<{ claude: boolean; hasKey: boolean; model: string; usage: { usd: number; calls: number } }>(r)),
+  claudeOff: (off: boolean) => post("/api/demo/claude", { off }).then((r) => j<{ claude: boolean }>(r)),
+  profile: (code: string, meId: string) => fetch(`/api/events/${code}/profile/${meId}`).then((r) => j<Profile>(r)),
+  inbox: (code: string, meId: string) => fetch(`/api/events/${code}/inbox/${meId}`).then((r) => j<Inbox>(r)),
+  thread: (code: string, meId: string, otherId: string, read = true) =>
+    fetch(`/api/events/${code}/chat/${meId}/${otherId}${read ? "?read=1" : ""}`).then((r) => j<Thread>(r)),
+  send: (code: string, meId: string, otherId: string, text: string) =>
+    post(`/api/events/${code}/chat/${meId}/${otherId}`, { text }).then((r) => j<ChatMessage>(r)),
   event: (code: string, meId?: string) =>
     fetch(`/api/events/${code}${meId ? `?me=${encodeURIComponent(meId)}` : ""}`).then((r) => j<{ event: EventInfo; attendees: Attendee[] }>(r)),
   demoMe: (code: string) => fetch(`/api/events/${code}/demo-me`).then((r) => j<Attendee>(r)),
