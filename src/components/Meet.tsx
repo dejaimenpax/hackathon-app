@@ -3,6 +3,7 @@ import QRCode from "qrcode";
 import { api } from "../api";
 import type { Attendee } from "../lib/types";
 import { demoHelpers, Glyph, Sheet } from "./ui";
+import { NoteForm } from "./Note";
 
 const first = (n: string) => n.split(" ")[0];
 
@@ -46,8 +47,7 @@ export function MeetSheet({ code, me, a, onClose, onDone }: { code: string; me: 
     setErr(null);
     try {
       await api.meet(code, me.id, a.id, p);
-      setOk(true);
-      setTimeout(onDone, 1400);
+      setOk(true); // y a continuación, "¿De qué habéis hablado?"
     } catch (e) {
       setErr((e as Error).message);
       setBusy(false);
@@ -55,14 +55,19 @@ export function MeetSheet({ code, me, a, onClose, onDone }: { code: string; me: 
   }
 
   return (
-    <Sheet onClose={onClose}>
+    <Sheet onClose={ok ? onDone : onClose}>
       <div style={{ padding: "18px 24px 0" }}>
         {ok ? (
-          <div className="center pop" style={{ padding: "24px 0" }}>
-            <div className="ok-mark"><Glyph name="check" size={28} stroke={2} /></div>
-            <div className="sheet-name" style={{ fontSize: 26 }}>Os habéis visto</div>
-            <p className="subtitle" style={{ margin: "10px 0 0" }}>10 puntos para ti y 10 para {name}. Cuenta como encuentro confirmado.</p>
-          </div>
+          <>
+            <div className="meet-ok pop">
+              <div className="ok-mark small"><Glyph name="check" size={18} stroke={2.2} /></div>
+              <div>
+                <div className="meet-ok-title">Os habéis visto</div>
+                <div className="row-sub">10 puntos para ti y 10 para {name}. Cuenta como encuentro confirmado.</div>
+              </div>
+            </div>
+            <NoteForm code={code} me={me} other={a} onDone={onDone} />
+          </>
         ) : (
           <>
             <div className="sheet-name" style={{ fontSize: 26, marginTop: 8 }}>¿Ya has saludado a {name}?</div>

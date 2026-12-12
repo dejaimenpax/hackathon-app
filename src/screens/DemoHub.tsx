@@ -22,7 +22,13 @@ export function DemoHub() {
   };
   const fresh = () => run("fresh", async () => { local.clearMe(CODE); go("/luma"); });
   const demo = (to: string) => run(to, async () => { local.setMe(CODE, await api.demoMe(CODE)); go(to); });
-  const reset = () => run("reset", async () => { await api.reset(); local.clearMe(CODE); setMsg("Demo reiniciada: sin perfiles nuevos, encuentros ni mensajes."); });
+  const reset = () => run("reset", async () => { await api.reset(); local.clearMe(CODE); setMsg("Demo reiniciada: sin perfiles nuevos, encuentros, mensajes ni notas."); });
+  const nextDay = (preload: boolean) => run(preload ? "after" : "next", async () => {
+    const r = await api.nextDay(CODE, preload);
+    if (preload) local.setMe(CODE, r.demoMe);
+    if (local.getMe(CODE)) go("/e/nova-claude/despues");
+    else setMsg("Listo: los encuentros de hoy pasan a ayer. Entra con un perfil para verlo.");
+  });
   const useClaude = (on: boolean) => run("claude", async () => { await api.claudeOff(!on); setHealth(await api.health()); });
 
   const rows: { k: string; t: string; s: string; f: () => void }[] = [
@@ -32,7 +38,9 @@ export function DemoHub() {
     { k: "/e/nova-claude/R037", t: "Ficha de Carla V.", s: "Por qué os viene bien hablar, cómo encontrarla, escribirle y confirmar el encuentro.", f: () => demo("/e/nova-claude/R037") },
     { k: "/e/nova-claude/chat/R037", t: "Chat con Carla V.", s: "Mensajes para quedar en la sala. Carla contesta simulada a partir de lo que ha compartido.", f: () => demo("/e/nova-claude/chat/R037") },
     { k: "/e/nova-claude/perfil", t: "Tu perfil (Natalia V.)", s: "Puntos, encuentros confirmados, tu código y QR, mensajes y lo que compartes.", f: () => demo("/e/nova-claude/perfil") },
-    { k: "org", t: "Organizador en Luma", s: "Métricas de la sala calculadas y ajustes del plug-in.", f: () => go("/luma/organizador") },
+    { k: "after", t: "Al día siguiente (precargado)", s: "Natalia ayer conoció a Carla V. (con su nota), Camille D. y Pilar C.: compromisos, seguimiento redactado y volvéis a coincidir.", f: () => nextDay(true) },
+    { k: "next", t: "Pasar al día siguiente", s: "Para el recorrido en directo: lo confirmado hoy pasa a ayer y se abre Al día siguiente.", f: () => nextDay(false) },
+    { k: "org", t: "Organizador en Luma", s: "Métricas de la sala y después del evento, calculadas, y ajustes del plug-in.", f: () => go("/luma/organizador") },
   ];
 
   return (
@@ -63,7 +71,7 @@ export function DemoHub() {
           </div>
         )}
         <button className="row demo-row" onClick={reset} disabled={!!busy}>
-          <div className="row-main"><div className="row-title">Reiniciar la demo</div><div className="row-sub">Borra perfiles creados, encuentros y mensajes. Conserva los textos y respuestas ya generados con Claude.</div></div>
+          <div className="row-main"><div className="row-title">Reiniciar la demo</div><div className="row-sub">Borra perfiles creados, encuentros, mensajes, notas y seguimientos. Conserva los textos y respuestas ya generados con Claude.</div></div>
           {busy === "reset" ? <span className="spinner" /> : null}
         </button>
       </div>

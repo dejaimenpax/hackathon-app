@@ -8,8 +8,9 @@ import { LumaEvent, LumaHost } from "./screens/LumaMock";
 import { DemoHub } from "./screens/DemoHub";
 import { ProfileScreen } from "./screens/Profile";
 import { ChatScreen, InboxScreen } from "./screens/Messages";
+import { AfterScreen } from "./screens/After";
 
-// Router mínimo por hash: #/  ·  #/demo  ·  #/e/:code[/:persona | /perfil | /mensajes | /chat/:persona | /encuentro/:persona/:código]  ·  #/luma  ·  #/luma/organizador
+// Router mínimo por hash: #/  ·  #/demo  ·  #/e/:code[/:persona | /perfil | /despues | /mensajes | /chat/:persona | /encuentro/:persona/:código]  ·  #/luma  ·  #/luma/organizador
 function useHash() {
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
@@ -27,6 +28,8 @@ function App() {
   if (route === "/demo") return <DemoHub />;
   const profile = route.match(/^\/e\/([\w-]+)\/perfil$/);
   if (profile) return <div className="app"><ProfileScreen key={route} code={profile[1]} /></div>;
+  const after = route.match(/^\/e\/([\w-]+)\/despues$/);
+  if (after) return <div className="app"><AfterScreen key={route} code={after[1]} /></div>;
   const inbox = route.match(/^\/e\/([\w-]+)\/mensajes$/);
   if (inbox) return <div className="app"><InboxScreen key={route} code={inbox[1]} /></div>;
   const chat = route.match(/^\/e\/([\w-]+)\/chat\/([\w-]+)$/);

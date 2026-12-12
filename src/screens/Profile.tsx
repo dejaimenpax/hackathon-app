@@ -121,6 +121,19 @@ export function ProfileScreen({ code }: { code: string }) {
         </div>
       ) : <p className="off-note">Aún no has confirmado ningún encuentro. Cuando saludes a alguien de tu lista, pídele su código.</p>}
 
+      {meetings.length > 0 && (
+        <div className="group" style={{ marginTop: 12 }}>
+          <a className="row link-row" href={`#/e/${code}/despues`}>
+            <div className="row-emoji"><Glyph name="check" /></div>
+            <div className="row-main">
+              <div className="row-title">Al día siguiente</div>
+              <div className="row-sub">Lo que hablasteis, lo que quedasteis en hacer y un mensaje para cada uno.</div>
+            </div>
+            <span className="chev"><Chevron dir="right" /></span>
+          </a>
+        </div>
+      )}
+
       <div className="section-header">Mensajes</div>
       <div className="group">
         <a className="row link-row" href={`#/e/${code}/mensajes`}>
